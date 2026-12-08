@@ -52,5 +52,7 @@
 		<key>NSAllowsArbitraryLoads</key>
 		<false/>
 	</dict>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>RentKit needs photo library access to attach item photos.</string>
 </dict>
 </plist>

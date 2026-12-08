@@ -4,9 +4,5 @@ import 'package:user_screen/user_screen.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(
-    const ProviderScope(
-      child: UserScreen(),
-    ),
-  );
+  runApp(const ProviderScope(child: UserScreen()));
 }

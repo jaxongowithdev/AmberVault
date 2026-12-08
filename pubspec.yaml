@@ -1,6 +1,6 @@
 name: user_screen
 description: "RentKit - Equipment rental manager for small businesses. Track inventory, customers, rentals, deposits, and returns. 100% offline with no data collection."
-version: 1.0.0+1
+version: 1.0.0+2
 
 environment:
   sdk: '>=3.4.0 <4.0.0'
