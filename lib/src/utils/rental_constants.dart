@@ -1,4 +1,4 @@
-// GroveAllot - Rental Constants
+// CaskLedger - Rental Constants
 class RentalConstants {
   // Rental Status
   static const String statusDraft = 'draft';
@@ -42,14 +42,14 @@ class RentalConstants {
 
   // Default Categories
   static const List<String> defaultCategories = [
-    'Raised Beds',
-    'Herb Plots',
-    'Orchard Rows',
-    'Compost Bays',
-    'Greenhouse Benches',
-    'Berry Patches',
-    'Cut Flowers',
-    'Other Plots',
+    'Bourbon Casks',
+    'Rye Casks',
+    'Malt Casks',
+    'Sherry Butts',
+    'Rum Puncheons',
+    'Port Pipes',
+    'New Oak',
+    'Other Casks',
   ];
 
   // Date Formats

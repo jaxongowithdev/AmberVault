@@ -1,4 +1,4 @@
-// GroveAllot - Yard dock
+// CaskLedger - Cellar dock
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -79,18 +79,18 @@ class _YardDock extends StatelessWidget {
   final ValueChanged<int> onSelected;
 
   static const _items = <(IconData, IconData, String)>[
-    (Icons.park_outlined, Icons.park, 'Yard'),
-    (Icons.grass_outlined, Icons.grass, 'Beds'),
-    (Icons.event_note_outlined, Icons.event_note, 'Seasons'),
-    (Icons.groups_outlined, Icons.groups, 'Gardeners'),
+    (Icons.warehouse_outlined, Icons.warehouse, 'Cellar'),
+    (Icons.water_drop_outlined, Icons.water_drop, 'Casks'),
+    (Icons.inventory_2_outlined, Icons.inventory_2, 'Lots'),
+    (Icons.groups_outlined, Icons.groups, 'Accounts'),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Container(
       decoration: const BoxDecoration(
-        color: Color(0xFFFFFBF5),
-        border: Border(top: BorderSide(color: Color(0xFFE4D9CC))),
+        color: Color(0xFFFBF6EE),
+        border: Border(top: BorderSide(color: Color(0xFFE4D3C4))),
       ),
       padding: const EdgeInsets.fromLTRB(10, 8, 10, 16),
       child: Row(
@@ -100,16 +100,16 @@ class _YardDock extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 3),
                 child: InkWell(
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(4),
                   onTap: () => onSelected(i),
                   child: AnimatedContainer(
                     duration: const Duration(milliseconds: 180),
                     padding: const EdgeInsets.symmetric(vertical: 8),
                     decoration: BoxDecoration(
                       color: i == currentIndex
-                          ? const Color(0xFF1F4D3A)
+                          ? const Color(0xFF7A2E1B)
                           : Colors.transparent,
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(4),
                     ),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
@@ -118,8 +118,8 @@ class _YardDock extends StatelessWidget {
                           i == currentIndex ? _items[i].$2 : _items[i].$1,
                           size: 22,
                           color: i == currentIndex
-                              ? const Color(0xFFFFFBF5)
-                              : const Color(0xFF5C6B62),
+                              ? const Color(0xFFFBF6EE)
+                              : const Color(0xFF6E584C),
                         ),
                         const SizedBox(height: 4),
                         Text(
@@ -128,8 +128,8 @@ class _YardDock extends StatelessWidget {
                             fontSize: 11,
                             fontWeight: FontWeight.w700,
                             color: i == currentIndex
-                                ? const Color(0xFFFFFBF5)
-                                : const Color(0xFF5C6B62),
+                                ? const Color(0xFFFBF6EE)
+                                : const Color(0xFF6E584C),
                           ),
                         ),
                       ],

@@ -1,4 +1,4 @@
-// GroveAllot - Plot Handback Screen
+// CaskLedger - Cask Release Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:drift/drift.dart' as drift;
@@ -111,7 +111,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Handback saved')),
+          const SnackBar(content: Text('Release saved')),
         );
         Navigator.pop(context, true); // Return true to indicate success
       }
@@ -134,7 +134,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Hand Back Plot'),
+        title: const Text('Release Cask'),
         actions: [
           if (_isLoading)
             const Center(
@@ -163,7 +163,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
           }
 
           if (!snapshot.hasData || snapshot.data!.isEmpty) {
-            return const Center(child: Text('No beds on this season'));
+            return const Center(child: Text('No casks on this lot'));
           }
 
           final rentalItems = snapshot.data!;
@@ -190,7 +190,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
             child: ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                // Handback Date
+                // Release Date
                 Text(
                   'Return Information',
                   style: Theme.of(context).textTheme.titleLarge,
@@ -199,7 +199,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
                 ListTile(
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.calendar_today),
-                  title: const Text('Handback Date'),
+                  title: const Text('Release Date'),
                   subtitle: Text(DateFormat('MMM dd, yyyy').format(_returnDate)),
                   trailing: const Icon(Icons.edit),
                   onTap: () async {
@@ -263,7 +263,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
                               const SizedBox(height: 16),
                               Row(
                                 children: [
-                                  const Text('Handback Quantity:'),
+                                  const Text('Release Quantity:'),
                                   const Spacer(),
                                   IconButton(
                                     icon: const Icon(Icons.remove),
@@ -344,7 +344,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
                   controller: _damageDescriptionController,
                   decoration: const InputDecoration(
                     labelText: 'Damage Description (If any)',
-                    hintText: 'Describe soil or bed issues',
+                    hintText: 'Describe stave or leak issues',
                     prefixIcon: Icon(Icons.report_problem),
                   ),
                   maxLines: 2,
@@ -354,7 +354,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
                   controller: _missingAccessoriesController,
                   decoration: const InputDecoration(
                     labelText: 'Missing Accessories (If any)',
-                    hintText: 'List missing stakes or labels',
+                    hintText: 'List missing bungs or chalk',
                     prefixIcon: Icon(Icons.inventory),
                   ),
                   maxLines: 2,
@@ -364,7 +364,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
                   controller: _notesController,
                   decoration: const InputDecoration(
                     labelText: 'Additional Notes (Optional)',
-                    hintText: 'Notes about the handback',
+                    hintText: 'Notes about the release',
                     prefixIcon: Icon(Icons.note),
                   ),
                   maxLines: 3,
@@ -376,7 +376,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
                   onPressed: _isLoading ? null : _processReturn,
                   child: const Padding(
                     padding: EdgeInsets.all(16),
-                    child: Text('Hand Back Plot', style: TextStyle(fontSize: 16)),
+                    child: Text('Release Cask', style: TextStyle(fontSize: 16)),
                   ),
                 ),
                 const SizedBox(height: 16),

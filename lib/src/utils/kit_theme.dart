@@ -1,16 +1,16 @@
-// GroveAllot - Yard theme
+// CaskLedger - Cellar theme
 import 'package:flutter/material.dart';
 
 class KitTheme {
-  static const Color moss = Color(0xFF1F4D3A);
-  static const Color clay = Color(0xFFC4654A);
-  static const Color cream = Color(0xFFF3EDE2);
-  static const Color paper = Color(0xFFFFFBF5);
-  static const Color ink = Color(0xFF1C2B24);
-  static const Color line = Color(0xFFE4D9CC);
+  static const Color moss = Color(0xFF7A2E1B);
+  static const Color clay = Color(0xFFC9854A);
+  static const Color cream = Color(0xFFF4E6D4);
+  static const Color paper = Color(0xFFFBF6EE);
+  static const Color ink = Color(0xFF2B1812);
+  static const Color line = Color(0xFFE4D3C4);
 
-  static const Color statusAvailable = Color(0xFF2E7D4F);
-  static const Color statusRented = Color(0xFFC4654A);
+  static const Color statusAvailable = Color(0xFF8C5A2A);
+  static const Color statusRented = Color(0xFFC9854A);
   static const Color statusOverdue = Color(0xFFB42318);
   static const Color statusMaintenance = Color(0xFF8A8175);
 
@@ -19,7 +19,7 @@ class KitTheme {
       useMaterial3: true,
       brightness: Brightness.light,
       scaffoldBackgroundColor: cream,
-      fontFamily: 'Georgia',
+      fontFamily: 'Avenir Next',
       colorScheme: const ColorScheme(
         brightness: Brightness.light,
         primary: moss,
@@ -39,7 +39,7 @@ class KitTheme {
         foregroundColor: moss,
         surfaceTintColor: Colors.transparent,
         titleTextStyle: TextStyle(
-          fontFamily: 'Georgia',
+          fontFamily: 'Avenir Next',
           fontSize: 22,
           fontWeight: FontWeight.w700,
           color: moss,
@@ -50,7 +50,7 @@ class KitTheme {
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(20)),
+          borderRadius: BorderRadius.all(Radius.circular(4)),
           side: BorderSide(color: line),
         ),
       ),
@@ -68,7 +68,7 @@ class KitTheme {
           elevation: 0,
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(4),
           ),
         ),
       ),
@@ -76,11 +76,11 @@ class KitTheme {
         filled: true,
         fillColor: paper,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(4),
           borderSide: const BorderSide(color: line),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(4),
           borderSide: const BorderSide(color: line),
         ),
       ),
@@ -94,7 +94,7 @@ class KitTheme {
       useMaterial3: true,
       brightness: Brightness.dark,
       scaffoldBackgroundColor: night,
-      fontFamily: 'Georgia',
+      fontFamily: 'Avenir Next',
       colorScheme: const ColorScheme(
         brightness: Brightness.dark,
         primary: Color(0xFF8FCBB0),
@@ -104,20 +104,20 @@ class KitTheme {
         error: Color(0xFFFFB4AB),
         onError: Color(0xFF690005),
         surface: card,
-        onSurface: Color(0xFFF3EDE2),
+        onSurface: Color(0xFFF4E6D4),
       ),
       appBarTheme: const AppBarTheme(
         centerTitle: false,
         elevation: 0,
         scrolledUnderElevation: 0,
         backgroundColor: night,
-        foregroundColor: Color(0xFFF3EDE2),
+        foregroundColor: Color(0xFFF4E6D4),
         surfaceTintColor: Colors.transparent,
         titleTextStyle: TextStyle(
-          fontFamily: 'Georgia',
+          fontFamily: 'Avenir Next',
           fontSize: 22,
           fontWeight: FontWeight.w700,
-          color: Color(0xFFF3EDE2),
+          color: Color(0xFFF4E6D4),
         ),
       ),
       cardTheme: const CardThemeData(
@@ -125,7 +125,7 @@ class KitTheme {
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(20)),
+          borderRadius: BorderRadius.all(Radius.circular(4)),
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
@@ -135,14 +135,14 @@ class KitTheme {
           elevation: 0,
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(4),
           ),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(4),
         ),
       ),
     );

@@ -1,5 +1,5 @@
 name: user_screen
-description: "GroveAllot - Offline allotment yard book. Track beds, gardeners, seasons, holding fees, and handbacks on device. No account and no network."
+description: "CaskLedger - Offline barrel ledger. Track casks, accounts, lots, bonds, and releases on device. No sign-in and no network."
 version: 1.0.0+1
 
 environment:
