@@ -1,0 +1,22 @@
+---
+description: Every newly generated app must pass the app-store-compliance skill before it is treated as done.
+alwaysApply: true
+---
+
+# New app must pass App Store compliance
+
+When generating a new app in this project, run the `app-store-compliance` skill before calling the app done. Read `/Users/user/.agents/skills/app-store-compliance/SKILL.md` and follow it.
+
+Required for every new app:
+
+- New app name, new on-screen copy, and a UI that is visually different from the previous app.
+- New app icon, and the icon image must show the app name.
+- New bundle id on iOS, and the same id on Android and macOS when those targets exist.
+- Replace `com.*.json` so every field matches the new app. Name, subtitle, keywords, promotional text, description, review notes, folder, copyright, brand, and contact fields must describe this app. Do not leave the previous app's name in the listing. Privacy and support URLs must be real http(s) addresses. Do not claim accounts, purchases, or network features the app does not have.
+- Replace screenshots and the screen recording in `srcs/` with captures of this build in use, not a splash or empty login.
+- Run `bash ~/.cursor/hooks/app-store-compliance-guard.sh` on the project (or `~/.grok/hooks/app-store-compliance-guard.sh` if the Cursor hook is absent).
+- Write `.app-review-readiness.json` from the skill template. Mark checks honestly. `privacy_labels_match_runtime` cannot be `n/a`.
+- If the guard exits 2, or a critical or high finding remains, fix the app and run the guard again. Do not treat the app as ready while a critical finding stands.
+- Keep one generation under 6 minutes of implementation work.
+
+Guideline 4.2 and 4.3: the app must be a usable product with its own content and interface, not a renamed copy that only swaps the title.

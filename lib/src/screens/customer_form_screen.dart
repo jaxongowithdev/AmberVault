@@ -1,4 +1,4 @@
-// RentKit - Customer Form (Add/Edit)
+// GroveAllot - Customer Form (Add/Edit)
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:drift/drift.dart' as drift;
@@ -103,8 +103,8 @@ class _CustomerFormScreenState extends ConsumerState<CustomerFormScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(widget.customerId != null
-                ? 'Customer updated successfully'
-                : 'Customer added successfully'),
+                ? 'Gardener updated'
+                : 'Gardener added'),
           ),
         );
         Navigator.pop(context);
@@ -126,7 +126,7 @@ class _CustomerFormScreenState extends ConsumerState<CustomerFormScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.customerId != null ? 'Edit Customer' : 'Add Customer'),
+        title: Text(widget.customerId != null ? 'Edit Gardener' : 'Add Gardener'),
         actions: [
           if (_isLoading)
             const Center(
@@ -156,7 +156,7 @@ class _CustomerFormScreenState extends ConsumerState<CustomerFormScreen> {
                 children: [
                   // Required Information
                   Text(
-                    'Customer Information',
+                    'Gardener Information',
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                   const SizedBox(height: 16),
@@ -165,13 +165,13 @@ class _CustomerFormScreenState extends ConsumerState<CustomerFormScreen> {
                     controller: _nameController,
                     decoration: const InputDecoration(
                       labelText: 'Full Name *',
-                      hintText: 'e.g., John Smith',
+                      hintText: 'e.g., Ada Okonkwo',
                       prefixIcon: Icon(Icons.person),
                     ),
                     textCapitalization: TextCapitalization.words,
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
-                        return 'Please enter customer name';
+                        return 'Please enter a gardener name';
                       }
                       return null;
                     },
@@ -244,7 +244,7 @@ class _CustomerFormScreenState extends ConsumerState<CustomerFormScreen> {
                     controller: _notesController,
                     decoration: const InputDecoration(
                       labelText: 'Notes',
-                      hintText: 'Additional notes about the customer',
+                      hintText: 'Notes about this gardener',
                       prefixIcon: Icon(Icons.note),
                     ),
                     maxLines: 3,
@@ -256,7 +256,7 @@ class _CustomerFormScreenState extends ConsumerState<CustomerFormScreen> {
                     child: Padding(
                       padding: const EdgeInsets.all(16),
                       child: Text(
-                        widget.customerId != null ? 'Update Customer' : 'Add Customer',
+                        widget.customerId != null ? 'Update Gardener' : 'Add Gardener',
                         style: const TextStyle(fontSize: 16),
                       ),
                     ),

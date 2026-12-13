@@ -1,4 +1,4 @@
-// RentKit - Settings Screen
+// GroveAllot - Settings Screen
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
@@ -12,6 +12,9 @@ import '../services/app_providers.dart';
 import '../database/rental_database.dart';
 import '../services/demo_data_service.dart';
 import '../services/backup_service.dart';
+
+const String privacyPolicyUrl =
+    'https://freeprivacyone.netdummy.org/GROVEALLOT_privacy.html';
 
 class AppPreferences extends ConsumerWidget {
   const AppPreferences({super.key});
@@ -37,12 +40,12 @@ class AppPreferences extends ConsumerWidget {
             ),
             ListTile(
               leading: const Icon(Icons.business),
-              title: const Text('Business Name'),
+              title: const Text('Yard Name'),
               subtitle: Text(settings.businessName),
               trailing: const Icon(Icons.edit),
               onTap: () => _showEditDialog(
                 context,
-                'Business Name',
+                'Yard Name',
                 settings.businessName,
                 (value) async {
                   await database.updateSettings(
@@ -138,7 +141,7 @@ class AppPreferences extends ConsumerWidget {
             ),
             ListTile(
               leading: const Icon(Icons.alarm),
-              title: const Text('Default Return Reminder'),
+              title: const Text('Season End Reminder'),
               subtitle: Text('${settings.defaultReminderDays} day(s) before'),
               trailing: const Icon(Icons.arrow_forward_ios, size: 16),
               onTap: () => _showReminderDialog(context, settings, (days) async {
@@ -263,7 +266,7 @@ class AppPreferences extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.download),
               title: const Text('Export Reports'),
-              subtitle: const Text('Export rental data as CSV'),
+              subtitle: const Text('Export season data as CSV'),
               onTap: () async {
                 try {
                   final rentals = await database.getAllRentalOrders();
@@ -271,7 +274,7 @@ class AppPreferences extends ConsumerWidget {
 
                   // Create CSV content
                   final csv = StringBuffer();
-                  csv.writeln('Order Number,Customer,Start Date,Return Date,Status,Amount,Deposit');
+                  csv.writeln('Order Number,Gardener,Start Date,Handback Date,Status,Amount,Deposit');
 
                   for (final rental in rentals) {
                     final customer = customers.firstWhere((c) => c.id == rental.customerId);
@@ -293,7 +296,7 @@ class AppPreferences extends ConsumerWidget {
                   final file = File(filePath);
                   await file.writeAsString(csv.toString());
 
-                  await Share.shareXFiles([XFile(filePath)], text: 'Rentals Report');
+                  await Share.shareXFiles([XFile(filePath)], text: 'Seasons Report');
 
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
@@ -320,7 +323,7 @@ class AppPreferences extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.cloud_download),
               title: const Text('Load Demo Data'),
-              subtitle: const Text('Add sample equipment, customers, and rentals'),
+              subtitle: const Text('Add sample beds, gardeners, and seasons'),
               onTap: () async {
                 final database = ref.read(databaseProvider);
                 final demoService = DemoDataService(database);
@@ -346,13 +349,13 @@ class AppPreferences extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.delete_sweep, color: Colors.red),
               title: const Text('Clear All Data', style: TextStyle(color: Colors.red)),
-              subtitle: const Text('Delete all equipment, customers, and rentals'),
+              subtitle: const Text('Delete all beds, gardeners, and seasons'),
               onTap: () {
                 showDialog(
                   context: context,
                   builder: (context) => AlertDialog(
                     title: const Text('Clear All Data'),
-                    content: const Text('Are you sure? This will delete ALL equipment, customers, and rentals. This action cannot be undone.'),
+                    content: const Text('Are you sure? This will delete ALL beds, gardeners, and seasons. This action cannot be undone.'),
                     actions: [
                       TextButton(
                         onPressed: () => Navigator.pop(context),
@@ -404,13 +407,13 @@ class AppPreferences extends ConsumerWidget {
                   title: const Text('Privacy Policy'),
                   content: const SingleChildScrollView(
                     child: Text(
-                      'RentKit Privacy Policy\n\n'
+                      'GroveAllot Privacy Policy\n$privacyPolicyUrl\n\n'
                       '1. Data Storage:\n'
                       'All your data is stored locally on your device. We do not collect, transmit, or store any data on external servers.\n\n'
                       '2. Offline Operation:\n'
-                      'RentKit works completely offline. No internet connection is required or used.\n\n'
+                      'GroveAllot works completely offline. No internet connection is required or used.\n\n'
                       '3. Data Ownership:\n'
-                      'You own all data created in RentKit. You can export, backup, and delete your data at any time.\n\n'
+                      'You own all data created in GroveAllot. You can export, backup, and delete your data at any time.\n\n'
                       '4. No Tracking:\n'
                       'We do not use analytics, tracking, or advertising services.\n\n'
                       '5. Backups:\n'
@@ -439,7 +442,7 @@ class AppPreferences extends ConsumerWidget {
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('RentKit Support\n', style: TextStyle(fontWeight: FontWeight.bold)),
+                        Text('GroveAllot Support\n', style: TextStyle(fontWeight: FontWeight.bold)),
                         Text('Version: 1.0.0\n'),
                         Text('Need help?\n'),
                         Text('• Check the user guide in each section\n'),
@@ -447,14 +450,14 @@ class AppPreferences extends ConsumerWidget {
                         Text('• Backup your data regularly\n'),
                         SizedBox(height: 16),
                         Text('Features:\n', style: TextStyle(fontWeight: FontWeight.bold)),
-                        Text('✓ Equipment Management\n'),
-                        Text('✓ Customer Management\n'),
-                        Text('✓ Rental Tracking\n'),
-                        Text('✓ Return Processing\n'),
-                        Text('✓ Financial Records\n'),
+                        Text('✓ Bed Management\n'),
+                        Text('✓ Gardener Management\n'),
+                        Text('✓ Season Tracking\n'),
+                        Text('✓ Plot Handback\n'),
+                        Text('✓ Fee Records\n'),
                         Text('✓ Backup & Restore\n'),
                         SizedBox(height: 16),
-                        Text('Thank you for using RentKit!'),
+                        Text('Thank you for using GroveAllot!'),
                       ],
                     ),
                   ),
@@ -607,7 +610,7 @@ class AppPreferences extends ConsumerWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Return Reminder'),
+        title: const Text('Season Reminder'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: days.map((day) {

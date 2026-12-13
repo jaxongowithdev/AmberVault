@@ -1,4 +1,4 @@
-// RentKit - Rental Constants
+// GroveAllot - Rental Constants
 class RentalConstants {
   // Rental Status
   static const String statusDraft = 'draft';
@@ -42,14 +42,14 @@ class RentalConstants {
 
   // Default Categories
   static const List<String> defaultCategories = [
-    'Power Tools',
-    'Construction',
-    'Cleaning Equipment',
-    'Gardening',
-    'Event Equipment',
-    'Audio Equipment',
-    'Cameras',
-    'Other',
+    'Raised Beds',
+    'Herb Plots',
+    'Orchard Rows',
+    'Compost Bays',
+    'Greenhouse Benches',
+    'Berry Patches',
+    'Cut Flowers',
+    'Other Plots',
   ];
 
   // Date Formats

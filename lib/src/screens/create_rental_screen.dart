@@ -1,4 +1,4 @@
-// RentKit - Create Rental Screen
+// GroveAllot - Open Season Screen
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -62,13 +62,13 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
     if (!_formKey.currentState!.validate()) return;
     if (_selectedCustomerId == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please select a customer')),
+        const SnackBar(content: Text('Please select a gardener')),
       );
       return;
     }
     if (_items.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please add at least one equipment item')),
+        const SnackBar(content: Text('Please add at least one bed')),
       );
       return;
     }
@@ -114,7 +114,7 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Rental $orderNumber created')),
+          SnackBar(content: Text('Season $orderNumber created')),
         );
         Navigator.pop(context);
       }
@@ -138,7 +138,7 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Create Rental'),
+        title: const Text('Open Season'),
         actions: [
           if (_isLoading)
             const Center(
@@ -166,20 +166,20 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
           children: [
             // Customer Selection
             Text(
-              'Customer',
+              'Gardener',
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 8),
             customersAsync.when(
               data: (customers) {
                 if (customers.isEmpty) {
-                  return const Text('No customers found. Add a customer first.');
+                  return const Text('No gardeners found. Add a gardener first.');
                 }
                 return DropdownButtonFormField<int>(
                   key: const ValueKey('customer_dropdown'),
                   value: _selectedCustomerId,
                   decoration: const InputDecoration(
-                    labelText: 'Select Customer *',
+                    labelText: 'Select Gardener *',
                     prefixIcon: Icon(Icons.person),
                   ),
                   items: customers.map((customer) {
@@ -192,19 +192,19 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
                     setState(() => _selectedCustomerId = value);
                   },
                   validator: (value) {
-                    if (value == null) return 'Please select a customer';
+                    if (value == null) return 'Please select a gardener';
                     return null;
                   },
                 );
               },
               loading: () => const LinearProgressIndicator(),
-              error: (_, __) => const Text('Error loading customers'),
+              error: (_, __) => const Text('Error loading gardeners'),
             ),
             const SizedBox(height: 24),
 
             // Rental Period
             Text(
-              'Rental Period',
+              'Season Period',
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 8),
@@ -229,7 +229,7 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.event),
-              title: const Text('Expected Return Date'),
+              title: const Text('Season End'),
               subtitle: Text(DateFormat('MMM dd, yyyy').format(_expectedReturnDate)),
               trailing: const Icon(Icons.edit),
               onTap: () async {
@@ -251,7 +251,7 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'Equipment Items',
+                  'Beds Items',
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 TextButton.icon(
@@ -271,7 +271,7 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: const Center(
-                  child: Text('No equipment added yet'),
+                  child: Text('No beds added yet'),
                 ),
               )
             else
@@ -306,7 +306,7 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
             ),
             const SizedBox(height: 16),
             _SummaryRow(
-              label: 'Rental Charge',
+              label: 'Season Fee',
               value: '\$${_totalRentalCharge.toStringAsFixed(2)}',
             ),
             const SizedBox(height: 8),
@@ -321,7 +321,7 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
             ),
             const SizedBox(height: 8),
             _SummaryRow(
-              label: 'Total Deposit',
+              label: 'Holding Fee',
               value: '\$${_totalDeposit.toStringAsFixed(2)}',
               isBold: true,
             ),
@@ -339,7 +339,7 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
               controller: _notesController,
               decoration: const InputDecoration(
                 labelText: 'Notes (Optional)',
-                hintText: 'Additional notes about this rental',
+                hintText: 'Notes about this season',
               ),
               maxLines: 3,
             ),
@@ -350,7 +350,7 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
               onPressed: _isLoading ? null : _saveRental,
               child: const Padding(
                 padding: EdgeInsets.all(16),
-                child: Text('Create Rental', style: TextStyle(fontSize: 16)),
+                child: Text('Open Season', style: TextStyle(fontSize: 16)),
               ),
             ),
           ],
@@ -367,13 +367,13 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setDialogState) => AlertDialog(
-          title: const Text('Add Equipment'),
+          title: const Text('Add Bed'),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               DropdownButtonFormField<int>(
                 value: selectedEquipmentId,
-                decoration: const InputDecoration(labelText: 'Equipment'),
+                decoration: const InputDecoration(labelText: 'Beds'),
                 items: equipment
                     .where((e) => e.status == RentalConstants.equipmentAvailable)
                     .map((e) {

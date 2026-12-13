@@ -1,84 +1,149 @@
-// RentKit - Material Theme
+// GroveAllot - Yard theme
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class KitTheme {
-  // Primary Colors
-  static const Color primaryBlue = Color(0xFF2196F3);
-  static const Color primaryDark = Color(0xFF1976D2);
-  static const Color accentOrange = Color(0xFFFF9800);
+  static const Color moss = Color(0xFF1F4D3A);
+  static const Color clay = Color(0xFFC4654A);
+  static const Color cream = Color(0xFFF3EDE2);
+  static const Color paper = Color(0xFFFFFBF5);
+  static const Color ink = Color(0xFF1C2B24);
+  static const Color line = Color(0xFFE4D9CC);
 
-  // Status Colors
-  static const Color statusAvailable = Color(0xFF4CAF50);
-  static const Color statusRented = Color(0xFFFF9800);
-  static const Color statusOverdue = Color(0xFFF44336);
-  static const Color statusMaintenance = Color(0xFF9E9E9E);
+  static const Color statusAvailable = Color(0xFF2E7D4F);
+  static const Color statusRented = Color(0xFFC4654A);
+  static const Color statusOverdue = Color(0xFFB42318);
+  static const Color statusMaintenance = Color(0xFF8A8175);
 
   static ThemeData get lightTheme {
     return ThemeData(
       useMaterial3: true,
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: primaryBlue,
+      brightness: Brightness.light,
+      scaffoldBackgroundColor: cream,
+      fontFamily: 'Georgia',
+      colorScheme: const ColorScheme(
         brightness: Brightness.light,
+        primary: moss,
+        onPrimary: Colors.white,
+        secondary: clay,
+        onSecondary: Colors.white,
+        error: Color(0xFFB42318),
+        onError: Colors.white,
+        surface: paper,
+        onSurface: ink,
       ),
-      textTheme: GoogleFonts.interTextTheme(),
-      appBarTheme: AppBarTheme(
-        centerTitle: true,
+      appBarTheme: const AppBarTheme(
+        centerTitle: false,
         elevation: 0,
-        backgroundColor: primaryBlue,
-        foregroundColor: Colors.white,
-        titleTextStyle: GoogleFonts.inter(
-          fontSize: 20,
-          fontWeight: FontWeight.w600,
-          color: Colors.white,
+        scrolledUnderElevation: 0,
+        backgroundColor: cream,
+        foregroundColor: moss,
+        surfaceTintColor: Colors.transparent,
+        titleTextStyle: TextStyle(
+          fontFamily: 'Georgia',
+          fontSize: 22,
+          fontWeight: FontWeight.w700,
+          color: moss,
         ),
+      ),
+      cardTheme: CardThemeData(
+        color: paper,
+        elevation: 0,
+        margin: EdgeInsets.zero,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(20)),
+          side: BorderSide(color: line),
+        ),
+      ),
+      dividerTheme: const DividerThemeData(color: line, space: 1),
+      listTileTheme: const ListTileThemeData(iconColor: moss),
+      floatingActionButtonTheme: const FloatingActionButtonThemeData(
+        backgroundColor: clay,
+        foregroundColor: Colors.white,
+        elevation: 0,
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+          backgroundColor: moss,
+          foregroundColor: Colors.white,
+          elevation: 0,
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(16),
           ),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-        ),
         filled: true,
+        fillColor: paper,
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(16),
+          borderSide: const BorderSide(color: line),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(16),
+          borderSide: const BorderSide(color: line),
+        ),
       ),
     );
   }
 
   static ThemeData get darkTheme {
+    const night = Color(0xFF12211B);
+    const card = Color(0xFF1B3128);
     return ThemeData(
       useMaterial3: true,
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: primaryBlue,
+      brightness: Brightness.dark,
+      scaffoldBackgroundColor: night,
+      fontFamily: 'Georgia',
+      colorScheme: const ColorScheme(
         brightness: Brightness.dark,
+        primary: Color(0xFF8FCBB0),
+        onPrimary: Color(0xFF083024),
+        secondary: Color(0xFFE0A090),
+        onSecondary: Color(0xFF3A1610),
+        error: Color(0xFFFFB4AB),
+        onError: Color(0xFF690005),
+        surface: card,
+        onSurface: Color(0xFFF3EDE2),
       ),
-      textTheme: GoogleFonts.interTextTheme(ThemeData.dark().textTheme),
-      appBarTheme: AppBarTheme(
-        centerTitle: true,
+      appBarTheme: const AppBarTheme(
+        centerTitle: false,
         elevation: 0,
-        titleTextStyle: GoogleFonts.inter(
-          fontSize: 20,
-          fontWeight: FontWeight.w600,
+        scrolledUnderElevation: 0,
+        backgroundColor: night,
+        foregroundColor: Color(0xFFF3EDE2),
+        surfaceTintColor: Colors.transparent,
+        titleTextStyle: TextStyle(
+          fontFamily: 'Georgia',
+          fontSize: 22,
+          fontWeight: FontWeight.w700,
+          color: Color(0xFFF3EDE2),
+        ),
+      ),
+      cardTheme: const CardThemeData(
+        color: card,
+        elevation: 0,
+        margin: EdgeInsets.zero,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(20)),
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+          backgroundColor: const Color(0xFF8FCBB0),
+          foregroundColor: const Color(0xFF083024),
+          elevation: 0,
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(16),
           ),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-        ),
         filled: true,
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(16),
+        ),
       ),
     );
   }

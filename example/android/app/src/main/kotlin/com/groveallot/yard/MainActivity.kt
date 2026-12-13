@@ -1,4 +1,4 @@
-package com.RentKit.inventory
+package com.groveallot.yard
 
 import io.flutter.embedding.android.FlutterActivity
 

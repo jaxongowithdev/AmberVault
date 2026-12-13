@@ -1,4 +1,4 @@
-// RentKit - Main Bottom Navigation
+// GroveAllot - Yard dock
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -22,36 +22,122 @@ class MainNavigator extends ConsumerWidget {
     ];
 
     return Scaffold(
-      body: IndexedStack(
-        index: currentIndex,
-        children: screens,
+      body: Stack(
+        children: [
+          IndexedStack(
+            index: currentIndex,
+            children: screens,
+          ),
+          const _ShotTour(),
+        ],
       ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: currentIndex,
-        onDestinationSelected: (index) {
+      bottomNavigationBar: _YardDock(
+        currentIndex: currentIndex,
+        onSelected: (index) {
           ref.read(navigationIndexProvider.notifier).state = index;
         },
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.dashboard_outlined),
-            selectedIcon: Icon(Icons.dashboard),
-            label: 'Dashboard',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.inventory_2_outlined),
-            selectedIcon: Icon(Icons.inventory_2),
-            label: 'Equipment',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.receipt_long_outlined),
-            selectedIcon: Icon(Icons.receipt_long),
-            label: 'Rentals',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.people_outline),
-            selectedIcon: Icon(Icons.people),
-            label: 'Customers',
-          ),
+      ),
+    );
+  }
+}
+
+class _ShotTour extends ConsumerStatefulWidget {
+  const _ShotTour();
+
+  @override
+  ConsumerState<_ShotTour> createState() => _ShotTourState();
+}
+
+class _ShotTourState extends ConsumerState<_ShotTour> {
+  static const bool _enabled = bool.fromEnvironment('SHOTS');
+
+  @override
+  void initState() {
+    super.initState();
+    if (!_enabled) return;
+    const steps = <int>[1, 2, 3, 0];
+    for (var i = 0; i < steps.length; i++) {
+      final index = steps[i];
+      Future<void>.delayed(Duration(seconds: 4 + (i * 3)), () {
+        if (!mounted) return;
+        ref.read(navigationIndexProvider.notifier).state = index;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => const SizedBox.shrink();
+}
+
+class _YardDock extends StatelessWidget {
+  const _YardDock({
+    required this.currentIndex,
+    required this.onSelected,
+  });
+
+  final int currentIndex;
+  final ValueChanged<int> onSelected;
+
+  static const _items = <(IconData, IconData, String)>[
+    (Icons.park_outlined, Icons.park, 'Yard'),
+    (Icons.grass_outlined, Icons.grass, 'Beds'),
+    (Icons.event_note_outlined, Icons.event_note, 'Seasons'),
+    (Icons.groups_outlined, Icons.groups, 'Gardeners'),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: const BoxDecoration(
+        color: Color(0xFFFFFBF5),
+        border: Border(top: BorderSide(color: Color(0xFFE4D9CC))),
+      ),
+      padding: const EdgeInsets.fromLTRB(10, 8, 10, 16),
+      child: Row(
+        children: [
+          for (var i = 0; i < _items.length; i++)
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 3),
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(16),
+                  onTap: () => onSelected(i),
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 180),
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    decoration: BoxDecoration(
+                      color: i == currentIndex
+                          ? const Color(0xFF1F4D3A)
+                          : Colors.transparent,
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          i == currentIndex ? _items[i].$2 : _items[i].$1,
+                          size: 22,
+                          color: i == currentIndex
+                              ? const Color(0xFFFFFBF5)
+                              : const Color(0xFF5C6B62),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          _items[i].$3,
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w700,
+                            color: i == currentIndex
+                                ? const Color(0xFFFFFBF5)
+                                : const Color(0xFF5C6B62),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
         ],
       ),
     );

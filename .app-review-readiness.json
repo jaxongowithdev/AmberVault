@@ -1,0 +1,23 @@
+{
+  "build": "1.0.0 (1)",
+  "checked_on": "2026-12-13",
+  "enforce": true,
+  "checks": {
+    "demo_account": "n/a",
+    "live_backend": "n/a",
+    "review_notes": "pass",
+    "screenshots_match_build": "todo",
+    "account_deletion_device_test": "n/a",
+    "privacy_labels_match_runtime": "pass",
+    "iap_reachable_by_reviewer": "n/a"
+  },
+  "notes": {
+    "demo_account": "No accounts and no sign-in. First launch loads sample beds, gardeners, and seasons. Review notes in com.groveallot.yard.json say so.",
+    "live_backend": "No backend. Records stay in on-device SQLite.",
+    "review_notes": "Review notes name the Yard, Beds, Seasons, and Gardeners dock and Settings.",
+    "screenshots_match_build": "Replace srcs captures from this GroveAllot build before submit, then set this check to pass.",
+    "account_deletion_device_test": "The app does not create a user account. Settings includes Clear All Data for records stored on the device.",
+    "privacy_labels_match_runtime": "No account, no analytics, no ads, and no network calls. Google Fonts runtime fetch is removed. The photo library purpose string is removed because the app does not read photos. App privacy nutrition labels must say data is not collected.",
+    "iap_reachable_by_reviewer": "The app has no in-app purchases and no subscriptions."
+  }
+}

@@ -1,7 +1,7 @@
 name: rentkit_example
-description: "RentKit - Equipment rental manager"
+description: "GroveAllot - Allotment season yard"
 publish_to: 'none'
-version: 1.0.0+2
+version: 1.0.0+1
 environment:
   sdk: ^3.8.0
 
@@ -23,3 +23,5 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  config:
+    enable-swift-package-manager: false

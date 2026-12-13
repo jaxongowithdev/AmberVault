@@ -1,4 +1,4 @@
-// RentKit - Database Layer using Drift
+// GroveAllot - Database Layer using Drift
 import 'dart:io';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
@@ -123,7 +123,7 @@ class FinancialTransactions extends Table {
 // App Settings Table
 class AppSettings extends Table {
   IntColumn get id => integer().autoIncrement()();
-  TextColumn get businessName => text().withDefault(const Constant('My Rental Business'))();
+  TextColumn get businessName => text().withDefault(const Constant('GroveAllot Yard'))();
   TextColumn get businessPhone => text().nullable()();
   TextColumn get businessEmail => text().nullable()();
   TextColumn get currencyCode => text().withDefault(const Constant('USD'))();
@@ -166,14 +166,14 @@ class RentalDatabase extends _$RentalDatabase {
   Future<void> _seedDefaultData() async {
     // Insert default categories
     const defaultCategories = [
-      'Power Tools',
-      'Construction',
-      'Cleaning Equipment',
-      'Gardening',
-      'Event Equipment',
-      'Audio Equipment',
-      'Cameras',
-      'Other',
+      'Raised Beds',
+      'Herb Plots',
+      'Orchard Rows',
+      'Compost Bays',
+      'Greenhouse Benches',
+      'Berry Patches',
+      'Cut Flowers',
+      'Other Plots',
     ];
 
     for (final categoryName in defaultCategories) {
@@ -326,7 +326,7 @@ class RentalDatabase extends _$RentalDatabase {
 LazyDatabase _openConnection() {
   return LazyDatabase(() async {
     final dbFolder = await getApplicationDocumentsDirectory();
-    final file = File(p.join(dbFolder.path, 'rentkit.db'));
+    final file = File(p.join(dbFolder.path, 'groveallot.db'));
     return NativeDatabase(file);
   });
 }

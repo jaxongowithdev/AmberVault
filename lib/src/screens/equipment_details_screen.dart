@@ -1,4 +1,4 @@
-// RentKit - Equipment Details Screen
+// GroveAllot - Bed Details Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:drift/drift.dart' as drift;
@@ -44,7 +44,7 @@ class EquipmentDetailsScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Equipment Details'),
+        title: const Text('Bed Details'),
         actions: [
           IconButton(
             key: const ValueKey('edit_equipment_button'),
@@ -75,7 +75,7 @@ class EquipmentDetailsScreen extends ConsumerWidget {
                   children: [
                     Icon(Icons.build),
                     SizedBox(width: 8),
-                    Text('Mark for Maintenance'),
+                    Text('Mark for Rest'),
                   ],
                 ),
               ),
@@ -85,7 +85,7 @@ class EquipmentDetailsScreen extends ConsumerWidget {
                   children: [
                     Icon(Icons.archive),
                     SizedBox(width: 8),
-                    Text('Archive Equipment'),
+                    Text('Archive Bed'),
                   ],
                 ),
               ),
@@ -112,7 +112,7 @@ class EquipmentDetailsScreen extends ConsumerWidget {
           }
 
           if (!snapshot.hasData || snapshot.data == null) {
-            return const Center(child: Text('Equipment not found'));
+            return const Center(child: Text('Bed not found'));
           }
 
           final equipment = snapshot.data!;
@@ -298,13 +298,13 @@ class EquipmentDetailsScreen extends ConsumerWidget {
                       const SizedBox(height: 16),
                       _InfoRow(
                         icon: Icons.attach_money,
-                        label: 'Rental Price',
+                        label: 'Season Rate',
                         value: '\$${equipment.rentalPrice.toStringAsFixed(2)} / ${equipment.pricingUnit}',
                       ),
                       const SizedBox(height: 12),
                       _InfoRow(
                         icon: Icons.account_balance_wallet,
-                        label: 'Security Deposit',
+                        label: 'Holding Fee',
                         value: '\$${equipment.depositAmount.toStringAsFixed(2)}',
                       ),
                     ],
@@ -363,7 +363,7 @@ class EquipmentDetailsScreen extends ConsumerWidget {
           );
         },
         icon: const Icon(Icons.add),
-        label: const Text('Create Rental'),
+        label: const Text('Open Season'),
       ),
     );
   }
@@ -396,9 +396,9 @@ class EquipmentDetailsScreen extends ConsumerWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete Equipment'),
+        title: const Text('Delete Bed'),
         content: const Text(
-          'Are you sure you want to delete this equipment? This action cannot be undone.',
+          'Are you sure you want to delete this bed? This action cannot be undone.',
         ),
         actions: [
           TextButton(
@@ -414,7 +414,7 @@ class EquipmentDetailsScreen extends ConsumerWidget {
                 Navigator.pop(context); // Close dialog
                 Navigator.pop(context); // Close details screen
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Equipment deleted')),
+                  const SnackBar(content: Text('Bed deleted')),
                 );
               }
             },
@@ -447,7 +447,7 @@ class EquipmentDetailsScreen extends ConsumerWidget {
         SnackBar(
           content: Text(newStatus == RentalConstants.equipmentMaintenance
               ? 'Marked for maintenance'
-              : 'Returned to available'),
+              : 'Handed Back to available'),
         ),
       );
     }
@@ -474,8 +474,8 @@ class EquipmentDetailsScreen extends ConsumerWidget {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(newStatus == RentalConstants.equipmentArchived
-              ? 'Equipment archived'
-              : 'Equipment unarchived'),
+              ? 'Beds archived'
+              : 'Beds unarchived'),
         ),
       );
     }

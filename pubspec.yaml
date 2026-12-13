@@ -1,6 +1,6 @@
 name: user_screen
-description: "RentKit - Equipment rental manager for small businesses. Track inventory, customers, rentals, deposits, and returns. 100% offline with no data collection."
-version: 1.0.0+2
+description: "GroveAllot - Offline allotment yard book. Track beds, gardeners, seasons, holding fees, and handbacks on device. No account and no network."
+version: 1.0.0+1
 
 environment:
   sdk: '>=3.4.0 <4.0.0'
@@ -42,8 +42,6 @@ dependencies:
   # Local notifications
   flutter_local_notifications: ^17.0.0
 
-  # Google Fonts
-  google_fonts: ^6.1.0
 
 dev_dependencies:
   flutter_test:
