@@ -1,4 +1,4 @@
-// CaskLedger - Lot Details Screen
+// KilnSlip - Firing Details Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:drift/drift.dart' as drift;
@@ -52,7 +52,7 @@ class RentalDetailsScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Lot Details'),
+        title: const Text('Firing Details'),
         actions: [
           PopupMenuButton<String>(
             onSelected: (value) {
@@ -78,7 +78,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                   children: [
                     Icon(Icons.check_circle),
                     SizedBox(width: 8),
-                    Text('Confirm Lot'),
+                    Text('Confirm Firing'),
                   ],
                 ),
               ),
@@ -88,7 +88,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                   children: [
                     Icon(Icons.output),
                     SizedBox(width: 8),
-                    Text('Record Fill'),
+                    Text('Record Load'),
                   ],
                 ),
               ),
@@ -98,7 +98,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                   children: [
                     Icon(Icons.assignment_return),
                     SizedBox(width: 8),
-                    Text('Release Cask'),
+                    Text('Unload Piece'),
                   ],
                 ),
               ),
@@ -109,7 +109,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                   children: [
                     Icon(Icons.cancel, color: Colors.red),
                     SizedBox(width: 8),
-                    Text('Cancel Lot', style: TextStyle(color: Colors.red)),
+                    Text('Cancel Firing', style: TextStyle(color: Colors.red)),
                   ],
                 ),
               ),
@@ -125,7 +125,7 @@ class RentalDetailsScreen extends ConsumerWidget {
           }
 
           if (!snapshot.hasData || snapshot.data == null) {
-            return const Center(child: Text('Lot not found'));
+            return const Center(child: Text('Firing not found'));
           }
 
           final rental = snapshot.data!;
@@ -177,7 +177,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Account',
+                        'Potter',
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                       const SizedBox(height: 8),
@@ -197,7 +197,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                           );
                         },
                         loading: () => const LinearProgressIndicator(),
-                        error: (_, __) => const Text('Error loading account'),
+                        error: (_, __) => const Text('Error loading potter'),
                       ),
                     ],
                   ),
@@ -212,7 +212,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Lot Period',
+                        'Firing Period',
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                       const SizedBox(height: 8),
@@ -224,7 +224,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                       const SizedBox(height: 8),
                       _InfoRow(
                         icon: Icons.event,
-                        label: 'Lot End',
+                        label: 'Firing End',
                         value: DateFormat('MMM dd, yyyy').format(rental.expectedReturnDate),
                       ),
                     ],
@@ -240,7 +240,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Casks Items',
+                        'Pieces',
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                       const SizedBox(height: 8),
@@ -300,7 +300,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                       ),
                       const SizedBox(height: 16),
                       _SummaryRow(
-                        label: 'Lot Fee',
+                        label: 'Firing Fee',
                         value: '\$${rental.estimatedRentalCharge.toStringAsFixed(2)}',
                       ),
                       if (rental.discount > 0) ...[
@@ -312,7 +312,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                       ],
                       const SizedBox(height: 8),
                       _SummaryRow(
-                        label: 'Bond',
+                        label: 'Hold',
                         value: '\$${rental.totalDeposit.toStringAsFixed(2)}',
                         isBold: true,
                       ),
@@ -358,7 +358,7 @@ class RentalDetailsScreen extends ConsumerWidget {
     );
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Lot confirmed')),
+        const SnackBar(content: Text('Firing confirmed')),
       );
     }
   }
@@ -367,8 +367,8 @@ class RentalDetailsScreen extends ConsumerWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Cancel Lot'),
-        content: const Text('Are you sure you want to cancel this lot?'),
+        title: const Text('Cancel Firing'),
+        content: const Text('Are you sure you want to cancel this firing?'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
@@ -388,7 +388,7 @@ class RentalDetailsScreen extends ConsumerWidget {
               if (context.mounted) {
                 Navigator.pop(context); // Close dialog
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Lot cancelled')),
+                  const SnackBar(content: Text('Firing cancelled')),
                 );
               }
             },
@@ -408,13 +408,13 @@ class RentalDetailsScreen extends ConsumerWidget {
       context: context,
       builder: (dialogContext) => StatefulBuilder(
         builder: (context, setState) => AlertDialog(
-          title: const Text('Record Fill'),
+          title: const Text('Record Load'),
           content: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Cask condition at fill:'),
+                const Text('Piece condition at load:'),
                 const SizedBox(height: 8),
                 DropdownButtonFormField<String>(
                   value: selectedCondition,
@@ -435,7 +435,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                   controller: accessoriesController,
                   decoration: const InputDecoration(
                     labelText: 'Accessories Included (Optional)',
-                    hintText: 'e.g., bung, hoop, chalk',
+                    hintText: 'e.g., chip, crack, foot',
                   ),
                   maxLines: 2,
                 ),
@@ -444,7 +444,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                   controller: notesController,
                   decoration: const InputDecoration(
                     labelText: 'Notes (Optional)',
-                    hintText: 'Fill notes',
+                    hintText: 'Load notes',
                   ),
                   maxLines: 3,
                 ),
@@ -467,7 +467,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                     Navigator.pop(dialogContext);
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(
-                        content: Text('Fill already recorded for this lot'),
+                        content: Text('Load already recorded for this firing'),
                         backgroundColor: Colors.orange,
                       ),
                     );
@@ -502,11 +502,11 @@ class RentalDetailsScreen extends ConsumerWidget {
                 if (dialogContext.mounted) {
                   Navigator.pop(dialogContext);
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Fill recorded')),
+                    const SnackBar(content: Text('Load recorded')),
                   );
                 }
               },
-              child: const Text('Record Fill'),
+              child: const Text('Record Load'),
             ),
           ],
         ),

@@ -1,5 +1,5 @@
 name: user_screen
-description: "CaskLedger - Offline barrel ledger. Track casks, accounts, lots, bonds, and releases on device. No sign-in and no network."
+description: "KilnSlip - Offline pottery firing book. Track pieces, potters, firings, holds, and unloads on device. No sign-in and no network."
 version: 1.0.0+1
 
 environment:

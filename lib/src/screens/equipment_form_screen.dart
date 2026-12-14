@@ -1,4 +1,4 @@
-// CaskLedger - Equipment Form (Add/Edit)
+// KilnSlip - Equipment Form (Add/Edit)
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -152,8 +152,8 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(widget.equipmentId != null
-                ? 'Cask updated'
-                : 'Cask added'),
+                ? 'Piece updated'
+                : 'Piece added'),
           ),
         );
         Navigator.pop(context);
@@ -177,7 +177,7 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.equipmentId != null ? 'Edit Cask' : 'Add Cask'),
+        title: Text(widget.equipmentId != null ? 'Edit Piece' : 'Add Piece'),
         actions: [
           if (_isLoading)
             const Center(
@@ -215,12 +215,12 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                     key: const ValueKey('equipment_name_field'),
                     controller: _nameController,
                     decoration: const InputDecoration(
-                      labelText: 'Cask Name *',
-                      hintText: 'e.g., Oak Barrel 12',
+                      labelText: 'Piece Name *',
+                      hintText: 'e.g., Stoneware Bowl 12',
                     ),
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
-                        return 'Please enter a cask name';
+                        return 'Please enter a piece name';
                       }
                       return null;
                     },
@@ -231,7 +231,7 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                     controller: _assetCodeController,
                     decoration: const InputDecoration(
                       labelText: 'Asset Code *',
-                      hintText: 'e.g., CASK-OAK-12',
+                      hintText: 'e.g., WARE-BWL-12',
                     ),
                     textCapitalization: TextCapitalization.characters,
                     validator: (value) {
@@ -284,7 +284,7 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                           controller: _brandController,
                           decoration: const InputDecoration(
                             labelText: 'Brand (Optional)',
-                            hintText: 'e.g., Rick A',
+                            hintText: 'e.g., Shelf A',
                           ),
                         ),
                       ),
@@ -305,7 +305,7 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                     controller: _descriptionController,
                     decoration: const InputDecoration(
                       labelText: 'Description (Optional)',
-                      hintText: 'What is aging in this cask',
+                      hintText: 'What this piece is for',
                     ),
                     maxLines: 3,
                   ),
@@ -346,7 +346,7 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                           key: const ValueKey('rental_price_field'),
                           controller: _rentalPriceController,
                           decoration: const InputDecoration(
-                            labelText: 'Lot Rate *',
+                            labelText: 'Firing Rate *',
                             hintText: '0.00',
                             prefixText: '\$ ',
                           ),
@@ -392,18 +392,18 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                     key: const ValueKey('deposit_field'),
                     controller: _depositController,
                     decoration: const InputDecoration(
-                      labelText: 'Bond *',
+                      labelText: 'Hold *',
                       hintText: '0.00',
                       prefixText: '\$ ',
                     ),
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Please enter deposit amount';
+                        return 'Please enter a hold amount';
                       }
                       final deposit = double.tryParse(value);
                       if (deposit == null || deposit < 0) {
-                        return 'Deposit must be 0 or greater';
+                        return 'Hold must be 0 or greater';
                       }
                       return null;
                     },
@@ -439,8 +439,8 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                   TextFormField(
                     controller: _locationController,
                     decoration: const InputDecoration(
-                      labelText: 'Rick Location (Optional)',
-                      hintText: 'e.g., Rick A, bay 2',
+                      labelText: 'Shelf Location (Optional)',
+                      hintText: 'e.g., Shelf A, bay 2',
                     ),
                   ),
                   const SizedBox(height: 16),
@@ -471,7 +471,7 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                     ),
                     items: const [
                       DropdownMenuItem(value: RentalConstants.equipmentAvailable, child: Text('Available')),
-                      DropdownMenuItem(value: RentalConstants.equipmentMaintenance, child: Text('Cooperage')),
+                      DropdownMenuItem(value: RentalConstants.equipmentMaintenance, child: Text('Mend')),
                       DropdownMenuItem(value: RentalConstants.equipmentArchived, child: Text('Archived')),
                     ],
                     onChanged: (value) {
@@ -496,7 +496,7 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                     child: Padding(
                       padding: const EdgeInsets.all(16),
                       child: Text(
-                        widget.equipmentId != null ? 'Update Cask' : 'Add Cask',
+                        widget.equipmentId != null ? 'Update Piece' : 'Add Piece',
                         style: const TextStyle(fontSize: 16),
                       ),
                     ),

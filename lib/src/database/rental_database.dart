@@ -1,4 +1,4 @@
-// CaskLedger - Database Layer using Drift
+// KilnSlip - Database Layer using Drift
 import 'dart:io';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
@@ -123,7 +123,7 @@ class FinancialTransactions extends Table {
 // App Settings Table
 class AppSettings extends Table {
   IntColumn get id => integer().autoIncrement()();
-  TextColumn get businessName => text().withDefault(const Constant('CaskLedger Cellar'))();
+  TextColumn get businessName => text().withDefault(const Constant('KilnSlip Studio'))();
   TextColumn get businessPhone => text().nullable()();
   TextColumn get businessEmail => text().nullable()();
   TextColumn get currencyCode => text().withDefault(const Constant('USD'))();
@@ -166,14 +166,14 @@ class RentalDatabase extends _$RentalDatabase {
   Future<void> _seedDefaultData() async {
     // Insert default categories
     const defaultCategories = [
-      'Bourbon Casks',
-      'Rye Casks',
-      'Malt Casks',
-      'Sherry Butts',
-      'Rum Puncheons',
-      'Port Pipes',
-      'New Oak',
-      'Other Casks',
+      'Bowls',
+      'Mugs',
+      'Plates',
+      'Vases',
+      'Tiles',
+      'Sculpture',
+      'Planters',
+      'Other Ware',
     ];
 
     for (final categoryName in defaultCategories) {
@@ -326,7 +326,7 @@ class RentalDatabase extends _$RentalDatabase {
 LazyDatabase _openConnection() {
   return LazyDatabase(() async {
     final dbFolder = await getApplicationDocumentsDirectory();
-    final file = File(p.join(dbFolder.path, 'caskledger.db'));
+    final file = File(p.join(dbFolder.path, 'kilnslip.db'));
     return NativeDatabase(file);
   });
 }

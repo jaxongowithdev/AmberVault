@@ -1,4 +1,4 @@
-// CaskLedger - Dashboard Screen
+// KilnSlip - Dashboard Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -22,8 +22,8 @@ class BusinessDashboard extends ConsumerWidget {
       appBar: AppBar(
         title: settingsAsync.when(
           data: (settings) => Text(settings.businessName),
-          loading: () => const Text('CaskLedger'),
-          error: (_, __) => const Text('CaskLedger'),
+          loading: () => const Text('KilnSlip'),
+          error: (_, __) => const Text('KilnSlip'),
         ),
         actions: [
           IconButton(
@@ -49,21 +49,17 @@ class BusinessDashboard extends ConsumerWidget {
             Container(
               width: double.infinity,
               padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(4),
-                gradient: const LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [Color(0xFF7A2E1B), Color(0xFFA35A32)],
-                ),
+              decoration: const BoxDecoration(
+                color: Color(0xFF1C3D5A),
+                borderRadius: BorderRadius.all(Radius.circular(22)),
               ),
               child: const Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'ON THE RACK',
+                    'IN THE KILN',
                     style: TextStyle(
-                      color: Color(0xFFE8CDB0),
+                      color: Color(0xFFC5D7E4),
                       fontSize: 12,
                       letterSpacing: 1.4,
                       fontWeight: FontWeight.w700,
@@ -71,18 +67,18 @@ class BusinessDashboard extends ConsumerWidget {
                   ),
                   SizedBox(height: 6),
                   Text(
-                    'CaskLedger cellar',
+                    'KilnSlip studio',
                     style: TextStyle(
-                      color: Color(0xFFFBF6EE),
+                      color: Color(0xFFF4F7FA),
                       fontSize: 28,
                       fontWeight: FontWeight.w700,
-                      fontFamily: 'Avenir Next',
+                      fontFamily: 'Palatino',
                     ),
                   ),
                   SizedBox(height: 6),
                   Text(
-                    'Casks, accounts, and releases stay on this device.',
-                    style: TextStyle(color: Color(0xFFE8CDB0), height: 1.3),
+                    'Pieces, potters, and unloads stay on this device.',
+                    style: TextStyle(color: Color(0xFFC5D7E4), height: 1.3),
                   ),
                 ],
               ),
@@ -100,7 +96,7 @@ class BusinessDashboard extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Casks in the cellar',
+                      'Pieces in the studio',
                       style: Theme.of(context).textTheme.titleLarge,
                     ),
                     const SizedBox(height: 16),
@@ -111,7 +107,7 @@ class BusinessDashboard extends ConsumerWidget {
                             title: 'Total',
                             value: '$totalEquipment',
                             icon: Icons.inventory_2,
-                            color: const Color(0xFF7A2E1B),
+                            color: const Color(0xFF1C3D5A),
                           ),
                         ),
                         const SizedBox(width: 12),
@@ -120,7 +116,7 @@ class BusinessDashboard extends ConsumerWidget {
                             title: 'Available',
                             value: '$availableCount',
                             icon: Icons.check_circle,
-                            color: const Color(0xFF8C5A2A),
+                            color: const Color(0xFF2A7A6A),
                           ),
                         ),
                       ],
@@ -130,19 +126,19 @@ class BusinessDashboard extends ConsumerWidget {
                       children: [
                         Expanded(
                           child: _StatCard(
-                            title: 'Filled',
+                            title: 'In kiln',
                             value: '$rentedCount',
                             icon: Icons.shopping_bag,
-                            color: const Color(0xFFC9854A),
+                            color: const Color(0xFF2A9D8F),
                           ),
                         ),
                         const SizedBox(width: 12),
                         Expanded(
                           child: _StatCard(
-                            title: 'Cooperage',
+                            title: 'Mend',
                             value: '$maintenanceCount',
                             icon: Icons.build,
-                            color: const Color(0xFF8A8175),
+                            color: const Color(0xFF7A8794),
                           ),
                         ),
                       ],
@@ -174,7 +170,7 @@ class BusinessDashboard extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Open lots',
+                      'Open firings',
                       style: Theme.of(context).textTheme.titleLarge,
                     ),
                     const SizedBox(height: 16),
@@ -185,7 +181,7 @@ class BusinessDashboard extends ConsumerWidget {
                             title: 'Active',
                             value: '$activeRentals',
                             icon: Icons.pending_actions,
-                            color: const Color(0xFF7A2E1B),
+                            color: const Color(0xFF1C3D5A),
                           ),
                         ),
                         const SizedBox(width: 12),
@@ -194,7 +190,7 @@ class BusinessDashboard extends ConsumerWidget {
                             title: 'Due Today',
                             value: '$todayReturns',
                             icon: Icons.today,
-                            color: const Color(0xFFB86A2A),
+                            color: const Color(0xFFC47B2A),
                           ),
                         ),
                       ],
@@ -213,9 +209,9 @@ class BusinessDashboard extends ConsumerWidget {
               error: (error, _) => Center(child: Text('Error: $error')),
             ),
             const SizedBox(height: 24),
-            // Cellar tasks
+            // Studio tasks
             Text(
-              'Cellar tasks',
+              'Studio tasks',
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 16),
@@ -225,7 +221,7 @@ class BusinessDashboard extends ConsumerWidget {
               children: [
                 _QuickActionButton(
                   key: const ValueKey('add_equipment_button'),
-                  label: 'Add Cask',
+                  label: 'Add Piece',
                   icon: Icons.add_box,
                   onPressed: () {
                     Navigator.push(
@@ -238,7 +234,7 @@ class BusinessDashboard extends ConsumerWidget {
                 ),
                 _QuickActionButton(
                   key: const ValueKey('create_rental_button'),
-                  label: 'Open Lot',
+                  label: 'Open Firing',
                   icon: Icons.receipt,
                   onPressed: () {
                     Navigator.push(
@@ -251,7 +247,7 @@ class BusinessDashboard extends ConsumerWidget {
                 ),
                 _QuickActionButton(
                   key: const ValueKey('add_customer_button'),
-                  label: 'Add Account',
+                  label: 'Add Potter',
                   icon: Icons.person_add,
                   onPressed: () {
                     Navigator.push(
@@ -264,7 +260,7 @@ class BusinessDashboard extends ConsumerWidget {
                 ),
                 _QuickActionButton(
                   key: const ValueKey('process_return_button'),
-                  label: 'Release Cask',
+                  label: 'Unload Piece',
                   icon: Icons.assignment_return,
                   onPressed: () {
                     Navigator.push(
@@ -298,44 +294,29 @@ class _StatCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+      padding: const EdgeInsets.fromLTRB(14, 14, 14, 12),
       decoration: BoxDecoration(
-        color: const Color(0xFFFBF6EE),
-        borderRadius: BorderRadius.circular(4),
-        border: Border.all(color: const Color(0xFFE4D3C4)),
+        color: const Color(0xFF1C3D5A),
+        borderRadius: BorderRadius.circular(22),
       ),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            width: 6,
-            height: 36,
-            decoration: BoxDecoration(
-              color: color,
-              borderRadius: BorderRadius.circular(6),
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  value,
-                  style: const TextStyle(
-                    fontFamily: 'Avenir Next',
-                    fontSize: 26,
-                    fontWeight: FontWeight.w700,
-                    color: Color(0xFF2B1812),
-                  ),
-                ),
-                Text(
-                  title,
-                  style: const TextStyle(color: Color(0xFF6E584C), fontSize: 13),
-                ),
-              ],
-            ),
-          ),
           Icon(icon, color: color, size: 18),
+          const SizedBox(height: 8),
+          Text(
+            value,
+            style: const TextStyle(
+              fontFamily: 'Palatino',
+              fontSize: 28,
+              fontWeight: FontWeight.w700,
+              color: Color(0xFFF4F7FA),
+            ),
+          ),
+          Text(
+            title,
+            style: const TextStyle(color: Color(0xFFC5D7E4), fontSize: 13),
+          ),
         ],
       ),
     );
@@ -358,15 +339,15 @@ class _QuickActionButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       width: (MediaQuery.of(context).size.width - 52) / 2,
-      child: OutlinedButton.icon(
+      child: FilledButton.icon(
         onPressed: onPressed,
         icon: Icon(icon, size: 18),
         label: Text(label),
-        style: OutlinedButton.styleFrom(
-          foregroundColor: const Color(0xFF7A2E1B),
-          side: const BorderSide(color: Color(0xFF7A2E1B)),
+        style: FilledButton.styleFrom(
+          backgroundColor: const Color(0xFF2A9D8F),
+          foregroundColor: const Color(0xFFF4F7FA),
           padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 10),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
         ),
       ),
     );

@@ -1,4 +1,4 @@
-// CaskLedger - Rental Constants
+// KilnSlip - Rental Constants
 class RentalConstants {
   // Rental Status
   static const String statusDraft = 'draft';
@@ -42,14 +42,14 @@ class RentalConstants {
 
   // Default Categories
   static const List<String> defaultCategories = [
-    'Bourbon Casks',
-    'Rye Casks',
-    'Malt Casks',
-    'Sherry Butts',
-    'Rum Puncheons',
-    'Port Pipes',
-    'New Oak',
-    'Other Casks',
+    'Bowls',
+    'Mugs',
+    'Plates',
+    'Vases',
+    'Tiles',
+    'Sculpture',
+    'Planters',
+    'Other Ware',
   ];
 
   // Date Formats

@@ -5,10 +5,10 @@
 // 'flutter create' template.
 
 // The application's name. By default this is also the title of the Flutter window.
-PRODUCT_NAME = CaskLedger
+PRODUCT_NAME = KilnSlip
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.caskledger.lots
+PRODUCT_BUNDLE_IDENTIFIER = com.kilnslip.firings
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2026 CaskLedger Studio. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2026 KilnSlip Studio. All rights reserved.

@@ -1,5 +1,5 @@
 name: rentkit_example
-description: "CaskLedger - Barrel lot book"
+description: "KilnSlip - Studio firing book"
 publish_to: 'none'
 version: 1.0.0+1
 environment:

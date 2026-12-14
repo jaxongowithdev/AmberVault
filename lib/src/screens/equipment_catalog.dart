@@ -1,4 +1,4 @@
-// CaskLedger - Equipment List Screen
+// KilnSlip - Equipment List Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -25,7 +25,7 @@ class _EquipmentCatalogState extends ConsumerState<EquipmentCatalog> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Casks'),
+        title: const Text('Pieces'),
         actions: [
           PopupMenuButton<String>(
             icon: const Icon(Icons.filter_list),
@@ -46,11 +46,11 @@ class _EquipmentCatalogState extends ConsumerState<EquipmentCatalog> {
               ),
               const PopupMenuItem(
                 value: RentalConstants.equipmentRented,
-                child: Text('Filled'),
+                child: Text('In kiln'),
               ),
               const PopupMenuItem(
                 value: RentalConstants.equipmentMaintenance,
-                child: Text('Cooperage'),
+                child: Text('Mend'),
               ),
             ],
           ),
@@ -64,7 +64,7 @@ class _EquipmentCatalogState extends ConsumerState<EquipmentCatalog> {
             child: TextField(
               key: const ValueKey('equipment_search_field'),
               decoration: const InputDecoration(
-                hintText: 'Search casks...',
+                hintText: 'Search pieces...',
                 prefixIcon: Icon(Icons.search),
               ),
               onChanged: (value) {
@@ -146,7 +146,7 @@ class _EquipmentCatalogState extends ConsumerState<EquipmentCatalog> {
                         Icon(Icons.inventory_2_outlined, size: 64, color: Colors.grey[400]),
                         const SizedBox(height: 16),
                         Text(
-                          'No casks found',
+                          'No pieces found',
                           style: Theme.of(context).textTheme.titleMedium,
                         ),
                         const SizedBox(height: 8),
