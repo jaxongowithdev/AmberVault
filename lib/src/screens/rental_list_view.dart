@@ -1,4 +1,4 @@
-// BerthBook - Rentals List Screen
+// CameBook - Rentals List Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -23,7 +23,7 @@ class _RentalListViewState extends ConsumerState<RentalListView> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Charters'),
+        title: const Text('Works'),
         actions: [
           PopupMenuButton<String>(
             icon: const Icon(Icons.filter_list),
@@ -88,11 +88,11 @@ class _RentalListViewState extends ConsumerState<RentalListView> {
                   Icon(Icons.receipt_long_outlined, size: 64, color: Colors.grey[400]),
                   const SizedBox(height: 16),
                   Text(
-                    'No charters found',
+                    'No works found',
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                   const SizedBox(height: 8),
-                  const Text('Open your first charter'),
+                  const Text('Open your first work'),
                 ],
               ),
             );
@@ -200,14 +200,14 @@ class _RentalCard extends ConsumerWidget {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Skipper: ${customer.name}'),
+                Text('Patron: ${customer.name}'),
                 Text('Due: ${dateFormat.format(rental.expectedReturnDate)}'),
-                Text('\$${rental.estimatedRentalCharge.toStringAsFixed(2)} | Mooring: \$${rental.totalDeposit.toStringAsFixed(2)}'),
+                Text('\$${rental.estimatedRentalCharge.toStringAsFixed(2)} | Came: \$${rental.totalDeposit.toStringAsFixed(2)}'),
               ],
             );
           },
           loading: () => const Text('Loading...'),
-          error: (_, __) => const Text('Error loading skipper'),
+          error: (_, __) => const Text('Error loading patron'),
         ),
         trailing: Chip(
           label: Text(

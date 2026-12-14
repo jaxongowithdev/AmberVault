@@ -1,4 +1,4 @@
-// BerthBook - Settings Screen
+// CameBook - Settings Screen
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
@@ -14,7 +14,7 @@ import '../services/demo_data_service.dart';
 import '../services/backup_service.dart';
 
 const String privacyPolicyUrl =
-    'https://freeprivacyone.netdummy.org/BERTHBOOK_privacy.html';
+    'https://freeprivacyone.netdummy.org/CAMEBOOK_privacy.html';
 
 class AppPreferences extends ConsumerWidget {
   const AppPreferences({super.key});
@@ -40,12 +40,12 @@ class AppPreferences extends ConsumerWidget {
             ),
             ListTile(
               leading: const Icon(Icons.business),
-              title: const Text('Quay Name'),
+              title: const Text('Bench Name'),
               subtitle: Text(settings.businessName),
               trailing: const Icon(Icons.edit),
               onTap: () => _showEditDialog(
                 context,
-                'Quay Name',
+                'Bench Name',
                 settings.businessName,
                 (value) async {
                   await database.updateSettings(
@@ -141,7 +141,7 @@ class AppPreferences extends ConsumerWidget {
             ),
             ListTile(
               leading: const Icon(Icons.alarm),
-              title: const Text('Charter End Reminder'),
+              title: const Text('Work End Reminder'),
               subtitle: Text('${settings.defaultReminderDays} day(s) before'),
               trailing: const Icon(Icons.arrow_forward_ios, size: 16),
               onTap: () => _showReminderDialog(context, settings, (days) async {
@@ -266,7 +266,7 @@ class AppPreferences extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.download),
               title: const Text('Export Reports'),
-              subtitle: const Text('Export charter data as CSV'),
+              subtitle: const Text('Export work data as CSV'),
               onTap: () async {
                 try {
                   final rentals = await database.getAllRentalOrders();
@@ -274,7 +274,7 @@ class AppPreferences extends ConsumerWidget {
 
                   // Create CSV content
                   final csv = StringBuffer();
-                  csv.writeln('Order Number,Skipper,Start Date,Haul Date,Status,Amount,Mooring');
+                  csv.writeln('Order Number,Patron,Start Date,Set Date,Status,Amount,Came');
 
                   for (final rental in rentals) {
                     final customer = customers.firstWhere((c) => c.id == rental.customerId);
@@ -296,7 +296,7 @@ class AppPreferences extends ConsumerWidget {
                   final file = File(filePath);
                   await file.writeAsString(csv.toString());
 
-                  await Share.shareXFiles([XFile(filePath)], text: 'Charters Report');
+                  await Share.shareXFiles([XFile(filePath)], text: 'Works Report');
 
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
@@ -323,7 +323,7 @@ class AppPreferences extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.cloud_download),
               title: const Text('Load Demo Data'),
-              subtitle: const Text('Add sample slips, skippers, and charters'),
+              subtitle: const Text('Add sample panels, patrons, and works'),
               onTap: () async {
                 final database = ref.read(databaseProvider);
                 final demoService = DemoDataService(database);
@@ -349,13 +349,13 @@ class AppPreferences extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.delete_sweep, color: Colors.red),
               title: const Text('Clear All Data', style: TextStyle(color: Colors.red)),
-              subtitle: const Text('Delete all slips, skippers, and charters'),
+              subtitle: const Text('Delete all panels, patrons, and works'),
               onTap: () {
                 showDialog(
                   context: context,
                   builder: (context) => AlertDialog(
                     title: const Text('Clear All Data'),
-                    content: const Text('Are you sure? This will delete ALL slips, skippers, and charters. This action cannot be undone.'),
+                    content: const Text('Are you sure? This will delete ALL panels, patrons, and works. This action cannot be undone.'),
                     actions: [
                       TextButton(
                         onPressed: () => Navigator.pop(context),
@@ -407,13 +407,13 @@ class AppPreferences extends ConsumerWidget {
                   title: const Text('Privacy Policy'),
                   content: const SingleChildScrollView(
                     child: Text(
-                      'BerthBook Privacy Policy\n$privacyPolicyUrl\n\n'
+                      'CameBook Privacy Policy\n$privacyPolicyUrl\n\n'
                       '1. Data Storage:\n'
                       'All your data is stored locally on your device. We do not collect, transmit, or store any data on external servers.\n\n'
                       '2. Offline Operation:\n'
-                      'BerthBook works completely offline. No internet connection is required or used.\n\n'
+                      'CameBook works completely offline. No internet connection is required or used.\n\n'
                       '3. Data Ownership:\n'
-                      'You own all data created in BerthBook. You can export, backup, and delete your data at any time.\n\n'
+                      'You own all data created in CameBook. You can export, backup, and delete your data at any time.\n\n'
                       '4. No Tracking:\n'
                       'We do not use analytics, tracking, or advertising services.\n\n'
                       '5. Backups:\n'
@@ -442,7 +442,7 @@ class AppPreferences extends ConsumerWidget {
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('BerthBook Support\n', style: TextStyle(fontWeight: FontWeight.bold)),
+                        Text('CameBook Support\n', style: TextStyle(fontWeight: FontWeight.bold)),
                         Text('Version: 1.0.0\n'),
                         Text('Need help?\n'),
                         Text('• Check the user guide in each section\n'),
@@ -450,14 +450,14 @@ class AppPreferences extends ConsumerWidget {
                         Text('• Backup your data regularly\n'),
                         SizedBox(height: 16),
                         Text('Features:\n', style: TextStyle(fontWeight: FontWeight.bold)),
-                        Text('✓ Slip Management\n'),
-                        Text('✓ Skipper Management\n'),
-                        Text('✓ Charter Tracking\n'),
-                        Text('✓ Slip Haul\n'),
-                        Text('✓ Mooring Records\n'),
+                        Text('✓ Panel Management\n'),
+                        Text('✓ Patron Management\n'),
+                        Text('✓ Work Tracking\n'),
+                        Text('✓ Panel Set\n'),
+                        Text('✓ Came Records\n'),
                         Text('✓ Backup & Restore\n'),
                         SizedBox(height: 16),
-                        Text('Thank you for using BerthBook!'),
+                        Text('Thank you for using CameBook!'),
                       ],
                     ),
                   ),
@@ -610,7 +610,7 @@ class AppPreferences extends ConsumerWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Charter Reminder'),
+        title: const Text('Work Reminder'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: days.map((day) {

@@ -1,4 +1,4 @@
-// BerthBook - Quay dock
+// CameBook - Bench dock
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -79,55 +79,51 @@ class _YardDock extends StatelessWidget {
   final ValueChanged<int> onSelected;
 
   static const _items = <(IconData, IconData, String)>[
-    (Icons.directions_boat_outlined, Icons.directions_boat, 'Quay'),
-    (Icons.dashboard_outlined, Icons.dashboard, 'Slips'),
-    (Icons.event_outlined, Icons.event, 'Charters'),
-    (Icons.badge_outlined, Icons.badge, 'Skippers'),
+    (Icons.wb_incandescent_outlined, Icons.wb_incandescent, 'Bench'),
+    (Icons.window_outlined, Icons.window, 'Panels'),
+    (Icons.architecture_outlined, Icons.architecture, 'Works'),
+    (Icons.person_outline, Icons.person, 'Patrons'),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
-        color: Color(0xFFF7FBFA),
-        border: Border(top: BorderSide(color: Color(0xFFD5E4E2))),
-      ),
-      padding: const EdgeInsets.fromLTRB(4, 6, 4, 10),
+      color: const Color(0xFF2A2420),
+      padding: const EdgeInsets.fromLTRB(6, 10, 6, 14),
       child: Row(
         children: [
           for (var i = 0; i < _items.length; i++)
             Expanded(
               child: InkWell(
                 onTap: () => onSelected(i),
-                child: Container(
-                  padding: const EdgeInsets.only(top: 6, bottom: 4),
-                  decoration: BoxDecoration(
-                    border: Border(
-                      bottom: BorderSide(
-                        color: i == currentIndex ? const Color(0xFFE15A3A) : Colors.transparent,
-                        width: 3,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: 5,
+                      height: 5,
+                      decoration: BoxDecoration(
+                        color: i == currentIndex ? const Color(0xFFC4A574) : Colors.transparent,
+                        shape: BoxShape.circle,
                       ),
                     ),
-                  ),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        i == currentIndex ? _items[i].$2 : _items[i].$1,
-                        size: 22,
-                        color: i == currentIndex ? const Color(0xFFE15A3A) : const Color(0xFF0E4D5C),
+                    const SizedBox(height: 6),
+                    Icon(
+                      i == currentIndex ? _items[i].$2 : _items[i].$1,
+                      size: 22,
+                      color: i == currentIndex ? const Color(0xFFC4A574) : const Color(0xFFC9B8A4),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      _items[i].$3,
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontFamily: 'Optima',
+                        fontWeight: FontWeight.w600,
+                        color: i == currentIndex ? const Color(0xFFC4A574) : const Color(0xFFC9B8A4),
                       ),
-                      const SizedBox(height: 4),
-                      Text(
-                        _items[i].$3,
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w700,
-                          color: i == currentIndex ? const Color(0xFFE15A3A) : const Color(0xFF0E4D5C),
-                        ),
-                      ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
             ),

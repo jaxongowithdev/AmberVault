@@ -1,4 +1,4 @@
-// BerthBook - Rental Constants
+// CameBook - Rental Constants
 class RentalConstants {
   // Rental Status
   static const String statusDraft = 'draft';
@@ -42,14 +42,14 @@ class RentalConstants {
 
   // Default Categories
   static const List<String> defaultCategories = [
-    'Finger Slips',
-    'Side Ties',
-    'End Ties',
-    'Mooring Buoys',
-    'Dry Slips',
-    'Work Floats',
-    'Guest Docks',
-    'Other Slips',
+    'Lancets',
+    'Rose Windows',
+    'Roundels',
+    'Quarry Glass',
+    'Opal Glass',
+    'Grisaille',
+    'Medallions',
+    'Other Panels',
   ];
 
   // Date Formats

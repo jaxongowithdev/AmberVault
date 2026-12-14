@@ -1,5 +1,5 @@
 name: user_screen
-description: "BerthBook - Offline marina slip book. Track slips, skippers, charters, moorings, and hauls on device. No sign-in and no network."
+description: "CameBook - Offline stained-glass book. Track panels, patrons, works, cames, and sets on device. No sign-in and no network."
 version: 1.0.0+1
 
 environment:
