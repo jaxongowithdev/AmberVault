@@ -1,4 +1,4 @@
-// FolioDesk - Client Details Screen
+// FrameYard - Keeper Details Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../database/rental_database.dart';
@@ -19,7 +19,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Client Details'),
+        title: const Text('Keeper Details'),
         actions: [
           IconButton(
             key: const ValueKey('edit_customer_button'),
@@ -62,7 +62,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
           }
 
           if (!snapshot.hasData || snapshot.data == null) {
-            return const Center(child: Text('Client not found'));
+            return const Center(child: Text('Keeper not found'));
           }
 
           final customer = snapshot.data!;
@@ -148,7 +148,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
 
                 const Divider(),
 
-                // Job Statistics
+                // Pull Statistics
                 rentalsAsync.when(
                   data: (rentals) {
                     final customerRentals = rentals.where((r) => r.customerId == customerId).toList();
@@ -169,7 +169,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Job Statistics',
+                            'Pull Statistics',
                             style: Theme.of(context).textTheme.titleLarge,
                           ),
                           const SizedBox(height: 16),
@@ -194,7 +194,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
                           ),
                           const SizedBox(height: 12),
                           _StatCard(
-                            label: 'Boards Due',
+                            label: 'Caps Due',
                             value: '\$${totalDeposits.toStringAsFixed(2)}',
                             color: Colors.blue,
                           ),
@@ -211,7 +211,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
 
                 const Divider(),
 
-                // Active Jobs
+                // Active Pulls
                 rentalsAsync.when(
                   data: (rentals) {
                     final activeRentals = rentals
@@ -231,7 +231,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Active Jobs',
+                            'Active Pulls',
                             style: Theme.of(context).textTheme.titleLarge,
                           ),
                           const SizedBox(height: 8),
@@ -243,7 +243,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
                                 ),
                                 title: Text(rental.orderNumber),
                                 subtitle: Text(
-                                    '\$${rental.estimatedRentalCharge.toStringAsFixed(2)} | Board: \$${rental.totalDeposit.toStringAsFixed(2)}'),
+                                    '\$${rental.estimatedRentalCharge.toStringAsFixed(2)} | Cap: \$${rental.totalDeposit.toStringAsFixed(2)}'),
                                 trailing: Chip(
                                   label: Text(
                                     rental.status[0].toUpperCase() +
@@ -253,7 +253,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
                                 ),
                                 onTap: () {
                                   ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(content: Text('Job: ${rental.orderNumber}')),
+                                    SnackBar(content: Text('Pull: ${rental.orderNumber}')),
                                   );
                                 },
                               )),
@@ -299,7 +299,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
           );
         },
         icon: const Icon(Icons.add),
-        label: const Text('Open Job'),
+        label: const Text('Open Pull'),
       ),
     );
   }
@@ -308,9 +308,9 @@ class CustomerDetailsScreen extends ConsumerWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete Client'),
+        title: const Text('Delete Keeper'),
         content: const Text(
-          'Are you sure you want to delete this client? This action cannot be undone.',
+          'Are you sure you want to delete this keeper? This action cannot be undone.',
         ),
         actions: [
           TextButton(
@@ -333,7 +333,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
                   Navigator.pop(context); // Close delete dialog
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text('Cannot delete: Client has ${activeRentals.length} active job(s)'),
+                      content: Text('Cannot delete: Keeper has ${activeRentals.length} active pull(s)'),
                       backgroundColor: Colors.orange,
                     ),
                   );
@@ -347,7 +347,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
                 Navigator.pop(context); // Close dialog
                 Navigator.pop(context); // Close details screen
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Client deleted')),
+                  const SnackBar(content: Text('Keeper deleted')),
                 );
               }
             },

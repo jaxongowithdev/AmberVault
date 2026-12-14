@@ -1,4 +1,4 @@
-// FolioDesk - Book Details Screen
+// FrameYard - Frame Details Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:drift/drift.dart' as drift;
@@ -44,7 +44,7 @@ class EquipmentDetailsScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Book Details'),
+        title: const Text('Frame Details'),
         actions: [
           IconButton(
             key: const ValueKey('edit_equipment_button'),
@@ -75,7 +75,7 @@ class EquipmentDetailsScreen extends ConsumerWidget {
                   children: [
                     Icon(Icons.build),
                     SizedBox(width: 8),
-                    Text('Mark for Repair'),
+                    Text('Mark for Rest'),
                   ],
                 ),
               ),
@@ -85,7 +85,7 @@ class EquipmentDetailsScreen extends ConsumerWidget {
                   children: [
                     Icon(Icons.archive),
                     SizedBox(width: 8),
-                    Text('Archive Book'),
+                    Text('Archive Frame'),
                   ],
                 ),
               ),
@@ -112,7 +112,7 @@ class EquipmentDetailsScreen extends ConsumerWidget {
           }
 
           if (!snapshot.hasData || snapshot.data == null) {
-            return const Center(child: Text('Book not found'));
+            return const Center(child: Text('Frame not found'));
           }
 
           final equipment = snapshot.data!;
@@ -298,13 +298,13 @@ class EquipmentDetailsScreen extends ConsumerWidget {
                       const SizedBox(height: 16),
                       _InfoRow(
                         icon: Icons.attach_money,
-                        label: 'Job Rate',
+                        label: 'Pull Rate',
                         value: '\$${equipment.rentalPrice.toStringAsFixed(2)} / ${equipment.pricingUnit}',
                       ),
                       const SizedBox(height: 12),
                       _InfoRow(
                         icon: Icons.account_balance_wallet,
-                        label: 'Board',
+                        label: 'Cap',
                         value: '\$${equipment.depositAmount.toStringAsFixed(2)}',
                       ),
                     ],
@@ -363,7 +363,7 @@ class EquipmentDetailsScreen extends ConsumerWidget {
           );
         },
         icon: const Icon(Icons.add),
-        label: const Text('Open Job'),
+        label: const Text('Open Pull'),
       ),
     );
   }
@@ -396,9 +396,9 @@ class EquipmentDetailsScreen extends ConsumerWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete Book'),
+        title: const Text('Delete Frame'),
         content: const Text(
-          'Are you sure you want to delete this book? This action cannot be undone.',
+          'Are you sure you want to delete this frame? This action cannot be undone.',
         ),
         actions: [
           TextButton(
@@ -414,7 +414,7 @@ class EquipmentDetailsScreen extends ConsumerWidget {
                 Navigator.pop(context); // Close dialog
                 Navigator.pop(context); // Close details screen
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Book deleted')),
+                  const SnackBar(content: Text('Frame deleted')),
                 );
               }
             },
@@ -474,8 +474,8 @@ class EquipmentDetailsScreen extends ConsumerWidget {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(newStatus == RentalConstants.equipmentArchived
-              ? 'Books archived'
-              : 'Books unarchived'),
+              ? 'Frames archived'
+              : 'Frames unarchived'),
         ),
       );
     }

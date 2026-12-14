@@ -1,4 +1,4 @@
-// FolioDesk - Settings Screen
+// FrameYard - Settings Screen
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
@@ -14,7 +14,7 @@ import '../services/demo_data_service.dart';
 import '../services/backup_service.dart';
 
 const String privacyPolicyUrl =
-    'https://freeprivacyone.netdummy.org/FOLIODESK_privacy.html';
+    'https://freeprivacyone.netdummy.org/FRAMEYARD_privacy.html';
 
 class AppPreferences extends ConsumerWidget {
   const AppPreferences({super.key});
@@ -40,12 +40,12 @@ class AppPreferences extends ConsumerWidget {
             ),
             ListTile(
               leading: const Icon(Icons.business),
-              title: const Text('Bench Name'),
+              title: const Text('Yard Name'),
               subtitle: Text(settings.businessName),
               trailing: const Icon(Icons.edit),
               onTap: () => _showEditDialog(
                 context,
-                'Bench Name',
+                'Yard Name',
                 settings.businessName,
                 (value) async {
                   await database.updateSettings(
@@ -141,7 +141,7 @@ class AppPreferences extends ConsumerWidget {
             ),
             ListTile(
               leading: const Icon(Icons.alarm),
-              title: const Text('Job End Reminder'),
+              title: const Text('Pull End Reminder'),
               subtitle: Text('${settings.defaultReminderDays} day(s) before'),
               trailing: const Icon(Icons.arrow_forward_ios, size: 16),
               onTap: () => _showReminderDialog(context, settings, (days) async {
@@ -266,7 +266,7 @@ class AppPreferences extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.download),
               title: const Text('Export Reports'),
-              subtitle: const Text('Export job data as CSV'),
+              subtitle: const Text('Export pull data as CSV'),
               onTap: () async {
                 try {
                   final rentals = await database.getAllRentalOrders();
@@ -274,7 +274,7 @@ class AppPreferences extends ConsumerWidget {
 
                   // Create CSV content
                   final csv = StringBuffer();
-                  csv.writeln('Order Number,Client,Start Date,Delivery Date,Status,Amount,Board');
+                  csv.writeln('Order Number,Keeper,Start Date,Lift Date,Status,Amount,Cap');
 
                   for (final rental in rentals) {
                     final customer = customers.firstWhere((c) => c.id == rental.customerId);
@@ -296,7 +296,7 @@ class AppPreferences extends ConsumerWidget {
                   final file = File(filePath);
                   await file.writeAsString(csv.toString());
 
-                  await Share.shareXFiles([XFile(filePath)], text: 'Jobs Report');
+                  await Share.shareXFiles([XFile(filePath)], text: 'Pulls Report');
 
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
@@ -323,7 +323,7 @@ class AppPreferences extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.cloud_download),
               title: const Text('Load Demo Data'),
-              subtitle: const Text('Add sample books, clients, and jobs'),
+              subtitle: const Text('Add sample frames, keepers, and pulls'),
               onTap: () async {
                 final database = ref.read(databaseProvider);
                 final demoService = DemoDataService(database);
@@ -349,13 +349,13 @@ class AppPreferences extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.delete_sweep, color: Colors.red),
               title: const Text('Clear All Data', style: TextStyle(color: Colors.red)),
-              subtitle: const Text('Delete all books, clients, and jobs'),
+              subtitle: const Text('Delete all frames, keepers, and pulls'),
               onTap: () {
                 showDialog(
                   context: context,
                   builder: (context) => AlertDialog(
                     title: const Text('Clear All Data'),
-                    content: const Text('Are you sure? This will delete ALL books, clients, and jobs. This action cannot be undone.'),
+                    content: const Text('Are you sure? This will delete ALL frames, keepers, and pulls. This action cannot be undone.'),
                     actions: [
                       TextButton(
                         onPressed: () => Navigator.pop(context),
@@ -407,13 +407,13 @@ class AppPreferences extends ConsumerWidget {
                   title: const Text('Privacy Policy'),
                   content: const SingleChildScrollView(
                     child: Text(
-                      'FolioDesk Privacy Policy\n$privacyPolicyUrl\n\n'
+                      'FrameYard Privacy Policy\n$privacyPolicyUrl\n\n'
                       '1. Data Storage:\n'
                       'All your data is stored locally on your device. We do not collect, transmit, or store any data on external servers.\n\n'
                       '2. Offline Operation:\n'
-                      'FolioDesk works completely offline. No internet connection is required or used.\n\n'
+                      'FrameYard works completely offline. No internet connection is required or used.\n\n'
                       '3. Data Ownership:\n'
-                      'You own all data created in FolioDesk. You can export, backup, and delete your data at any time.\n\n'
+                      'You own all data created in FrameYard. You can export, backup, and delete your data at any time.\n\n'
                       '4. No Tracking:\n'
                       'We do not use analytics, tracking, or advertising services.\n\n'
                       '5. Backups:\n'
@@ -442,7 +442,7 @@ class AppPreferences extends ConsumerWidget {
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('FolioDesk Support\n', style: TextStyle(fontWeight: FontWeight.bold)),
+                        Text('FrameYard Support\n', style: TextStyle(fontWeight: FontWeight.bold)),
                         Text('Version: 1.0.0\n'),
                         Text('Need help?\n'),
                         Text('• Check the user guide in each section\n'),
@@ -450,14 +450,14 @@ class AppPreferences extends ConsumerWidget {
                         Text('• Backup your data regularly\n'),
                         SizedBox(height: 16),
                         Text('Features:\n', style: TextStyle(fontWeight: FontWeight.bold)),
-                        Text('✓ Book Management\n'),
-                        Text('✓ Client Management\n'),
-                        Text('✓ Job Tracking\n'),
-                        Text('✓ Book Delivery\n'),
-                        Text('✓ Board Records\n'),
+                        Text('✓ Frame Management\n'),
+                        Text('✓ Keeper Management\n'),
+                        Text('✓ Pull Tracking\n'),
+                        Text('✓ Frame Lift\n'),
+                        Text('✓ Cap Records\n'),
                         Text('✓ Backup & Restore\n'),
                         SizedBox(height: 16),
-                        Text('Thank you for using FolioDesk!'),
+                        Text('Thank you for using FrameYard!'),
                       ],
                     ),
                   ),
@@ -610,7 +610,7 @@ class AppPreferences extends ConsumerWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Job Reminder'),
+        title: const Text('Pull Reminder'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: days.map((day) {

@@ -5,10 +5,10 @@
 // 'flutter create' template.
 
 // The application's name. By default this is also the title of the Flutter window.
-PRODUCT_NAME = FolioDesk
+PRODUCT_NAME = FrameYard
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.foliodesk.jobs
+PRODUCT_BUNDLE_IDENTIFIER = com.frameyard.hives
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2026 FolioDesk Studio. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2026 FrameYard Studio. All rights reserved.

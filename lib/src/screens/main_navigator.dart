@@ -1,4 +1,4 @@
-// FolioDesk - Bench dock
+// FrameYard - Yard dock
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -79,55 +79,55 @@ class _YardDock extends StatelessWidget {
   final ValueChanged<int> onSelected;
 
   static const _items = <(IconData, IconData, String)>[
-    (Icons.menu_book_outlined, Icons.menu_book, 'Bench'),
-    (Icons.auto_stories_outlined, Icons.auto_stories, 'Books'),
-    (Icons.assignment_outlined, Icons.assignment, 'Jobs'),
-    (Icons.badge_outlined, Icons.badge, 'Clients'),
+    (Icons.hive_outlined, Icons.hive, 'Yard'),
+    (Icons.grid_view_outlined, Icons.grid_view, 'Frames'),
+    (Icons.water_drop_outlined, Icons.water_drop, 'Pulls'),
+    (Icons.groups_outlined, Icons.groups, 'Keepers'),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Container(
       decoration: const BoxDecoration(
-        color: Color(0xFFFBF7F1),
-        border: Border(top: BorderSide(color: Color(0xFFE4D8C8))),
+        color: Color(0xFFFFFCF6),
+        border: Border(top: BorderSide(color: Color(0xFFE7D7B8))),
       ),
-      padding: const EdgeInsets.fromLTRB(4, 6, 4, 10),
+      padding: const EdgeInsets.fromLTRB(8, 8, 8, 12),
       child: Row(
         children: [
           for (var i = 0; i < _items.length; i++)
             Expanded(
-              child: InkWell(
-                onTap: () => onSelected(i),
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 180),
-                  padding: const EdgeInsets.symmetric(vertical: 8),
-                  decoration: BoxDecoration(
-                    border: Border(
-                      top: BorderSide(
-                        color: i == currentIndex ? const Color(0xFFC4371A) : Colors.transparent,
-                        width: 3,
-                      ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(16),
+                  onTap: () => onSelected(i),
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 180),
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    decoration: BoxDecoration(
+                      color: i == currentIndex ? const Color(0xFFC4841D) : Colors.transparent,
+                      borderRadius: BorderRadius.circular(16),
                     ),
-                  ),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        i == currentIndex ? _items[i].$2 : _items[i].$1,
-                        size: 22,
-                        color: i == currentIndex ? const Color(0xFFC4371A) : const Color(0xFF6E6458),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        _items[i].$3,
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w700,
-                          color: i == currentIndex ? const Color(0xFFC4371A) : const Color(0xFF6E6458),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          i == currentIndex ? _items[i].$2 : _items[i].$1,
+                          size: 22,
+                          color: i == currentIndex ? const Color(0xFFFFFCF6) : const Color(0xFF7A6A52),
                         ),
-                      ),
-                    ],
+                        const SizedBox(height: 4),
+                        Text(
+                          _items[i].$3,
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w700,
+                            color: i == currentIndex ? const Color(0xFFFFFCF6) : const Color(0xFF7A6A52),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),

@@ -1,4 +1,4 @@
-// FolioDesk - Database Layer using Drift
+// FrameYard - Database Layer using Drift
 import 'dart:io';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
@@ -123,7 +123,7 @@ class FinancialTransactions extends Table {
 // App Settings Table
 class AppSettings extends Table {
   IntColumn get id => integer().autoIncrement()();
-  TextColumn get businessName => text().withDefault(const Constant('FolioDesk Bench'))();
+  TextColumn get businessName => text().withDefault(const Constant('FrameYard Apiary'))();
   TextColumn get businessPhone => text().nullable()();
   TextColumn get businessEmail => text().nullable()();
   TextColumn get currencyCode => text().withDefault(const Constant('USD'))();
@@ -166,14 +166,14 @@ class RentalDatabase extends _$RentalDatabase {
   Future<void> _seedDefaultData() async {
     // Insert default categories
     const defaultCategories = [
-      'Cloth Cases',
-      'Leather Cases',
-      'Paperbacks',
-      'Slipcases',
-      'Portfolios',
-      'Sample Books',
-      'Pamphlets',
-      'Other Work',
+      'Deep Boxes',
+      'Medium Boxes',
+      'Nucs',
+      'Queen Castles',
+      'Observation',
+      'Swarm Traps',
+      'Honey Supers',
+      'Other Frames',
     ];
 
     for (final categoryName in defaultCategories) {
@@ -326,7 +326,7 @@ class RentalDatabase extends _$RentalDatabase {
 LazyDatabase _openConnection() {
   return LazyDatabase(() async {
     final dbFolder = await getApplicationDocumentsDirectory();
-    final file = File(p.join(dbFolder.path, 'foliodesk.db'));
+    final file = File(p.join(dbFolder.path, 'frameyard.db'));
     return NativeDatabase(file);
   });
 }

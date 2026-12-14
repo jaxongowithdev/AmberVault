@@ -1,4 +1,4 @@
-// FolioDesk - Rental Constants
+// FrameYard - Rental Constants
 class RentalConstants {
   // Rental Status
   static const String statusDraft = 'draft';
@@ -42,14 +42,14 @@ class RentalConstants {
 
   // Default Categories
   static const List<String> defaultCategories = [
-    'Cloth Cases',
-    'Leather Cases',
-    'Paperbacks',
-    'Slipcases',
-    'Portfolios',
-    'Sample Books',
-    'Pamphlets',
-    'Other Work',
+    'Deep Boxes',
+    'Medium Boxes',
+    'Nucs',
+    'Queen Castles',
+    'Observation',
+    'Swarm Traps',
+    'Honey Supers',
+    'Other Frames',
   ];
 
   // Date Formats

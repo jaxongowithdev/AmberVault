@@ -1,5 +1,5 @@
 name: user_screen
-description: "FolioDesk - Offline bindery job book. Track books, clients, jobs, boards, and deliveries on device. No sign-in and no network."
+description: "FrameYard - Offline apiary frame book. Track frames, keepers, pulls, caps, and lifts on device. No sign-in and no network."
 version: 1.0.0+1
 
 environment:

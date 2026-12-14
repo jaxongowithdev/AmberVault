@@ -1,4 +1,4 @@
-package com.foliodesk.jobs
+package com.frameyard.hives
 
 import io.flutter.embedding.android.FlutterActivity
 

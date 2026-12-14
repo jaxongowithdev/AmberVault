@@ -1,25 +1,25 @@
-// FolioDesk - Bench theme
+// FrameYard - Yard theme
 import 'package:flutter/material.dart';
 
 class KitTheme {
-  static const Color moss = Color(0xFF1C1A17);
-  static const Color clay = Color(0xFFC4371A);
-  static const Color cream = Color(0xFFF4EFE6);
-  static const Color paper = Color(0xFFFBF7F1);
-  static const Color ink = Color(0xFF1C1A17);
-  static const Color line = Color(0xFFE4D8C8);
+  static const Color moss = Color(0xFF4A3010);
+  static const Color clay = Color(0xFFC4841D);
+  static const Color cream = Color(0xFFFFF6E4);
+  static const Color paper = Color(0xFFFFFCF6);
+  static const Color ink = Color(0xFF4A3010);
+  static const Color line = Color(0xFFE7D7B8);
 
-  static const Color statusAvailable = Color(0xFF2F6B4F);
-  static const Color statusRented = Color(0xFFC4371A);
+  static const Color statusAvailable = Color(0xFF3F6B45);
+  static const Color statusRented = Color(0xFFC4841D);
   static const Color statusOverdue = Color(0xFFB42318);
-  static const Color statusMaintenance = Color(0xFF8A8178);
+  static const Color statusMaintenance = Color(0xFF8A7B68);
 
   static ThemeData get lightTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
       scaffoldBackgroundColor: cream,
-      fontFamily: 'American Typewriter',
+      fontFamily: 'Gill Sans',
       colorScheme: const ColorScheme(
         brightness: Brightness.light,
         primary: moss,
@@ -32,14 +32,14 @@ class KitTheme {
         onSurface: ink,
       ),
       appBarTheme: const AppBarTheme(
-        centerTitle: false,
+        centerTitle: true,
         elevation: 0,
         scrolledUnderElevation: 0,
         backgroundColor: cream,
         foregroundColor: moss,
         surfaceTintColor: Colors.transparent,
         titleTextStyle: TextStyle(
-          fontFamily: 'American Typewriter',
+          fontFamily: 'Gill Sans',
           fontSize: 22,
           fontWeight: FontWeight.w700,
           color: moss,
@@ -50,7 +50,7 @@ class KitTheme {
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(0)),
+          borderRadius: BorderRadius.all(Radius.circular(16)),
           side: BorderSide(color: line),
         ),
       ),
@@ -68,7 +68,7 @@ class KitTheme {
           elevation: 0,
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(0),
+            borderRadius: BorderRadius.circular(16),
           ),
         ),
       ),
@@ -76,11 +76,11 @@ class KitTheme {
         filled: true,
         fillColor: paper,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(0),
+          borderRadius: BorderRadius.circular(16),
           borderSide: const BorderSide(color: line),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(0),
+          borderRadius: BorderRadius.circular(16),
           borderSide: const BorderSide(color: line),
         ),
       ),
@@ -88,36 +88,36 @@ class KitTheme {
   }
 
   static ThemeData get darkTheme {
-    const night = Color(0xFF141210);
-    const card = Color(0xFF241F1A);
+    const night = Color(0xFF24180E);
+    const card = Color(0xFF3A2A16);
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.dark,
       scaffoldBackgroundColor: night,
-      fontFamily: 'American Typewriter',
+      fontFamily: 'Gill Sans',
       colorScheme: const ColorScheme(
         brightness: Brightness.dark,
-        primary: Color(0xFFE7C27A),
-        onPrimary: Color(0xFF1C1A17),
-        secondary: Color(0xFFE7A090),
-        onSecondary: Color(0xFF2A1612),
+        primary: Color(0xFFF0C36A),
+        onPrimary: Color(0xFF4A3010),
+        secondary: Color(0xFFE7C4A0),
+        onSecondary: Color(0xFF3A2414),
         error: Color(0xFFFFB4AB),
         onError: Color(0xFF690005),
         surface: card,
-        onSurface: Color(0xFFF4EFE6),
+        onSurface: Color(0xFFFFF6E4),
       ),
       appBarTheme: const AppBarTheme(
-        centerTitle: false,
+        centerTitle: true,
         elevation: 0,
         scrolledUnderElevation: 0,
         backgroundColor: night,
-        foregroundColor: Color(0xFFF4EFE6),
+        foregroundColor: Color(0xFFFFF6E4),
         surfaceTintColor: Colors.transparent,
         titleTextStyle: TextStyle(
-          fontFamily: 'American Typewriter',
+          fontFamily: 'Gill Sans',
           fontSize: 22,
           fontWeight: FontWeight.w700,
-          color: Color(0xFFF4EFE6),
+          color: Color(0xFFFFF6E4),
         ),
       ),
       cardTheme: const CardThemeData(
@@ -125,24 +125,24 @@ class KitTheme {
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(0)),
+          borderRadius: BorderRadius.all(Radius.circular(16)),
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFFE7C27A),
-          foregroundColor: const Color(0xFF1C1A17),
+          backgroundColor: const Color(0xFFF0C36A),
+          foregroundColor: const Color(0xFF4A3010),
           elevation: 0,
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(0),
+            borderRadius: BorderRadius.circular(16),
           ),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(0),
+          borderRadius: BorderRadius.circular(16),
         ),
       ),
     );
