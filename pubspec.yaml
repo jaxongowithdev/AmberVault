@@ -1,5 +1,5 @@
 name: user_screen
-description: "FrameYard - Offline apiary frame book. Track frames, keepers, pulls, caps, and lifts on device. No sign-in and no network."
+description: "ShuttleBay - Offline weaving shed book. Track warps, weavers, runs, beams, and cuts on device. No sign-in and no network."
 version: 1.0.0+1
 
 environment:

@@ -1,4 +1,4 @@
-// FrameYard - Rental Constants
+// ShuttleBay - Rental Constants
 class RentalConstants {
   // Rental Status
   static const String statusDraft = 'draft';
@@ -42,14 +42,14 @@ class RentalConstants {
 
   // Default Categories
   static const List<String> defaultCategories = [
-    'Deep Boxes',
-    'Medium Boxes',
-    'Nucs',
-    'Queen Castles',
-    'Observation',
-    'Swarm Traps',
-    'Honey Supers',
-    'Other Frames',
+    'Cotton Warps',
+    'Wool Warps',
+    'Linen Warps',
+    'Silk Warps',
+    'Rag Rugs',
+    'Sample Blankets',
+    'Towel Runs',
+    'Other Warps',
   ];
 
   // Date Formats

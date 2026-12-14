@@ -1,4 +1,4 @@
-// FrameYard - Frame Lift Screen
+// ShuttleBay - Warp Cut Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:drift/drift.dart' as drift;
@@ -111,7 +111,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Lift saved')),
+          const SnackBar(content: Text('Cut saved')),
         );
         Navigator.pop(context, true); // Return true to indicate success
       }
@@ -134,7 +134,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Lift Frame'),
+        title: const Text('Cut Warp'),
         actions: [
           if (_isLoading)
             const Center(
@@ -163,7 +163,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
           }
 
           if (!snapshot.hasData || snapshot.data!.isEmpty) {
-            return const Center(child: Text('No frames on this pull'));
+            return const Center(child: Text('No warps on this run'));
           }
 
           final rentalItems = snapshot.data!;
@@ -190,7 +190,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
             child: ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                // Lift Date
+                // Cut Date
                 Text(
                   'Return Information',
                   style: Theme.of(context).textTheme.titleLarge,
@@ -199,7 +199,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
                 ListTile(
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.calendar_today),
-                  title: const Text('Lift Date'),
+                  title: const Text('Cut Date'),
                   subtitle: Text(DateFormat('MMM dd, yyyy').format(_returnDate)),
                   trailing: const Icon(Icons.edit),
                   onTap: () async {
@@ -263,7 +263,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
                               const SizedBox(height: 16),
                               Row(
                                 children: [
-                                  const Text('Lift Quantity:'),
+                                  const Text('Cut Quantity:'),
                                   const Spacer(),
                                   IconButton(
                                     icon: const Icon(Icons.remove),
@@ -344,7 +344,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
                   controller: _damageDescriptionController,
                   decoration: const InputDecoration(
                     labelText: 'Damage Description (If any)',
-                    hintText: 'Describe crack or wax issues',
+                    hintText: 'Describe snag or tension issues',
                     prefixIcon: Icon(Icons.report_problem),
                   ),
                   maxLines: 2,
@@ -354,7 +354,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
                   controller: _missingAccessoriesController,
                   decoration: const InputDecoration(
                     labelText: 'Missing Accessories (If any)',
-                    hintText: 'List missing frames or excluders',
+                    hintText: 'List missing shuttles or lease sticks',
                     prefixIcon: Icon(Icons.inventory),
                   ),
                   maxLines: 2,
@@ -364,7 +364,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
                   controller: _notesController,
                   decoration: const InputDecoration(
                     labelText: 'Additional Notes (Optional)',
-                    hintText: 'Notes about the lift',
+                    hintText: 'Notes about the cut',
                     prefixIcon: Icon(Icons.note),
                   ),
                   maxLines: 3,
@@ -376,7 +376,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
                   onPressed: _isLoading ? null : _processReturn,
                   child: const Padding(
                     padding: EdgeInsets.all(16),
-                    child: Text('Lift Frame', style: TextStyle(fontSize: 16)),
+                    child: Text('Cut Warp', style: TextStyle(fontSize: 16)),
                   ),
                 ),
                 const SizedBox(height: 16),

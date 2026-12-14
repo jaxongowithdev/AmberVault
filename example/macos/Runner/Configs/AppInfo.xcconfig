@@ -5,10 +5,10 @@
 // 'flutter create' template.
 
 // The application's name. By default this is also the title of the Flutter window.
-PRODUCT_NAME = FrameYard
+PRODUCT_NAME = ShuttleBay
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.frameyard.hives
+PRODUCT_BUNDLE_IDENTIFIER = com.shuttlebay.warps
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2026 FrameYard Studio. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2026 ShuttleBay Studio. All rights reserved.

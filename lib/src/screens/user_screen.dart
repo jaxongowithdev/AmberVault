@@ -1,4 +1,4 @@
-// FrameYard - Main App Entry Point
+// ShuttleBay - Main App Entry Point
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -29,7 +29,7 @@ class UserScreen extends ConsumerWidget {
         }
 
         return MaterialApp(
-          title: 'FrameYard',
+          title: 'ShuttleBay',
           debugShowCheckedModeBanner: false,
           theme: KitTheme.lightTheme,
           darkTheme: KitTheme.darkTheme,
@@ -38,7 +38,7 @@ class UserScreen extends ConsumerWidget {
         );
       },
       loading: () => MaterialApp(
-        title: 'FrameYard',
+        title: 'ShuttleBay',
         debugShowCheckedModeBanner: false,
         theme: KitTheme.lightTheme,
         darkTheme: KitTheme.darkTheme,
@@ -49,7 +49,7 @@ class UserScreen extends ConsumerWidget {
         ),
       ),
       error: (error, stack) => MaterialApp(
-        title: 'FrameYard',
+        title: 'ShuttleBay',
         debugShowCheckedModeBanner: false,
         theme: KitTheme.lightTheme,
         home: Scaffold(

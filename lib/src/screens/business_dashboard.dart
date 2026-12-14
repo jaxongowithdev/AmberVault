@@ -1,4 +1,4 @@
-// FrameYard - Dashboard Screen
+// ShuttleBay - Dashboard Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -22,8 +22,8 @@ class BusinessDashboard extends ConsumerWidget {
       appBar: AppBar(
         title: settingsAsync.when(
           data: (settings) => Text(settings.businessName),
-          loading: () => const Text('FrameYard'),
-          error: (_, __) => const Text('FrameYard'),
+          loading: () => const Text('ShuttleBay'),
+          error: (_, __) => const Text('ShuttleBay'),
         ),
         actions: [
           IconButton(
@@ -49,17 +49,14 @@ class BusinessDashboard extends ConsumerWidget {
             Container(
               width: double.infinity,
               padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
-              decoration: const BoxDecoration(
-                color: Color(0xFFC4841D),
-                borderRadius: BorderRadius.all(Radius.circular(16)),
-              ),
+              decoration: const BoxDecoration(),
               child: const Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'IN THE YARD',
+                    'ON THE LOOM',
                     style: TextStyle(
-                      color: Color(0xFF4A3010),
+                      color: Color(0xFF243056),
                       fontSize: 12,
                       letterSpacing: 1.4,
                       fontWeight: FontWeight.w700,
@@ -67,18 +64,18 @@ class BusinessDashboard extends ConsumerWidget {
                   ),
                   SizedBox(height: 6),
                   Text(
-                    'FrameYard apiary',
+                    'ShuttleBay shed',
                     style: TextStyle(
-                      color: Color(0xFF4A3010),
+                      color: Color(0xFF243056),
                       fontSize: 28,
                       fontWeight: FontWeight.w700,
-                      fontFamily: 'Gill Sans',
+                      fontFamily: 'Iowan Old Style',
                     ),
                   ),
                   SizedBox(height: 6),
                   Text(
-                    'Frames, keepers, and lifts stay on this device.',
-                    style: TextStyle(color: Color(0xFF4A3010), height: 1.3),
+                    'Warps, weavers, and cuts stay on this device.',
+                    style: TextStyle(color: Color(0xFF243056), height: 1.3),
                   ),
                 ],
               ),
@@ -96,7 +93,7 @@ class BusinessDashboard extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Frames in the yard',
+                      'Warps in the shed',
                       style: Theme.of(context).textTheme.titleLarge,
                     ),
                     const SizedBox(height: 16),
@@ -107,7 +104,7 @@ class BusinessDashboard extends ConsumerWidget {
                             title: 'Total',
                             value: '$totalEquipment',
                             icon: Icons.inventory_2,
-                            color: const Color(0xFF4A3010),
+                            color: const Color(0xFF243056),
                           ),
                         ),
                         const SizedBox(width: 12),
@@ -116,7 +113,7 @@ class BusinessDashboard extends ConsumerWidget {
                             title: 'Available',
                             value: '$availableCount',
                             icon: Icons.check_circle,
-                            color: const Color(0xFF3F6B45),
+                            color: const Color(0xFF2F6B56),
                           ),
                         ),
                       ],
@@ -126,19 +123,19 @@ class BusinessDashboard extends ConsumerWidget {
                       children: [
                         Expanded(
                           child: _StatCard(
-                            title: 'In box',
+                            title: 'On loom',
                             value: '$rentedCount',
                             icon: Icons.shopping_bag,
-                            color: const Color(0xFFC4841D),
+                            color: const Color(0xFFB55233),
                           ),
                         ),
                         const SizedBox(width: 12),
                         Expanded(
                           child: _StatCard(
-                            title: 'Rest',
+                            title: 'Tie-up',
                             value: '$maintenanceCount',
                             icon: Icons.build,
-                            color: const Color(0xFF8A7B68),
+                            color: const Color(0xFF8A8494),
                           ),
                         ),
                       ],
@@ -170,7 +167,7 @@ class BusinessDashboard extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Open pulls',
+                      'Open runs',
                       style: Theme.of(context).textTheme.titleLarge,
                     ),
                     const SizedBox(height: 16),
@@ -181,7 +178,7 @@ class BusinessDashboard extends ConsumerWidget {
                             title: 'Active',
                             value: '$activeRentals',
                             icon: Icons.pending_actions,
-                            color: const Color(0xFF4A3010),
+                            color: const Color(0xFF243056),
                           ),
                         ),
                         const SizedBox(width: 12),
@@ -190,7 +187,7 @@ class BusinessDashboard extends ConsumerWidget {
                             title: 'Due Today',
                             value: '$todayReturns',
                             icon: Icons.today,
-                            color: const Color(0xFFA86B12),
+                            color: const Color(0xFFC47A2A),
                           ),
                         ),
                       ],
@@ -209,9 +206,9 @@ class BusinessDashboard extends ConsumerWidget {
               error: (error, _) => Center(child: Text('Error: $error')),
             ),
             const SizedBox(height: 24),
-            // Yard tasks
+            // Shed tasks
             Text(
-              'Yard tasks',
+              'Shed tasks',
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 16),
@@ -221,7 +218,7 @@ class BusinessDashboard extends ConsumerWidget {
               children: [
                 _QuickActionButton(
                   key: const ValueKey('add_equipment_button'),
-                  label: 'Add Frame',
+                  label: 'Add Warp',
                   icon: Icons.add_box,
                   onPressed: () {
                     Navigator.push(
@@ -234,7 +231,7 @@ class BusinessDashboard extends ConsumerWidget {
                 ),
                 _QuickActionButton(
                   key: const ValueKey('create_rental_button'),
-                  label: 'Open Pull',
+                  label: 'Open Run',
                   icon: Icons.receipt,
                   onPressed: () {
                     Navigator.push(
@@ -247,7 +244,7 @@ class BusinessDashboard extends ConsumerWidget {
                 ),
                 _QuickActionButton(
                   key: const ValueKey('add_customer_button'),
-                  label: 'Add Keeper',
+                  label: 'Add Weaver',
                   icon: Icons.person_add,
                   onPressed: () {
                     Navigator.push(
@@ -260,7 +257,7 @@ class BusinessDashboard extends ConsumerWidget {
                 ),
                 _QuickActionButton(
                   key: const ValueKey('process_return_button'),
-                  label: 'Lift Frame',
+                  label: 'Cut Warp',
                   icon: Icons.assignment_return,
                   onPressed: () {
                     Navigator.push(
@@ -293,39 +290,24 @@ class _StatCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-      decoration: BoxDecoration(
-        color: const Color(0xFFFFFCF6),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE7D7B8)),
-      ),
-      child: Row(
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            width: 36,
-            height: 36,
-            decoration: BoxDecoration(color: color.withValues(alpha: 0.16), shape: BoxShape.circle),
-            child: Icon(icon, color: color, size: 18),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  value,
-                  style: const TextStyle(
-                    fontFamily: 'Gill Sans',
-                    fontSize: 26,
-                    fontWeight: FontWeight.w700,
-                    color: Color(0xFF4A3010),
-                  ),
-                ),
-                Text(title, style: const TextStyle(color: Color(0xFF7A6A52), fontSize: 13)),
-              ],
+          Container(height: 2, width: 28, color: const Color(0xFFB55233)),
+          const SizedBox(height: 8),
+          Text(
+            value,
+            style: const TextStyle(
+              fontFamily: 'Iowan Old Style',
+              fontSize: 28,
+              fontWeight: FontWeight.w700,
+              color: Color(0xFF243056),
             ),
           ),
+          Text(title, style: const TextStyle(color: Color(0xFF6E6A78), fontSize: 12)),
+          Icon(icon, color: color, size: 0),
         ],
       ),
     );
@@ -348,15 +330,15 @@ class _QuickActionButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       width: (MediaQuery.of(context).size.width - 52) / 2,
-      child: FilledButton.icon(
+      child: OutlinedButton.icon(
         onPressed: onPressed,
         icon: Icon(icon, size: 18),
         label: Text(label),
-        style: FilledButton.styleFrom(
-          backgroundColor: const Color(0xFFC4841D),
-          foregroundColor: const Color(0xFFFFFCF6),
-          padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 10),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        style: OutlinedButton.styleFrom(
+          foregroundColor: const Color(0xFF243056),
+          side: const BorderSide(color: Color(0xFF243056)),
+          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
+          shape: const RoundedRectangleBorder(),
         ),
       ),
     );

@@ -1,4 +1,4 @@
-// FrameYard - Yard dock
+// ShuttleBay - Shed dock
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -79,56 +79,41 @@ class _YardDock extends StatelessWidget {
   final ValueChanged<int> onSelected;
 
   static const _items = <(IconData, IconData, String)>[
-    (Icons.hive_outlined, Icons.hive, 'Yard'),
-    (Icons.grid_view_outlined, Icons.grid_view, 'Frames'),
-    (Icons.water_drop_outlined, Icons.water_drop, 'Pulls'),
-    (Icons.groups_outlined, Icons.groups, 'Keepers'),
+    (Icons.layers_outlined, Icons.layers, 'Shed'),
+    (Icons.view_week_outlined, Icons.view_week, 'Warps'),
+    (Icons.linear_scale, Icons.linear_scale, 'Runs'),
+    (Icons.person_outline, Icons.person, 'Weavers'),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
-        color: Color(0xFFFFFCF6),
-        border: Border(top: BorderSide(color: Color(0xFFE7D7B8))),
-      ),
-      padding: const EdgeInsets.fromLTRB(8, 8, 8, 12),
+      color: const Color(0xFF243056),
+      padding: const EdgeInsets.fromLTRB(4, 8, 4, 12),
       child: Row(
         children: [
           for (var i = 0; i < _items.length; i++)
             Expanded(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 4),
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(16),
-                  onTap: () => onSelected(i),
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 180),
-                    padding: const EdgeInsets.symmetric(vertical: 8),
-                    decoration: BoxDecoration(
-                      color: i == currentIndex ? const Color(0xFFC4841D) : Colors.transparent,
-                      borderRadius: BorderRadius.circular(16),
+              child: InkWell(
+                onTap: () => onSelected(i),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      i == currentIndex ? _items[i].$2 : _items[i].$1,
+                      size: 20,
+                      color: i == currentIndex ? const Color(0xFFB55233) : const Color(0xFFFBF8F3),
                     ),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          i == currentIndex ? _items[i].$2 : _items[i].$1,
-                          size: 22,
-                          color: i == currentIndex ? const Color(0xFFFFFCF6) : const Color(0xFF7A6A52),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          _items[i].$3,
-                          style: TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700,
-                            color: i == currentIndex ? const Color(0xFFFFFCF6) : const Color(0xFF7A6A52),
-                          ),
-                        ),
-                      ],
+                    const SizedBox(height: 4),
+                    Text(
+                      _items[i].$3,
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                        color: i == currentIndex ? const Color(0xFFB55233) : const Color(0xFFFBF8F3),
+                      ),
                     ),
-                  ),
+                  ],
                 ),
               ),
             ),
