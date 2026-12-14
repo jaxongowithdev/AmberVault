@@ -1,4 +1,4 @@
-// KilnSlip - Settings Screen
+// FolioDesk - Settings Screen
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
@@ -14,7 +14,7 @@ import '../services/demo_data_service.dart';
 import '../services/backup_service.dart';
 
 const String privacyPolicyUrl =
-    'https://freeprivacyone.netdummy.org/KILNSLIP_privacy.html';
+    'https://freeprivacyone.netdummy.org/FOLIODESK_privacy.html';
 
 class AppPreferences extends ConsumerWidget {
   const AppPreferences({super.key});
@@ -40,12 +40,12 @@ class AppPreferences extends ConsumerWidget {
             ),
             ListTile(
               leading: const Icon(Icons.business),
-              title: const Text('Studio Name'),
+              title: const Text('Bench Name'),
               subtitle: Text(settings.businessName),
               trailing: const Icon(Icons.edit),
               onTap: () => _showEditDialog(
                 context,
-                'Studio Name',
+                'Bench Name',
                 settings.businessName,
                 (value) async {
                   await database.updateSettings(
@@ -141,7 +141,7 @@ class AppPreferences extends ConsumerWidget {
             ),
             ListTile(
               leading: const Icon(Icons.alarm),
-              title: const Text('Firing End Reminder'),
+              title: const Text('Job End Reminder'),
               subtitle: Text('${settings.defaultReminderDays} day(s) before'),
               trailing: const Icon(Icons.arrow_forward_ios, size: 16),
               onTap: () => _showReminderDialog(context, settings, (days) async {
@@ -266,7 +266,7 @@ class AppPreferences extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.download),
               title: const Text('Export Reports'),
-              subtitle: const Text('Export firing data as CSV'),
+              subtitle: const Text('Export job data as CSV'),
               onTap: () async {
                 try {
                   final rentals = await database.getAllRentalOrders();
@@ -274,7 +274,7 @@ class AppPreferences extends ConsumerWidget {
 
                   // Create CSV content
                   final csv = StringBuffer();
-                  csv.writeln('Order Number,Potter,Start Date,Unload Date,Status,Amount,Hold');
+                  csv.writeln('Order Number,Client,Start Date,Delivery Date,Status,Amount,Board');
 
                   for (final rental in rentals) {
                     final customer = customers.firstWhere((c) => c.id == rental.customerId);
@@ -296,7 +296,7 @@ class AppPreferences extends ConsumerWidget {
                   final file = File(filePath);
                   await file.writeAsString(csv.toString());
 
-                  await Share.shareXFiles([XFile(filePath)], text: 'Firings Report');
+                  await Share.shareXFiles([XFile(filePath)], text: 'Jobs Report');
 
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
@@ -323,7 +323,7 @@ class AppPreferences extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.cloud_download),
               title: const Text('Load Demo Data'),
-              subtitle: const Text('Add sample pieces, potters, and firings'),
+              subtitle: const Text('Add sample books, clients, and jobs'),
               onTap: () async {
                 final database = ref.read(databaseProvider);
                 final demoService = DemoDataService(database);
@@ -349,13 +349,13 @@ class AppPreferences extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.delete_sweep, color: Colors.red),
               title: const Text('Clear All Data', style: TextStyle(color: Colors.red)),
-              subtitle: const Text('Delete all pieces, potters, and firings'),
+              subtitle: const Text('Delete all books, clients, and jobs'),
               onTap: () {
                 showDialog(
                   context: context,
                   builder: (context) => AlertDialog(
                     title: const Text('Clear All Data'),
-                    content: const Text('Are you sure? This will delete ALL pieces, potters, and firings. This action cannot be undone.'),
+                    content: const Text('Are you sure? This will delete ALL books, clients, and jobs. This action cannot be undone.'),
                     actions: [
                       TextButton(
                         onPressed: () => Navigator.pop(context),
@@ -407,13 +407,13 @@ class AppPreferences extends ConsumerWidget {
                   title: const Text('Privacy Policy'),
                   content: const SingleChildScrollView(
                     child: Text(
-                      'KilnSlip Privacy Policy\n$privacyPolicyUrl\n\n'
+                      'FolioDesk Privacy Policy\n$privacyPolicyUrl\n\n'
                       '1. Data Storage:\n'
                       'All your data is stored locally on your device. We do not collect, transmit, or store any data on external servers.\n\n'
                       '2. Offline Operation:\n'
-                      'KilnSlip works completely offline. No internet connection is required or used.\n\n'
+                      'FolioDesk works completely offline. No internet connection is required or used.\n\n'
                       '3. Data Ownership:\n'
-                      'You own all data created in KilnSlip. You can export, backup, and delete your data at any time.\n\n'
+                      'You own all data created in FolioDesk. You can export, backup, and delete your data at any time.\n\n'
                       '4. No Tracking:\n'
                       'We do not use analytics, tracking, or advertising services.\n\n'
                       '5. Backups:\n'
@@ -442,7 +442,7 @@ class AppPreferences extends ConsumerWidget {
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('KilnSlip Support\n', style: TextStyle(fontWeight: FontWeight.bold)),
+                        Text('FolioDesk Support\n', style: TextStyle(fontWeight: FontWeight.bold)),
                         Text('Version: 1.0.0\n'),
                         Text('Need help?\n'),
                         Text('• Check the user guide in each section\n'),
@@ -450,14 +450,14 @@ class AppPreferences extends ConsumerWidget {
                         Text('• Backup your data regularly\n'),
                         SizedBox(height: 16),
                         Text('Features:\n', style: TextStyle(fontWeight: FontWeight.bold)),
-                        Text('✓ Piece Management\n'),
-                        Text('✓ Potter Management\n'),
-                        Text('✓ Firing Tracking\n'),
-                        Text('✓ Piece Unload\n'),
-                        Text('✓ Hold Records\n'),
+                        Text('✓ Book Management\n'),
+                        Text('✓ Client Management\n'),
+                        Text('✓ Job Tracking\n'),
+                        Text('✓ Book Delivery\n'),
+                        Text('✓ Board Records\n'),
                         Text('✓ Backup & Restore\n'),
                         SizedBox(height: 16),
-                        Text('Thank you for using KilnSlip!'),
+                        Text('Thank you for using FolioDesk!'),
                       ],
                     ),
                   ),
@@ -610,7 +610,7 @@ class AppPreferences extends ConsumerWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Firing Reminder'),
+        title: const Text('Job Reminder'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: days.map((day) {

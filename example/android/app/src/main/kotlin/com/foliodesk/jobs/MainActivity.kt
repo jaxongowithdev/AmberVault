@@ -1,4 +1,4 @@
-package com.kilnslip.firings
+package com.foliodesk.jobs
 
 import io.flutter.embedding.android.FlutterActivity
 

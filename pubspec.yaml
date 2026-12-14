@@ -1,5 +1,5 @@
 name: user_screen
-description: "KilnSlip - Offline pottery firing book. Track pieces, potters, firings, holds, and unloads on device. No sign-in and no network."
+description: "FolioDesk - Offline bindery job book. Track books, clients, jobs, boards, and deliveries on device. No sign-in and no network."
 version: 1.0.0+1
 
 environment:

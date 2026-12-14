@@ -1,6 +1,6 @@
 {
   "build": "1.0.0 (1)",
-  "checked_on": "2026-12-13",
+  "checked_on": "2026-12-14",
   "enforce": true,
   "checks": {
     "demo_account": "n/a",
@@ -12,10 +12,10 @@
     "iap_reachable_by_reviewer": "n/a"
   },
   "notes": {
-    "demo_account": "No sign-in. First launch loads sample pieces, potters, and firings. Review notes in com.kilnslip.firings.json say so.",
+    "demo_account": "No sign-in. First launch loads sample books, clients, and jobs. Review notes in com.foliodesk.jobs.json say so.",
     "live_backend": "No backend. Records stay in on-device SQLite.",
-    "review_notes": "Review notes name the Studio, Pieces, Firings, and Potters dock and Settings.",
-    "screenshots_match_build": "srcs/KilnSlip-studio.png, KilnSlip-pieces.png, KilnSlip-firings.png, KilnSlip-potters.png, and KilnSlip-studio.mov were captured from this build on an iPhone simulator with sample pieces, firings, and potters on screen.",
+    "review_notes": "Review notes name the Bench, Books, Jobs, and Clients dock and Settings.",
+    "screenshots_match_build": "srcs/FolioDesk-bench.png, FolioDesk-books.png, FolioDesk-jobs.png, FolioDesk-clients.png, and FolioDesk-bench.mov were captured from this build on an iPhone simulator with sample books, jobs, and clients on screen.",
     "account_deletion_device_test": "The app does not create a sign-in. Settings includes Clear All Data for records stored on the device.",
     "privacy_labels_match_runtime": "No sign-in, no analytics, no ads, and no network calls. The app uses a system font. The photo library purpose string is absent because the app does not read photos. App privacy nutrition labels must say data is not collected.",
     "iap_reachable_by_reviewer": "The app has no in-app purchases and no subscriptions."

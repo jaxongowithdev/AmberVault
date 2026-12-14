@@ -1,4 +1,4 @@
-// KilnSlip - Rental Constants
+// FolioDesk - Rental Constants
 class RentalConstants {
   // Rental Status
   static const String statusDraft = 'draft';
@@ -42,14 +42,14 @@ class RentalConstants {
 
   // Default Categories
   static const List<String> defaultCategories = [
-    'Bowls',
-    'Mugs',
-    'Plates',
-    'Vases',
-    'Tiles',
-    'Sculpture',
-    'Planters',
-    'Other Ware',
+    'Cloth Cases',
+    'Leather Cases',
+    'Paperbacks',
+    'Slipcases',
+    'Portfolios',
+    'Sample Books',
+    'Pamphlets',
+    'Other Work',
   ];
 
   // Date Formats

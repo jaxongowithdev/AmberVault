@@ -1,4 +1,4 @@
-// KilnSlip - Studio dock
+// FolioDesk - Bench dock
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -79,62 +79,55 @@ class _YardDock extends StatelessWidget {
   final ValueChanged<int> onSelected;
 
   static const _items = <(IconData, IconData, String)>[
-    (Icons.local_fire_department_outlined, Icons.local_fire_department, 'Studio'),
-    (Icons.palette_outlined, Icons.palette, 'Pieces'),
-    (Icons.whatshot, Icons.whatshot, 'Firings'),
-    (Icons.person_outline, Icons.person, 'Potters'),
+    (Icons.menu_book_outlined, Icons.menu_book, 'Bench'),
+    (Icons.auto_stories_outlined, Icons.auto_stories, 'Books'),
+    (Icons.assignment_outlined, Icons.assignment, 'Jobs'),
+    (Icons.badge_outlined, Icons.badge, 'Clients'),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.fromLTRB(12, 0, 12, 10),
       decoration: const BoxDecoration(
-        color: Color(0xFF1C3D5A),
-        borderRadius: BorderRadius.all(Radius.circular(28)),
+        color: Color(0xFFFBF7F1),
+        border: Border(top: BorderSide(color: Color(0xFFE4D8C8))),
       ),
-      padding: const EdgeInsets.fromLTRB(8, 6, 8, 8),
+      padding: const EdgeInsets.fromLTRB(4, 6, 4, 10),
       child: Row(
         children: [
           for (var i = 0; i < _items.length; i++)
             Expanded(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 3),
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(22),
-                  onTap: () => onSelected(i),
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 180),
-                    padding: const EdgeInsets.symmetric(vertical: 8),
-                    decoration: BoxDecoration(
-                      color: i == currentIndex
-                          ? const Color(0xFF2A9D8F)
-                          : Colors.transparent,
-                      borderRadius: BorderRadius.circular(22),
+              child: InkWell(
+                onTap: () => onSelected(i),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 180),
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  decoration: BoxDecoration(
+                    border: Border(
+                      top: BorderSide(
+                        color: i == currentIndex ? const Color(0xFFC4371A) : Colors.transparent,
+                        width: 3,
+                      ),
                     ),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          i == currentIndex ? _items[i].$2 : _items[i].$1,
-                          size: 22,
-                          color: i == currentIndex
-                              ? const Color(0xFFF4F7FA)
-                              : const Color(0xFFC5D7E4),
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        i == currentIndex ? _items[i].$2 : _items[i].$1,
+                        size: 22,
+                        color: i == currentIndex ? const Color(0xFFC4371A) : const Color(0xFF6E6458),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        _items[i].$3,
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          color: i == currentIndex ? const Color(0xFFC4371A) : const Color(0xFF6E6458),
                         ),
-                        const SizedBox(height: 4),
-                        Text(
-                          _items[i].$3,
-                          style: TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700,
-                            color: i == currentIndex
-                                ? const Color(0xFFF4F7FA)
-                                : const Color(0xFFC5D7E4),
-                          ),
-                        ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
                 ),
               ),
