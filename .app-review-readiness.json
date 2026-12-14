@@ -12,10 +12,10 @@
     "iap_reachable_by_reviewer": "n/a"
   },
   "notes": {
-    "demo_account": "No sign-in. First launch loads sample stems, buyers, and bunches. Review notes in com.stembook.bunches.json say so.",
+    "demo_account": "No sign-in. First launch loads sample pieces, wearers, and tickets. Review notes in com.beatbook.pieces.json say so.",
     "live_backend": "No backend. Records stay in on-device SQLite.",
-    "review_notes": "Review notes name the Cooler, Stems, Bunches, and Buyers dock and Settings.",
-    "screenshots_match_build": "srcs/StemBook-cooler.png, StemBook-stems.png, StemBook-bunches.png, StemBook-buyers.png, and StemBook-cooler.mov were captured from this build on an iPhone simulator with sample stems, bunches, and buyers on screen.",
+    "review_notes": "Review notes name the Bench, Pieces, Tickets, and Wearers dock and Settings.",
+    "screenshots_match_build": "srcs/BeatBook-bench.png, BeatBook-pieces.png, BeatBook-tickets.png, BeatBook-wearers.png, and BeatBook-bench.mov were captured from this build on an iPhone simulator with sample pieces, tickets, and wearers on screen.",
     "account_deletion_device_test": "The app does not create a sign-in. Settings includes Clear All Data for records stored on the device.",
     "privacy_labels_match_runtime": "No sign-in, no analytics, no ads, and no network calls. The app uses a system font. The photo library purpose string is absent because the app does not read photos. App privacy nutrition labels must say data is not collected.",
     "iap_reachable_by_reviewer": "The app has no in-app purchases and no subscriptions."

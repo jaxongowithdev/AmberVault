@@ -1,4 +1,4 @@
-// StemBook - Equipment Form (Add/Edit)
+// BeatBook - Equipment Form (Add/Edit)
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -152,8 +152,8 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(widget.equipmentId != null
-                ? 'Stem updated'
-                : 'Stem added'),
+                ? 'Piece updated'
+                : 'Piece added'),
           ),
         );
         Navigator.pop(context);
@@ -177,7 +177,7 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.equipmentId != null ? 'Edit Stem' : 'Add Stem'),
+        title: Text(widget.equipmentId != null ? 'Edit Piece' : 'Add Piece'),
         actions: [
           if (_isLoading)
             const Center(
@@ -215,12 +215,12 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                     key: const ValueKey('equipment_name_field'),
                     controller: _nameController,
                     decoration: const InputDecoration(
-                      labelText: 'Stem Name *',
-                      hintText: 'e.g., Peony 12',
+                      labelText: 'Piece Name *',
+                      hintText: 'e.g., Caliber 12',
                     ),
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
-                        return 'Please enter a stem name';
+                        return 'Please enter a piece name';
                       }
                       return null;
                     },
@@ -231,7 +231,7 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                     controller: _assetCodeController,
                     decoration: const InputDecoration(
                       labelText: 'Asset Code *',
-                      hintText: 'e.g., STEM-PEO-12',
+                      hintText: 'e.g., PIECE-CAL-12',
                     ),
                     textCapitalization: TextCapitalization.characters,
                     validator: (value) {
@@ -305,7 +305,7 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                     controller: _descriptionController,
                     decoration: const InputDecoration(
                       labelText: 'Description (Optional)',
-                      hintText: 'What this stem is for',
+                      hintText: 'What this piece is for',
                     ),
                     maxLines: 3,
                   ),
@@ -346,7 +346,7 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                           key: const ValueKey('rental_price_field'),
                           controller: _rentalPriceController,
                           decoration: const InputDecoration(
-                            labelText: 'Bunch Rate *',
+                            labelText: 'Ticket Rate *',
                             hintText: '0.00',
                             prefixText: '\$ ',
                           ),
@@ -392,18 +392,18 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                     key: const ValueKey('deposit_field'),
                     controller: _depositController,
                     decoration: const InputDecoration(
-                      labelText: 'Ribbon *',
+                      labelText: 'Pledge *',
                       hintText: '0.00',
                       prefixText: '\$ ',
                     ),
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Please enter a ribbon amount';
+                        return 'Please enter a pledge amount';
                       }
                       final deposit = double.tryParse(value);
                       if (deposit == null || deposit < 0) {
-                        return 'Ribbon must be 0 or greater';
+                        return 'Pledge must be 0 or greater';
                       }
                       return null;
                     },
@@ -421,7 +421,7 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                     title: const Text('Purchase Date (Optional)'),
                     subtitle: Text(_purchaseDate != null
                         ? DateFormat('MMM dd, yyyy').format(_purchaseDate!)
-                        : 'Not cut'),
+                        : 'Not close'),
                     trailing: const Icon(Icons.calendar_today),
                     onTap: () async {
                       final date = await showDatePicker(
@@ -471,7 +471,7 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                     ),
                     items: const [
                       DropdownMenuItem(value: RentalConstants.equipmentAvailable, child: Text('Available')),
-                      DropdownMenuItem(value: RentalConstants.equipmentMaintenance, child: Text('Wilt')),
+                      DropdownMenuItem(value: RentalConstants.equipmentMaintenance, child: Text('Service')),
                       DropdownMenuItem(value: RentalConstants.equipmentArchived, child: Text('Archived')),
                     ],
                     onChanged: (value) {
@@ -496,7 +496,7 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                     child: Padding(
                       padding: const EdgeInsets.all(16),
                       child: Text(
-                        widget.equipmentId != null ? 'Update Stem' : 'Add Stem',
+                        widget.equipmentId != null ? 'Update Piece' : 'Add Piece',
                         style: const TextStyle(fontSize: 16),
                       ),
                     ),

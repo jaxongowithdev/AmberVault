@@ -1,5 +1,5 @@
 name: user_screen
-description: "StemBook - Offline florist cooler book. Track stems, buyers, bunches, ribbons, and cuts on device. No sign-in and no network."
+description: "BeatBook - Offline watch bench book. Track pieces, wearers, tickets, pledges, and closes on device. No sign-in and no network."
 version: 1.0.0+1
 
 environment:

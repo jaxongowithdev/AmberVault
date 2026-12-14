@@ -1,4 +1,4 @@
-// StemBook - Dashboard Screen
+// BeatBook - Dashboard Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -22,8 +22,8 @@ class BusinessDashboard extends ConsumerWidget {
       appBar: AppBar(
         title: settingsAsync.when(
           data: (settings) => Text(settings.businessName),
-          loading: () => const Text('StemBook'),
-          error: (_, __) => const Text('StemBook'),
+          loading: () => const Text('BeatBook'),
+          error: (_, __) => const Text('BeatBook'),
         ),
         actions: [
           IconButton(
@@ -49,31 +49,39 @@ class BusinessDashboard extends ConsumerWidget {
             const Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                SizedBox(
+                  width: 28,
+                  height: 3,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(color: Color(0xFFB08D57)),
+                  ),
+                ),
+                SizedBox(height: 10),
                 Text(
-                  'IN THE COOLER',
+                  'ON THE BENCH',
                   style: TextStyle(
-                    color: Color(0xFFC46B7A),
-                    fontSize: 12,
-                    letterSpacing: 2.8,
+                    color: Color(0xFFB08D57),
+                    fontSize: 11,
+                    letterSpacing: 2.2,
                     fontWeight: FontWeight.w700,
-                    fontFamily: 'Didot',
+                    fontFamily: 'Helvetica Neue',
+                  ),
+                ),
+                SizedBox(height: 4),
+                Text(
+                  'BeatBook bench',
+                  style: TextStyle(
+                    color: Color(0xFF14213D),
+                    fontSize: 28,
+                    height: 1.05,
+                    fontWeight: FontWeight.w700,
+                    fontFamily: 'Helvetica Neue',
                   ),
                 ),
                 SizedBox(height: 6),
                 Text(
-                  'StemBook cooler',
-                  style: TextStyle(
-                    color: Color(0xFF243028),
-                    fontSize: 34,
-                    height: 1.0,
-                    fontWeight: FontWeight.w600,
-                    fontFamily: 'Didot',
-                  ),
-                ),
-                SizedBox(height: 8),
-                Text(
-                  'Stems, buyers, and cuts stay on this device.',
-                  style: TextStyle(color: Color(0xFF7A746C), height: 1.35, fontSize: 15),
+                  'Pieces, wearers, and close dates stay on this device.',
+                  style: TextStyle(color: Color(0xFF6E675E), height: 1.3, fontSize: 15),
                 ),
               ],
             ),
@@ -90,7 +98,7 @@ class BusinessDashboard extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Stems in the cooler',
+                      'Pieces on the bench',
                       style: Theme.of(context).textTheme.titleLarge,
                     ),
                     const SizedBox(height: 16),
@@ -101,7 +109,7 @@ class BusinessDashboard extends ConsumerWidget {
                             title: 'Total',
                             value: '$totalEquipment',
                             icon: Icons.inventory_2,
-                            color: const Color(0xFF243028),
+                            color: const Color(0xFF14213D),
                           ),
                         ),
                         const SizedBox(width: 12),
@@ -110,7 +118,7 @@ class BusinessDashboard extends ConsumerWidget {
                             title: 'Available',
                             value: '$availableCount',
                             icon: Icons.check_circle,
-                            color: const Color(0xFF3F6B56),
+                            color: const Color(0xFF14213D),
                           ),
                         ),
                       ],
@@ -120,19 +128,19 @@ class BusinessDashboard extends ConsumerWidget {
                       children: [
                         Expanded(
                           child: _StatCard(
-                            title: 'Standing',
+                            title: 'Running',
                             value: '$rentedCount',
                             icon: Icons.shopping_bag,
-                            color: const Color(0xFF3F6B56),
+                            color: const Color(0xFF14213D),
                           ),
                         ),
                         const SizedBox(width: 12),
                         Expanded(
                           child: _StatCard(
-                            title: 'Wilt',
+                            title: 'Service',
                             value: '$maintenanceCount',
                             icon: Icons.build,
-                            color: const Color(0xFF8C8478),
+                            color: const Color(0xFF8A8178),
                           ),
                         ),
                       ],
@@ -164,7 +172,7 @@ class BusinessDashboard extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Open bunches',
+                      'Open tickets',
                       style: Theme.of(context).textTheme.titleLarge,
                     ),
                     const SizedBox(height: 16),
@@ -175,7 +183,7 @@ class BusinessDashboard extends ConsumerWidget {
                             title: 'Active',
                             value: '$activeRentals',
                             icon: Icons.pending_actions,
-                            color: const Color(0xFF243028),
+                            color: const Color(0xFF14213D),
                           ),
                         ),
                         const SizedBox(width: 12),
@@ -184,7 +192,7 @@ class BusinessDashboard extends ConsumerWidget {
                             title: 'Due Today',
                             value: '$todayReturns',
                             icon: Icons.today,
-                            color: const Color(0xFF3F6B56),
+                            color: const Color(0xFF14213D),
                           ),
                         ),
                       ],
@@ -203,9 +211,9 @@ class BusinessDashboard extends ConsumerWidget {
               error: (error, _) => Center(child: Text('Error: $error')),
             ),
             const SizedBox(height: 24),
-            // Cooler tasks
+            // Bench tasks
             Text(
-              'Cooler tasks',
+              'Bench tasks',
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 16),
@@ -215,7 +223,7 @@ class BusinessDashboard extends ConsumerWidget {
               children: [
                 _QuickActionButton(
                   key: const ValueKey('add_equipment_button'),
-                  label: 'Add Stem',
+                  label: 'Add Piece',
                   icon: Icons.add_box,
                   onPressed: () {
                     Navigator.push(
@@ -228,7 +236,7 @@ class BusinessDashboard extends ConsumerWidget {
                 ),
                 _QuickActionButton(
                   key: const ValueKey('create_rental_button'),
-                  label: 'Open Bunch',
+                  label: 'Open Ticket',
                   icon: Icons.receipt,
                   onPressed: () {
                     Navigator.push(
@@ -241,7 +249,7 @@ class BusinessDashboard extends ConsumerWidget {
                 ),
                 _QuickActionButton(
                   key: const ValueKey('add_customer_button'),
-                  label: 'Add Buyer',
+                  label: 'Add Wearer',
                   icon: Icons.person_add,
                   onPressed: () {
                     Navigator.push(
@@ -254,7 +262,7 @@ class BusinessDashboard extends ConsumerWidget {
                 ),
                 _QuickActionButton(
                   key: const ValueKey('process_return_button'),
-                  label: 'Cut Stem',
+                  label: 'Close Piece',
                   icon: Icons.assignment_return,
                   onPressed: () {
                     Navigator.push(
@@ -287,36 +295,33 @@ class _StatCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Container(
-          width: 76,
-          height: 76,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: const Color(0xFFFFFFFF),
-            border: Border.all(color: color, width: 1.5),
-          ),
-          child: Text(
+    return Container(
+      padding: const EdgeInsets.fromLTRB(2, 6, 2, 8),
+      decoration: const BoxDecoration(
+        border: Border(bottom: BorderSide(color: Color(0xFFB08D57), width: 2)),
+      ),
+      child: Row(
+        children: [
+          Text(
             value,
             style: const TextStyle(
-              fontFamily: 'Didot',
-              fontSize: 26,
+              fontFamily: 'Helvetica Neue',
+              fontSize: 30,
               height: 1,
-              fontWeight: FontWeight.w600,
-              color: Color(0xFF243028),
+              fontWeight: FontWeight.w700,
+              color: Color(0xFF14213D),
             ),
           ),
-        ),
-        const SizedBox(height: 8),
-        Icon(icon, color: color, size: 14),
-        const SizedBox(height: 2),
-        Text(
-          title,
-          style: const TextStyle(color: Color(0xFF7A746C), fontSize: 12),
-        ),
-      ],
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              title,
+              style: const TextStyle(color: Color(0xFF6E675E), fontSize: 13),
+            ),
+          ),
+          Icon(icon, color: color, size: 16),
+        ],
+      ),
     );
   }
 }
@@ -337,15 +342,15 @@ class _QuickActionButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       width: (MediaQuery.of(context).size.width - 52) / 2,
-      child: OutlinedButton.icon(
+      child: FilledButton.icon(
         onPressed: onPressed,
         icon: Icon(icon, size: 16),
         label: Text(label),
-        style: OutlinedButton.styleFrom(
-          foregroundColor: const Color(0xFF3F6B56),
-          side: const BorderSide(color: Color(0xFFC46B7A)),
+        style: FilledButton.styleFrom(
+          backgroundColor: const Color(0xFF14213D),
+          foregroundColor: const Color(0xFFF6F1E6),
           padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(2)),
         ),
       ),
     );

@@ -1,4 +1,4 @@
-// StemBook - Rental Constants
+// BeatBook - Rental Constants
 class RentalConstants {
   // Rental Status
   static const String statusDraft = 'draft';
@@ -42,14 +42,14 @@ class RentalConstants {
 
   // Default Categories
   static const List<String> defaultCategories = [
-    'Garden Roses',
-    'Peonies',
-    'Tulips',
-    'Ranunculus',
-    'Foliage',
-    'Branches',
-    'Dried',
-    'Other Stems',
+    'Wristwatches',
+    'Pockets',
+    'Chronographs',
+    'Dress Watches',
+    'Fields',
+    'Divers',
+    'Pendants',
+    'Other Pieces',
   ];
 
   // Date Formats

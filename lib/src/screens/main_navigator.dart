@@ -1,4 +1,4 @@
-// StemBook - Cooler dock
+// BeatBook - Bench dock
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -79,17 +79,17 @@ class _YardDock extends StatelessWidget {
   final ValueChanged<int> onSelected;
 
   static const _items = <(IconData, IconData, String)>[
-    (Icons.local_florist_outlined, Icons.local_florist, 'Cooler'),
-    (Icons.spa_outlined, Icons.spa, 'Stems'),
-    (Icons.card_giftcard_outlined, Icons.card_giftcard, 'Bunches'),
-    (Icons.account_circle_outlined, Icons.account_circle, 'Buyers'),
+    (Icons.schedule_outlined, Icons.schedule, 'Bench'),
+    (Icons.watch_outlined, Icons.watch, 'Pieces'),
+    (Icons.confirmation_number_outlined, Icons.confirmation_number, 'Tickets'),
+    (Icons.person_outline, Icons.person, 'Wearers'),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: const Color(0xFFF7F6F3),
-      padding: const EdgeInsets.fromLTRB(8, 8, 8, 12),
+      color: const Color(0xFF14213D),
+      padding: const EdgeInsets.fromLTRB(4, 8, 4, 12),
       child: Row(
         children: [
           for (var i = 0; i < _items.length; i++)
@@ -100,26 +100,24 @@ class _YardDock extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Container(
-                      width: 36,
-                      height: 36,
-                      decoration: BoxDecoration(
-                        color: i == currentIndex ? const Color(0xFF3F6B56) : Colors.transparent,
-                        shape: BoxShape.circle,
-                      ),
-                      child: Icon(
-                        i == currentIndex ? _items[i].$2 : _items[i].$1,
-                        size: 18,
-                        color: i == currentIndex ? const Color(0xFFF7F6F3) : const Color(0xFF243028),
-                      ),
+                      width: 16,
+                      height: 3,
+                      color: i == currentIndex ? const Color(0xFFB08D57) : Colors.transparent,
                     ),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: 6),
+                    Icon(
+                      i == currentIndex ? _items[i].$2 : _items[i].$1,
+                      size: 20,
+                      color: i == currentIndex ? const Color(0xFFF6F1E6) : const Color(0xFFC8D0D8),
+                    ),
+                    const SizedBox(height: 3),
                     Text(
                       _items[i].$3,
                       style: TextStyle(
                         fontSize: 11,
-                        fontFamily: 'Didot',
+                        fontFamily: 'Helvetica Neue',
                         fontWeight: FontWeight.w600,
-                        color: i == currentIndex ? const Color(0xFF3F6B56) : const Color(0xFF7A746C),
+                        color: i == currentIndex ? const Color(0xFFB08D57) : const Color(0xFFC8D0D8),
                       ),
                     ),
                   ],

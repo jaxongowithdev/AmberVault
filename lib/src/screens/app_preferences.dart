@@ -1,4 +1,4 @@
-// StemBook - Settings Screen
+// BeatBook - Settings Screen
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
@@ -14,7 +14,7 @@ import '../services/demo_data_service.dart';
 import '../services/backup_service.dart';
 
 const String privacyPolicyUrl =
-    'https://freeprivacyone.netdummy.org/STEMBOOK_privacy.html';
+    'https://freeprivacyone.netdummy.org/BEATBOOK_privacy.html';
 
 class AppPreferences extends ConsumerWidget {
   const AppPreferences({super.key});
@@ -40,12 +40,12 @@ class AppPreferences extends ConsumerWidget {
             ),
             ListTile(
               leading: const Icon(Icons.business),
-              title: const Text('Cooler Name'),
+              title: const Text('Bench Name'),
               subtitle: Text(settings.businessName),
               trailing: const Icon(Icons.edit),
               onTap: () => _showEditDialog(
                 context,
-                'Cooler Name',
+                'Bench Name',
                 settings.businessName,
                 (value) async {
                   await database.updateSettings(
@@ -61,7 +61,7 @@ class AppPreferences extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.phone),
               title: const Text('Phone'),
-              subtitle: Text(settings.businessPhone ?? 'Not cut'),
+              subtitle: Text(settings.businessPhone ?? 'Not close'),
               trailing: const Icon(Icons.edit),
               onTap: () => _showEditDialog(
                 context,
@@ -81,7 +81,7 @@ class AppPreferences extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.email),
               title: const Text('Email'),
-              subtitle: Text(settings.businessEmail ?? 'Not cut'),
+              subtitle: Text(settings.businessEmail ?? 'Not close'),
               trailing: const Icon(Icons.edit),
               onTap: () => _showEditDialog(
                 context,
@@ -141,7 +141,7 @@ class AppPreferences extends ConsumerWidget {
             ),
             ListTile(
               leading: const Icon(Icons.alarm),
-              title: const Text('Bunch End Reminder'),
+              title: const Text('Ticket End Reminder'),
               subtitle: Text('${settings.defaultReminderDays} day(s) before'),
               trailing: const Icon(Icons.arrow_forward_ios, size: 16),
               onTap: () => _showReminderDialog(context, settings, (days) async {
@@ -266,7 +266,7 @@ class AppPreferences extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.download),
               title: const Text('Export Reports'),
-              subtitle: const Text('Export bunch data as CSV'),
+              subtitle: const Text('Export ticket data as CSV'),
               onTap: () async {
                 try {
                   final rentals = await database.getAllRentalOrders();
@@ -274,7 +274,7 @@ class AppPreferences extends ConsumerWidget {
 
                   // Create CSV content
                   final csv = StringBuffer();
-                  csv.writeln('Bunch Number,Buyer,Start Date,Cut Date,Status,Amount,Ribbon');
+                  csv.writeln('Ticket Number,Wearer,Start Date,Close Date,Status,Amount,Pledge');
 
                   for (final rental in rentals) {
                     final customer = customers.firstWhere((c) => c.id == rental.customerId);
@@ -296,7 +296,7 @@ class AppPreferences extends ConsumerWidget {
                   final file = File(filePath);
                   await file.writeAsString(csv.toString());
 
-                  await Share.shareXFiles([XFile(filePath)], text: 'Bunches Report');
+                  await Share.shareXFiles([XFile(filePath)], text: 'Tickets Report');
 
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
@@ -323,7 +323,7 @@ class AppPreferences extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.cloud_download),
               title: const Text('Load Demo Data'),
-              subtitle: const Text('Add sample stems, buyers, and bunches'),
+              subtitle: const Text('Add sample pieces, wearers, and tickets'),
               onTap: () async {
                 final database = ref.read(databaseProvider);
                 final demoService = DemoDataService(database);
@@ -349,13 +349,13 @@ class AppPreferences extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.delete_sweep, color: Colors.red),
               title: const Text('Clear All Data', style: TextStyle(color: Colors.red)),
-              subtitle: const Text('Delete all stems, buyers, and bunches'),
+              subtitle: const Text('Delete all pieces, wearers, and tickets'),
               onTap: () {
                 showDialog(
                   context: context,
                   builder: (context) => AlertDialog(
                     title: const Text('Clear All Data'),
-                    content: const Text('Are you sure? This will delete ALL stems, buyers, and bunches. This action cannot be undone.'),
+                    content: const Text('Are you sure? This will delete ALL pieces, wearers, and tickets. This action cannot be undone.'),
                     actions: [
                       TextButton(
                         onPressed: () => Navigator.pop(context),
@@ -407,13 +407,13 @@ class AppPreferences extends ConsumerWidget {
                   title: const Text('Privacy Policy'),
                   content: const SingleChildScrollView(
                     child: Text(
-                      'StemBook Privacy Policy\n$privacyPolicyUrl\n\n'
+                      'BeatBook Privacy Policy\n$privacyPolicyUrl\n\n'
                       '1. Data Storage:\n'
                       'All your data is stored locally on your device. We do not collect, transmit, or store any data on external servers.\n\n'
                       '2. Offline Operation:\n'
-                      'StemBook bunches completely offline. No internet connection is required or used.\n\n'
+                      'BeatBook tickets completely offline. No internet connection is required or used.\n\n'
                       '3. Data Ownership:\n'
-                      'You own all data created in StemBook. You can export, backup, and delete your data at any time.\n\n'
+                      'You own all data created in BeatBook. You can export, backup, and delete your data at any time.\n\n'
                       '4. No Tracking:\n'
                       'We do not use analytics, tracking, or advertising services.\n\n'
                       '5. Backups:\n'
@@ -442,7 +442,7 @@ class AppPreferences extends ConsumerWidget {
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('StemBook Support\n', style: TextStyle(fontWeight: FontWeight.bold)),
+                        Text('BeatBook Support\n', style: TextStyle(fontWeight: FontWeight.bold)),
                         Text('Version: 1.0.0\n'),
                         Text('Need help?\n'),
                         Text('• Check the user guide in each section\n'),
@@ -450,14 +450,14 @@ class AppPreferences extends ConsumerWidget {
                         Text('• Backup your data regularly\n'),
                         SizedBox(height: 16),
                         Text('Features:\n', style: TextStyle(fontWeight: FontWeight.bold)),
-                        Text('✓ Stem Management\n'),
-                        Text('✓ Buyer Management\n'),
-                        Text('✓ Bunch Tracking\n'),
-                        Text('✓ Stem Cut\n'),
-                        Text('✓ Ribbon Records\n'),
+                        Text('✓ Piece Management\n'),
+                        Text('✓ Wearer Management\n'),
+                        Text('✓ Ticket Tracking\n'),
+                        Text('✓ Piece Close\n'),
+                        Text('✓ Pledge Records\n'),
                         Text('✓ Backup & Restore\n'),
                         SizedBox(height: 16),
-                        Text('Thank you for using StemBook!'),
+                        Text('Thank you for using BeatBook!'),
                       ],
                     ),
                   ),
@@ -610,7 +610,7 @@ class AppPreferences extends ConsumerWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Bunch Reminder'),
+        title: const Text('Ticket Reminder'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: days.map((day) {
