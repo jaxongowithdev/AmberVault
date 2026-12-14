@@ -1,4 +1,4 @@
-// ShuttleBay - Customers List Screen
+// BerthBook - Customers List Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -21,7 +21,7 @@ class _CustomerDirectoryState extends ConsumerState<CustomerDirectory> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Weavers'),
+        title: const Text('Skippers'),
       ),
       body: Column(
         children: [
@@ -31,7 +31,7 @@ class _CustomerDirectoryState extends ConsumerState<CustomerDirectory> {
             child: TextField(
               key: const ValueKey('customer_search_field'),
               decoration: const InputDecoration(
-                hintText: 'Search weavers...',
+                hintText: 'Search skippers...',
                 prefixIcon: Icon(Icons.search),
               ),
               onChanged: (value) {
@@ -64,11 +64,11 @@ class _CustomerDirectoryState extends ConsumerState<CustomerDirectory> {
                         Icon(Icons.people_outline, size: 64, color: Colors.grey[400]),
                         const SizedBox(height: 16),
                         Text(
-                          'No weavers found',
+                          'No skippers found',
                           style: Theme.of(context).textTheme.titleMedium,
                         ),
                         const SizedBox(height: 8),
-                        const Text('Add your first weaver'),
+                        const Text('Add your first skipper'),
                       ],
                     ),
                   );
@@ -142,7 +142,7 @@ class _CustomerCard extends ConsumerWidget {
             rentalsAsync.when(
               data: (rentals) {
                 final customerRentals = rentals.where((r) => r.customerId == customer.id).length;
-                return Text('Runs: $customerRentals');
+                return Text('Charters: $customerRentals');
               },
               loading: () => const Text('Loading...'),
               error: (_, __) => const SizedBox.shrink(),

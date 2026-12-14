@@ -1,4 +1,4 @@
-// ShuttleBay - Shed dock
+// BerthBook - Quay dock
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -79,41 +79,55 @@ class _YardDock extends StatelessWidget {
   final ValueChanged<int> onSelected;
 
   static const _items = <(IconData, IconData, String)>[
-    (Icons.layers_outlined, Icons.layers, 'Shed'),
-    (Icons.view_week_outlined, Icons.view_week, 'Warps'),
-    (Icons.linear_scale, Icons.linear_scale, 'Runs'),
-    (Icons.person_outline, Icons.person, 'Weavers'),
+    (Icons.directions_boat_outlined, Icons.directions_boat, 'Quay'),
+    (Icons.dashboard_outlined, Icons.dashboard, 'Slips'),
+    (Icons.event_outlined, Icons.event, 'Charters'),
+    (Icons.badge_outlined, Icons.badge, 'Skippers'),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: const Color(0xFF243056),
-      padding: const EdgeInsets.fromLTRB(4, 8, 4, 12),
+      decoration: const BoxDecoration(
+        color: Color(0xFFF7FBFA),
+        border: Border(top: BorderSide(color: Color(0xFFD5E4E2))),
+      ),
+      padding: const EdgeInsets.fromLTRB(4, 6, 4, 10),
       child: Row(
         children: [
           for (var i = 0; i < _items.length; i++)
             Expanded(
               child: InkWell(
                 onTap: () => onSelected(i),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      i == currentIndex ? _items[i].$2 : _items[i].$1,
-                      size: 20,
-                      color: i == currentIndex ? const Color(0xFFB55233) : const Color(0xFFFBF8F3),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      _items[i].$3,
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w700,
-                        color: i == currentIndex ? const Color(0xFFB55233) : const Color(0xFFFBF8F3),
+                child: Container(
+                  padding: const EdgeInsets.only(top: 6, bottom: 4),
+                  decoration: BoxDecoration(
+                    border: Border(
+                      bottom: BorderSide(
+                        color: i == currentIndex ? const Color(0xFFE15A3A) : Colors.transparent,
+                        width: 3,
                       ),
                     ),
-                  ],
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        i == currentIndex ? _items[i].$2 : _items[i].$1,
+                        size: 22,
+                        color: i == currentIndex ? const Color(0xFFE15A3A) : const Color(0xFF0E4D5C),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        _items[i].$3,
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          color: i == currentIndex ? const Color(0xFFE15A3A) : const Color(0xFF0E4D5C),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),

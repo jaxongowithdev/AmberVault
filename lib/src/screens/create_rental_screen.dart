@@ -1,4 +1,4 @@
-// ShuttleBay - Open Run Screen
+// BerthBook - Open Charter Screen
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -62,13 +62,13 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
     if (!_formKey.currentState!.validate()) return;
     if (_selectedCustomerId == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please select a weaver')),
+        const SnackBar(content: Text('Please select a skipper')),
       );
       return;
     }
     if (_items.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please add at least one warp')),
+        const SnackBar(content: Text('Please add at least one slip')),
       );
       return;
     }
@@ -114,7 +114,7 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Run $orderNumber created')),
+          SnackBar(content: Text('Charter $orderNumber created')),
         );
         Navigator.pop(context);
       }
@@ -138,7 +138,7 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Open Run'),
+        title: const Text('Open Charter'),
         actions: [
           if (_isLoading)
             const Center(
@@ -166,20 +166,20 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
           children: [
             // Customer Selection
             Text(
-              'Weaver',
+              'Skipper',
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 8),
             customersAsync.when(
               data: (customers) {
                 if (customers.isEmpty) {
-                  return const Text('No weavers found. Add a weaver first.');
+                  return const Text('No skippers found. Add a skipper first.');
                 }
                 return DropdownButtonFormField<int>(
                   key: const ValueKey('customer_dropdown'),
                   value: _selectedCustomerId,
                   decoration: const InputDecoration(
-                    labelText: 'Select Weaver *',
+                    labelText: 'Select Skipper *',
                     prefixIcon: Icon(Icons.person),
                   ),
                   items: customers.map((customer) {
@@ -192,19 +192,19 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
                     setState(() => _selectedCustomerId = value);
                   },
                   validator: (value) {
-                    if (value == null) return 'Please select a weaver';
+                    if (value == null) return 'Please select a skipper';
                     return null;
                   },
                 );
               },
               loading: () => const LinearProgressIndicator(),
-              error: (_, __) => const Text('Error loading weavers'),
+              error: (_, __) => const Text('Error loading skippers'),
             ),
             const SizedBox(height: 24),
 
             // Rental Period
             Text(
-              'Run Period',
+              'Charter Period',
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 8),
@@ -229,7 +229,7 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.event),
-              title: const Text('Run End'),
+              title: const Text('Charter End'),
               subtitle: Text(DateFormat('MMM dd, yyyy').format(_expectedReturnDate)),
               trailing: const Icon(Icons.edit),
               onTap: () async {
@@ -251,7 +251,7 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'Warps',
+                  'Slips',
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 TextButton.icon(
@@ -271,7 +271,7 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: const Center(
-                  child: Text('No warps added yet'),
+                  child: Text('No slips added yet'),
                 ),
               )
             else
@@ -306,7 +306,7 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
             ),
             const SizedBox(height: 16),
             _SummaryRow(
-              label: 'Run Fee',
+              label: 'Charter Fee',
               value: '\$${_totalRentalCharge.toStringAsFixed(2)}',
             ),
             const SizedBox(height: 8),
@@ -321,7 +321,7 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
             ),
             const SizedBox(height: 8),
             _SummaryRow(
-              label: 'Beam',
+              label: 'Mooring',
               value: '\$${_totalDeposit.toStringAsFixed(2)}',
               isBold: true,
             ),
@@ -339,7 +339,7 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
               controller: _notesController,
               decoration: const InputDecoration(
                 labelText: 'Notes (Optional)',
-                hintText: 'Notes about this run',
+                hintText: 'Notes about this charter',
               ),
               maxLines: 3,
             ),
@@ -350,7 +350,7 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
               onPressed: _isLoading ? null : _saveRental,
               child: const Padding(
                 padding: EdgeInsets.all(16),
-                child: Text('Open Run', style: TextStyle(fontSize: 16)),
+                child: Text('Open Charter', style: TextStyle(fontSize: 16)),
               ),
             ),
           ],
@@ -367,13 +367,13 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setDialogState) => AlertDialog(
-          title: const Text('Add Warp'),
+          title: const Text('Add Slip'),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               DropdownButtonFormField<int>(
                 value: selectedEquipmentId,
-                decoration: const InputDecoration(labelText: 'Warps'),
+                decoration: const InputDecoration(labelText: 'Slips'),
                 items: equipment
                     .where((e) => e.status == RentalConstants.equipmentAvailable)
                     .map((e) {

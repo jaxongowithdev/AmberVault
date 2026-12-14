@@ -1,5 +1,5 @@
 name: user_screen
-description: "ShuttleBay - Offline weaving shed book. Track warps, weavers, runs, beams, and cuts on device. No sign-in and no network."
+description: "BerthBook - Offline marina slip book. Track slips, skippers, charters, moorings, and hauls on device. No sign-in and no network."
 version: 1.0.0+1
 
 environment:

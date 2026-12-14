@@ -1,4 +1,4 @@
-package com.shuttlebay.warps
+package com.berthbook.slips
 
 import io.flutter.embedding.android.FlutterActivity
 
