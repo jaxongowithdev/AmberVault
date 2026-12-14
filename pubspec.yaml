@@ -1,5 +1,5 @@
 name: user_screen
-description: "CameBook - Offline stained-glass book. Track panels, patrons, works, cames, and sets on device. No sign-in and no network."
+description: "HoofBook - Offline farrier yard book. Track shoes, owners, visits, nails, and pulls on device. No sign-in and no network."
 version: 1.0.0+1
 
 environment:

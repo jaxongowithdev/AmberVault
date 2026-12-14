@@ -12,10 +12,10 @@
     "iap_reachable_by_reviewer": "n/a"
   },
   "notes": {
-    "demo_account": "No sign-in. First launch loads sample panels, patrons, and works. Review notes in com.camebook.panels.json say so.",
+    "demo_account": "No sign-in. First launch loads sample shoes, owners, and visits. Review notes in com.hoofbook.shoes.json say so.",
     "live_backend": "No backend. Records stay in on-device SQLite.",
-    "review_notes": "Review notes name the Bench, Panels, Works, and Patrons dock and Settings.",
-    "screenshots_match_build": "srcs/CameBook-bench.png, CameBook-panels.png, CameBook-works.png, CameBook-patrons.png, and CameBook-bench.mov were captured from this build on an iPhone simulator with sample panels, works, and patrons on screen.",
+    "review_notes": "Review notes name the Yard, Shoes, Visits, and Owners dock and Settings.",
+    "screenshots_match_build": "srcs/HoofBook-yard.png, HoofBook-shoes.png, HoofBook-visits.png, HoofBook-owners.png, and HoofBook-yard.mov were captured from this build on an iPhone simulator with sample shoes, visits, and owners on screen.",
     "account_deletion_device_test": "The app does not create a sign-in. Settings includes Clear All Data for records stored on the device.",
     "privacy_labels_match_runtime": "No sign-in, no analytics, no ads, and no network calls. The app uses a system font. The photo library purpose string is absent because the app does not read photos. App privacy nutrition labels must say data is not collected.",
     "iap_reachable_by_reviewer": "The app has no in-app purchases and no subscriptions."

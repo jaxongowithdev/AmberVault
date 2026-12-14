@@ -1,4 +1,4 @@
-// CameBook - Rental Constants
+// HoofBook - Rental Constants
 class RentalConstants {
   // Rental Status
   static const String statusDraft = 'draft';
@@ -42,14 +42,14 @@ class RentalConstants {
 
   // Default Categories
   static const List<String> defaultCategories = [
-    'Lancets',
-    'Rose Windows',
-    'Roundels',
-    'Quarry Glass',
-    'Opal Glass',
-    'Grisaille',
-    'Medallions',
-    'Other Panels',
+    'Fronts',
+    'Hinds',
+    'Bar Shoes',
+    'Pads',
+    'Rims',
+    'Clips',
+    'Egg Bars',
+    'Other Shoes',
   ];
 
   // Date Formats

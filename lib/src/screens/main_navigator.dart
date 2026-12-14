@@ -1,4 +1,4 @@
-// CameBook - Bench dock
+// HoofBook - Yard dock
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -79,51 +79,53 @@ class _YardDock extends StatelessWidget {
   final ValueChanged<int> onSelected;
 
   static const _items = <(IconData, IconData, String)>[
-    (Icons.wb_incandescent_outlined, Icons.wb_incandescent, 'Bench'),
-    (Icons.window_outlined, Icons.window, 'Panels'),
-    (Icons.architecture_outlined, Icons.architecture, 'Works'),
-    (Icons.person_outline, Icons.person, 'Patrons'),
+    (Icons.grass_outlined, Icons.grass, 'Yard'),
+    (Icons.hardware_outlined, Icons.hardware, 'Shoes'),
+    (Icons.today_outlined, Icons.today, 'Visits'),
+    (Icons.groups_outlined, Icons.groups, 'Owners'),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: const Color(0xFF2A2420),
-      padding: const EdgeInsets.fromLTRB(6, 10, 6, 14),
+      color: const Color(0xFFF4F1EA),
+      padding: const EdgeInsets.fromLTRB(10, 8, 10, 12),
       child: Row(
         children: [
           for (var i = 0; i < _items.length; i++)
             Expanded(
-              child: InkWell(
-                onTap: () => onSelected(i),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Container(
-                      width: 5,
-                      height: 5,
-                      decoration: BoxDecoration(
-                        color: i == currentIndex ? const Color(0xFFC4A574) : Colors.transparent,
-                        shape: BoxShape.circle,
-                      ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 3),
+                child: InkWell(
+                  onTap: () => onSelected(i),
+                  borderRadius: BorderRadius.circular(22),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    decoration: BoxDecoration(
+                      color: i == currentIndex ? const Color(0xFF1B1B1B) : Colors.transparent,
+                      borderRadius: BorderRadius.circular(22),
                     ),
-                    const SizedBox(height: 6),
-                    Icon(
-                      i == currentIndex ? _items[i].$2 : _items[i].$1,
-                      size: 22,
-                      color: i == currentIndex ? const Color(0xFFC4A574) : const Color(0xFFC9B8A4),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          i == currentIndex ? _items[i].$2 : _items[i].$1,
+                          size: 20,
+                          color: i == currentIndex ? const Color(0xFFF4F1EA) : const Color(0xFF1B1B1B),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          _items[i].$3,
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontFamily: 'Futura',
+                            fontWeight: FontWeight.w600,
+                            color: i == currentIndex ? const Color(0xFFF4F1EA) : const Color(0xFF1B1B1B),
+                          ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: 4),
-                    Text(
-                      _items[i].$3,
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontFamily: 'Optima',
-                        fontWeight: FontWeight.w600,
-                        color: i == currentIndex ? const Color(0xFFC4A574) : const Color(0xFFC9B8A4),
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ),

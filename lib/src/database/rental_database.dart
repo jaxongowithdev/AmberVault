@@ -1,4 +1,4 @@
-// CameBook - Database Layer using Drift
+// HoofBook - Database Layer using Drift
 import 'dart:io';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
@@ -123,7 +123,7 @@ class FinancialTransactions extends Table {
 // App Settings Table
 class AppSettings extends Table {
   IntColumn get id => integer().autoIncrement()();
-  TextColumn get businessName => text().withDefault(const Constant('CameBook Bench'))();
+  TextColumn get businessName => text().withDefault(const Constant('HoofBook Yard'))();
   TextColumn get businessPhone => text().nullable()();
   TextColumn get businessEmail => text().nullable()();
   TextColumn get currencyCode => text().withDefault(const Constant('USD'))();
@@ -166,14 +166,14 @@ class RentalDatabase extends _$RentalDatabase {
   Future<void> _seedDefaultData() async {
     // Insert default categories
     const defaultCategories = [
-      'Lancets',
-      'Rose Windows',
-      'Roundels',
-      'Quarry Glass',
-      'Opal Glass',
-      'Grisaille',
-      'Medallions',
-      'Other Panels',
+      'Fronts',
+      'Hinds',
+      'Bar Shoes',
+      'Pads',
+      'Rims',
+      'Clips',
+      'Egg Bars',
+      'Other Shoes',
     ];
 
     for (final categoryName in defaultCategories) {
@@ -326,7 +326,7 @@ class RentalDatabase extends _$RentalDatabase {
 LazyDatabase _openConnection() {
   return LazyDatabase(() async {
     final dbFolder = await getApplicationDocumentsDirectory();
-    final file = File(p.join(dbFolder.path, 'camebook.db'));
+    final file = File(p.join(dbFolder.path, 'hoofbook.db'));
     return NativeDatabase(file);
   });
 }
