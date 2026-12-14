@@ -1,4 +1,4 @@
-// HoofBook - Shoe Pull Screen
+// TrayBook - Roll Hang Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:drift/drift.dart' as drift;
@@ -111,7 +111,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Pull saved')),
+          const SnackBar(content: Text('Hang saved')),
         );
         Navigator.pop(context, true); // Return true to indicate success
       }
@@ -134,7 +134,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Pull Shoe'),
+        title: const Text('Hang Roll'),
         actions: [
           if (_isLoading)
             const Center(
@@ -163,7 +163,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
           }
 
           if (!snapshot.hasData || snapshot.data!.isEmpty) {
-            return const Center(child: Text('No shoes on this visit'));
+            return const Center(child: Text('No rolls on this order'));
           }
 
           final rentalItems = snapshot.data!;
@@ -190,7 +190,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
             child: ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                // Pull Date
+                // Hang Date
                 Text(
                   'Return Information',
                   style: Theme.of(context).textTheme.titleLarge,
@@ -199,7 +199,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
                 ListTile(
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.calendar_today),
-                  title: const Text('Pull Date'),
+                  title: const Text('Hang Date'),
                   subtitle: Text(DateFormat('MMM dd, yyyy').format(_returnDate)),
                   trailing: const Icon(Icons.edit),
                   onTap: () async {
@@ -263,7 +263,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
                               const SizedBox(height: 16),
                               Row(
                                 children: [
-                                  const Text('Pull Quantity:'),
+                                  const Text('Hang Quantity:'),
                                   const Spacer(),
                                   IconButton(
                                     icon: const Icon(Icons.remove),
@@ -281,7 +281,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
                                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                                     decoration: BoxDecoration(
                                       border: Border.all(color: Colors.grey),
-                                      borderRadius: BorderRadius.circular(24),
+                                      borderRadius: BorderRadius.circular(4),
                                     ),
                                     child: Text(
                                       '${returnData.quantity}',
@@ -364,7 +364,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
                   controller: _notesController,
                   decoration: const InputDecoration(
                     labelText: 'Additional Notes (Optional)',
-                    hintText: 'Notes about the pull',
+                    hintText: 'Notes about the hang',
                     prefixIcon: Icon(Icons.note),
                   ),
                   maxLines: 3,
@@ -376,7 +376,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
                   onPressed: _isLoading ? null : _processReturn,
                   child: const Padding(
                     padding: EdgeInsets.all(16),
-                    child: Text('Pull Shoe', style: TextStyle(fontSize: 16)),
+                    child: Text('Hang Roll', style: TextStyle(fontSize: 16)),
                   ),
                 ),
                 const SizedBox(height: 16),

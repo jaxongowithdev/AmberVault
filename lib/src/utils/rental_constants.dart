@@ -1,4 +1,4 @@
-// HoofBook - Rental Constants
+// TrayBook - Rental Constants
 class RentalConstants {
   // Rental Status
   static const String statusDraft = 'draft';
@@ -42,14 +42,14 @@ class RentalConstants {
 
   // Default Categories
   static const List<String> defaultCategories = [
-    'Fronts',
-    'Hinds',
-    'Bar Shoes',
-    'Pads',
-    'Rims',
-    'Clips',
-    'Egg Bars',
-    'Other Shoes',
+    '35mm',
+    '120 Film',
+    'Sheet Film',
+    'Instant',
+    'Reversal',
+    'Ortho Film',
+    'Infrared',
+    'Other Rolls',
   ];
 
   // Date Formats

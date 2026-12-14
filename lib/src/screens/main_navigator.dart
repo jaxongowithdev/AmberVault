@@ -1,4 +1,4 @@
-// HoofBook - Yard dock
+// TrayBook - Lab dock
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -79,52 +79,55 @@ class _YardDock extends StatelessWidget {
   final ValueChanged<int> onSelected;
 
   static const _items = <(IconData, IconData, String)>[
-    (Icons.grass_outlined, Icons.grass, 'Yard'),
-    (Icons.hardware_outlined, Icons.hardware, 'Shoes'),
-    (Icons.today_outlined, Icons.today, 'Visits'),
-    (Icons.groups_outlined, Icons.groups, 'Owners'),
+    (Icons.dark_mode_outlined, Icons.dark_mode, 'Lab'),
+    (Icons.camera_roll_outlined, Icons.camera_roll, 'Rolls'),
+    (Icons.science_outlined, Icons.science, 'Orders'),
+    (Icons.people_outline, Icons.people, 'Clients'),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: const Color(0xFFF4F1EA),
-      padding: const EdgeInsets.fromLTRB(10, 8, 10, 12),
+      decoration: const BoxDecoration(
+        color: Color(0xFF100C09),
+        border: Border(top: BorderSide(color: Color(0xFF3A2A22))),
+      ),
+      padding: const EdgeInsets.fromLTRB(4, 6, 4, 12),
       child: Row(
         children: [
           for (var i = 0; i < _items.length; i++)
             Expanded(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 3),
-                child: InkWell(
-                  onTap: () => onSelected(i),
-                  borderRadius: BorderRadius.circular(22),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(vertical: 8),
-                    decoration: BoxDecoration(
-                      color: i == currentIndex ? const Color(0xFF1B1B1B) : Colors.transparent,
-                      borderRadius: BorderRadius.circular(22),
+              child: InkWell(
+                onTap: () => onSelected(i),
+                child: Container(
+                  padding: const EdgeInsets.only(top: 6, bottom: 6),
+                  decoration: BoxDecoration(
+                    border: Border(
+                      bottom: BorderSide(
+                        color: i == currentIndex ? const Color(0xFFE8A317) : Colors.transparent,
+                        width: 2,
+                      ),
                     ),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          i == currentIndex ? _items[i].$2 : _items[i].$1,
-                          size: 20,
-                          color: i == currentIndex ? const Color(0xFFF4F1EA) : const Color(0xFF1B1B1B),
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        i == currentIndex ? _items[i].$2 : _items[i].$1,
+                        size: 20,
+                        color: i == currentIndex ? const Color(0xFFE8A317) : const Color(0xFFC4B39A),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        _items[i].$3,
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontFamily: 'Baskerville',
+                          fontWeight: FontWeight.w600,
+                          color: i == currentIndex ? const Color(0xFFE8A317) : const Color(0xFFC4B39A),
                         ),
-                        const SizedBox(height: 2),
-                        Text(
-                          _items[i].$3,
-                          style: TextStyle(
-                            fontSize: 11,
-                            fontFamily: 'Futura',
-                            fontWeight: FontWeight.w600,
-                            color: i == currentIndex ? const Color(0xFFF4F1EA) : const Color(0xFF1B1B1B),
-                          ),
-                        ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
                 ),
               ),

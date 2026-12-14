@@ -1,4 +1,4 @@
-// HoofBook - Riverpod Providers
+// TrayBook - Riverpod Providers
 import 'dart:async';
 import 'dart:io';
 
@@ -17,7 +17,7 @@ final databaseProvider = Provider<RentalDatabase>((ref) {
 
 Future<void> _loadSampleYard(RentalDatabase database) async {
   final directory = await getApplicationDocumentsDirectory();
-  final marker = File(p.join(directory.path, 'hoofbook_keep_empty'));
+  final marker = File(p.join(directory.path, 'traybook_keep_empty'));
   if (await marker.exists()) return;
   final existing = await database.getAllEquipment();
   if (existing.isNotEmpty) return;

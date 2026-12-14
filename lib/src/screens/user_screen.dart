@@ -1,4 +1,4 @@
-// HoofBook - Main App Entry Point
+// TrayBook - Main App Entry Point
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -29,7 +29,7 @@ class UserScreen extends ConsumerWidget {
         }
 
         return MaterialApp(
-          title: 'HoofBook',
+          title: 'TrayBook',
           debugShowCheckedModeBanner: false,
           theme: KitTheme.lightTheme,
           darkTheme: KitTheme.darkTheme,
@@ -38,7 +38,7 @@ class UserScreen extends ConsumerWidget {
         );
       },
       loading: () => MaterialApp(
-        title: 'HoofBook',
+        title: 'TrayBook',
         debugShowCheckedModeBanner: false,
         theme: KitTheme.lightTheme,
         darkTheme: KitTheme.darkTheme,
@@ -49,7 +49,7 @@ class UserScreen extends ConsumerWidget {
         ),
       ),
       error: (error, stack) => MaterialApp(
-        title: 'HoofBook',
+        title: 'TrayBook',
         debugShowCheckedModeBanner: false,
         theme: KitTheme.lightTheme,
         home: Scaffold(

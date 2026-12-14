@@ -1,5 +1,5 @@
 name: user_screen
-description: "HoofBook - Offline farrier yard book. Track shoes, owners, visits, nails, and pulls on device. No sign-in and no network."
+description: "TrayBook - Offline darkroom book. Track rolls, clients, orders, clips, and hangs on device. No sign-in and no network."
 version: 1.0.0+1
 
 environment:
