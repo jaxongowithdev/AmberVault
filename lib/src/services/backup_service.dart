@@ -1,4 +1,4 @@
-// MapBook - Backup & Restore Mend
+// SeamBook - Backup & Restore Alter
 import 'dart:convert';
 import 'dart:io';
 import 'package:path_provider/path_provider.dart';
@@ -18,7 +18,7 @@ class BackupService {
     final customers = await database.getAllCustomers();
     final rentalOrders = await database.getAllRentalOrders();
 
-    // Get rental items for each loan
+    // Get rental items for each fitting
     final Map<int, List<Map<String, dynamic>>> rentalItemsByOrder = {};
     for (final order in rentalOrders) {
       final items = await database.getRentalItemsByOrderId(order.id);
@@ -74,13 +74,13 @@ class BackupService {
 
     final directory = await getApplicationDocumentsDirectory();
     final timestamp = DateTime.now().toIso8601String().replaceAll(':', '-').split('.')[0];
-    final filePath = '${directory.path}/mapbook_backup_$timestamp.json';
+    final filePath = '${directory.path}/seambook_backup_$timestamp.json';
 
     final file = File(filePath);
     await file.writeAsString(jsonString);
 
     // Share the file
-    await Share.shareXFiles([XFile(filePath)], text: 'MapBook Backup');
+    await Share.shareXFiles([XFile(filePath)], text: 'SeamBook Backup');
   }
 
   /// Restore data from backup
@@ -150,7 +150,7 @@ class BackupService {
       idMapping['customers']![oldId] = newId;
     }
 
-    // Restore rental loans with items, handovers, returns, and transactions
+    // Restore rental fittings with items, handovers, returns, and transactions
     for (final order in (backup['rental_orders'] as List)) {
       final newOrderId = await database.into(database.rentalOrders).insert(
         RentalOrdersCompanion.insert(

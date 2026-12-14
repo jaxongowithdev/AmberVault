@@ -1,5 +1,5 @@
 name: user_screen
-description: "MapBook - Offline chart locker book. Track charts, readers, loans, clips, and rolls on device. No sign-in and no network."
+description: "SeamBook - Offline tailor shop book. Track garments, clients, fittings, tape, and hems on device. No sign-in and no network."
 version: 1.0.0+1
 
 environment:

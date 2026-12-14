@@ -1,4 +1,4 @@
-package com.mapbook.charts
+package com.seambook.fittings
 
 import io.flutter.embedding.android.FlutterActivity
 

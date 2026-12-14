@@ -1,4 +1,4 @@
-// MapBook - Chart Roll Screen
+// SeamBook - Garment Hem Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:drift/drift.dart' as drift;
@@ -92,7 +92,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
         );
       }
 
-      // Check if all items returned, update loan status
+      // Check if all items returned, update fitting status
       final allItems = await database.getRentalItemsByOrderId(widget.rentalOrderId);
       final allReturned = allItems.every((item) => item.returnedQuantity >= item.quantity);
 
@@ -111,7 +111,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Roll saved')),
+          const SnackBar(content: Text('Hem saved')),
         );
         Navigator.pop(context, true); // Return true to indicate success
       }
@@ -134,7 +134,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Roll Chart'),
+        title: const Text('Hem Garment'),
         actions: [
           if (_isLoading)
             const Center(
@@ -163,7 +163,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
           }
 
           if (!snapshot.hasData || snapshot.data!.isEmpty) {
-            return const Center(child: Text('No charts on this loan'));
+            return const Center(child: Text('No garments on this fitting'));
           }
 
           final rentalItems = snapshot.data!;
@@ -190,7 +190,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
             child: ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                // Roll Date
+                // Hem Date
                 Text(
                   'Return Information',
                   style: Theme.of(context).textTheme.titleLarge,
@@ -199,7 +199,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
                 ListTile(
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.calendar_today),
-                  title: const Text('Roll Date'),
+                  title: const Text('Hem Date'),
                   subtitle: Text(DateFormat('MMM dd, yyyy').format(_returnDate)),
                   trailing: const Icon(Icons.edit),
                   onTap: () async {
@@ -263,7 +263,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
                               const SizedBox(height: 16),
                               Row(
                                 children: [
-                                  const Text('Roll Quantity:'),
+                                  const Text('Hem Quantity:'),
                                   const Spacer(),
                                   IconButton(
                                     icon: const Icon(Icons.remove),
@@ -281,7 +281,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
                                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                                     decoration: BoxDecoration(
                                       border: Border.all(color: Colors.grey),
-                                      borderRadius: BorderRadius.circular(18),
+                                      borderRadius: BorderRadius.circular(0),
                                     ),
                                     child: Text(
                                       '${returnData.quantity}',
@@ -364,7 +364,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
                   controller: _notesController,
                   decoration: const InputDecoration(
                     labelText: 'Additional Notes (Optional)',
-                    hintText: 'Notes about the roll',
+                    hintText: 'Notes about the hem',
                     prefixIcon: Icon(Icons.note),
                   ),
                   maxLines: 3,
@@ -376,7 +376,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
                   onPressed: _isLoading ? null : _processReturn,
                   child: const Padding(
                     padding: EdgeInsets.all(16),
-                    child: Text('Roll Chart', style: TextStyle(fontSize: 16)),
+                    child: Text('Hem Garment', style: TextStyle(fontSize: 16)),
                   ),
                 ),
                 const SizedBox(height: 16),

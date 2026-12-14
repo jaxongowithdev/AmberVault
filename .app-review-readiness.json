@@ -12,10 +12,10 @@
     "iap_reachable_by_reviewer": "n/a"
   },
   "notes": {
-    "demo_account": "No sign-in. First launch loads sample charts, readers, and loans. Review notes in com.mapbook.charts.json say so.",
+    "demo_account": "No sign-in. First launch loads sample garments, clients, and fittings. Review notes in com.seambook.fittings.json say so.",
     "live_backend": "No backend. Records stay in on-device SQLite.",
-    "review_notes": "Review notes name the Room, Charts, Loans, and Readers dock and Settings.",
-    "screenshots_match_build": "srcs/MapBook-room.png, MapBook-charts.png, MapBook-loans.png, MapBook-readers.png, and MapBook-room.mov were captured from this build on an iPhone simulator with sample charts, loans, and readers on screen.",
+    "review_notes": "Review notes name the Shop, Garments, Fittings, and Clients dock and Settings.",
+    "screenshots_match_build": "srcs/SeamBook-shop.png, SeamBook-garments.png, SeamBook-fittings.png, SeamBook-clients.png, and SeamBook-shop.mov were captured from this build on an iPhone simulator with sample garments, fittings, and clients on screen.",
     "account_deletion_device_test": "The app does not create a sign-in. Settings includes Clear All Data for records stored on the device.",
     "privacy_labels_match_runtime": "No sign-in, no analytics, no ads, and no network calls. The app uses a system font. The photo library purpose string is absent because the app does not read photos. App privacy nutrition labels must say data is not collected.",
     "iap_reachable_by_reviewer": "The app has no in-app purchases and no subscriptions."

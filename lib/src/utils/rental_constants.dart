@@ -1,4 +1,4 @@
-// MapBook - Rental Constants
+// SeamBook - Rental Constants
 class RentalConstants {
   // Rental Status
   static const String statusDraft = 'draft';
@@ -42,14 +42,14 @@ class RentalConstants {
 
   // Default Categories
   static const List<String> defaultCategories = [
-    'Coasts',
-    'Harbors',
-    'Rivers',
-    'Ridges',
-    'Islands',
-    'Trails',
-    'Inlets',
-    'Other Charts',
+    'Coats',
+    'Trousers',
+    'Shirts',
+    'Jackets',
+    'Vests',
+    'Linens',
+    'Wools',
+    'Other Garments',
   ];
 
   // Date Formats

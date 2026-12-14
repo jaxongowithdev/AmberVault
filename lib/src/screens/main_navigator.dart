@@ -1,4 +1,4 @@
-// MapBook - Room dock
+// SeamBook - Shop dock
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -79,20 +79,17 @@ class _YardDock extends StatelessWidget {
   final ValueChanged<int> onSelected;
 
   static const _items = <(IconData, IconData, String)>[
-    (Icons.map_outlined, Icons.map, 'Room'),
-    (Icons.layers_outlined, Icons.layers, 'Charts'),
-    (Icons.assignment_outlined, Icons.assignment, 'Loans'),
-    (Icons.person_pin_outlined, Icons.person_pin, 'Readers'),
+    (Icons.content_cut_outlined, Icons.content_cut, 'Shop'),
+    (Icons.checkroom_outlined, Icons.checkroom, 'Garments'),
+    (Icons.straighten_outlined, Icons.straighten, 'Fittings'),
+    (Icons.person_outline, Icons.person, 'Clients'),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
-        color: Color(0xFFE7EFEA),
-        border: Border(top: BorderSide(color: Color(0xFFC9D6CE))),
-      ),
-      padding: const EdgeInsets.fromLTRB(4, 8, 4, 12),
+      color: const Color(0xFFF4EFE6),
+      padding: const EdgeInsets.fromLTRB(4, 6, 4, 10),
       child: Row(
         children: [
           for (var i = 0; i < _items.length; i++)
@@ -102,28 +99,24 @@ class _YardDock extends StatelessWidget {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(
-                      i == currentIndex ? _items[i].$2 : _items[i].$1,
-                      size: 22,
-                      color: i == currentIndex ? const Color(0xFF14342B) : const Color(0xFF7D8A84),
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      _items[i].$3,
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontFamily: 'Times New Roman',
-                        fontWeight: i == currentIndex ? FontWeight.w700 : FontWeight.w500,
-                        color: i == currentIndex ? const Color(0xFF14342B) : const Color(0xFF7D8A84),
+                    Container(
+                      width: 36,
+                      height: 30,
+                      alignment: Alignment.center,
+                      color: i == currentIndex ? const Color(0xFF2F5D8C) : Colors.transparent,
+                      child: Icon(
+                        i == currentIndex ? _items[i].$2 : _items[i].$1,
+                        size: 18,
+                        color: i == currentIndex ? const Color(0xFFFFFCF8) : const Color(0xFF8A8175),
                       ),
                     ),
                     const SizedBox(height: 4),
-                    Container(
-                      width: 6,
-                      height: 6,
-                      decoration: BoxDecoration(
-                        color: i == currentIndex ? const Color(0xFFE2B43A) : Colors.transparent,
-                        shape: BoxShape.circle,
+                    Text(
+                      _items[i].$3,
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontFamily: 'Courier',
+                        color: i == currentIndex ? const Color(0xFF2F5D8C) : const Color(0xFF8A8175),
                       ),
                     ),
                   ],
