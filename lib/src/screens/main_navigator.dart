@@ -1,4 +1,4 @@
-// TrayBook - Lab dock
+// StemBook - Cooler dock
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -79,56 +79,50 @@ class _YardDock extends StatelessWidget {
   final ValueChanged<int> onSelected;
 
   static const _items = <(IconData, IconData, String)>[
-    (Icons.dark_mode_outlined, Icons.dark_mode, 'Lab'),
-    (Icons.camera_roll_outlined, Icons.camera_roll, 'Rolls'),
-    (Icons.science_outlined, Icons.science, 'Orders'),
-    (Icons.people_outline, Icons.people, 'Clients'),
+    (Icons.local_florist_outlined, Icons.local_florist, 'Cooler'),
+    (Icons.spa_outlined, Icons.spa, 'Stems'),
+    (Icons.card_giftcard_outlined, Icons.card_giftcard, 'Bunches'),
+    (Icons.account_circle_outlined, Icons.account_circle, 'Buyers'),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
-        color: Color(0xFF100C09),
-        border: Border(top: BorderSide(color: Color(0xFF3A2A22))),
-      ),
-      padding: const EdgeInsets.fromLTRB(4, 6, 4, 12),
+      color: const Color(0xFFF7F6F3),
+      padding: const EdgeInsets.fromLTRB(8, 8, 8, 12),
       child: Row(
         children: [
           for (var i = 0; i < _items.length; i++)
             Expanded(
               child: InkWell(
                 onTap: () => onSelected(i),
-                child: Container(
-                  padding: const EdgeInsets.only(top: 6, bottom: 6),
-                  decoration: BoxDecoration(
-                    border: Border(
-                      bottom: BorderSide(
-                        color: i == currentIndex ? const Color(0xFFE8A317) : Colors.transparent,
-                        width: 2,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: 36,
+                      height: 36,
+                      decoration: BoxDecoration(
+                        color: i == currentIndex ? const Color(0xFF3F6B56) : Colors.transparent,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(
+                        i == currentIndex ? _items[i].$2 : _items[i].$1,
+                        size: 18,
+                        color: i == currentIndex ? const Color(0xFFF7F6F3) : const Color(0xFF243028),
                       ),
                     ),
-                  ),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        i == currentIndex ? _items[i].$2 : _items[i].$1,
-                        size: 20,
-                        color: i == currentIndex ? const Color(0xFFE8A317) : const Color(0xFFC4B39A),
+                    const SizedBox(height: 4),
+                    Text(
+                      _items[i].$3,
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontFamily: 'Didot',
+                        fontWeight: FontWeight.w600,
+                        color: i == currentIndex ? const Color(0xFF3F6B56) : const Color(0xFF7A746C),
                       ),
-                      const SizedBox(height: 4),
-                      Text(
-                        _items[i].$3,
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontFamily: 'Baskerville',
-                          fontWeight: FontWeight.w600,
-                          color: i == currentIndex ? const Color(0xFFE8A317) : const Color(0xFFC4B39A),
-                        ),
-                      ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
             ),

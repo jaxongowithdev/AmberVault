@@ -1,4 +1,4 @@
-// TrayBook - Roll Details Screen
+// StemBook - Stem Details Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:drift/drift.dart' as drift;
@@ -44,7 +44,7 @@ class EquipmentDetailsScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Roll Details'),
+        title: const Text('Stem Details'),
         actions: [
           IconButton(
             key: const ValueKey('edit_equipment_button'),
@@ -75,7 +75,7 @@ class EquipmentDetailsScreen extends ConsumerWidget {
                   children: [
                     Icon(Icons.build),
                     SizedBox(width: 8),
-                    Text('Mark for Hold'),
+                    Text('Mark for Wilt'),
                   ],
                 ),
               ),
@@ -85,7 +85,7 @@ class EquipmentDetailsScreen extends ConsumerWidget {
                   children: [
                     Icon(Icons.archive),
                     SizedBox(width: 8),
-                    Text('Archive Roll'),
+                    Text('Archive Stem'),
                   ],
                 ),
               ),
@@ -112,7 +112,7 @@ class EquipmentDetailsScreen extends ConsumerWidget {
           }
 
           if (!snapshot.hasData || snapshot.data == null) {
-            return const Center(child: Text('Roll not found'));
+            return const Center(child: Text('Stem not found'));
           }
 
           final equipment = snapshot.data!;
@@ -298,13 +298,13 @@ class EquipmentDetailsScreen extends ConsumerWidget {
                       const SizedBox(height: 16),
                       _InfoRow(
                         icon: Icons.attach_money,
-                        label: 'Order Rate',
+                        label: 'Bunch Rate',
                         value: '\$${equipment.rentalPrice.toStringAsFixed(2)} / ${equipment.pricingUnit}',
                       ),
                       const SizedBox(height: 12),
                       _InfoRow(
                         icon: Icons.account_balance_wallet,
-                        label: 'Clip',
+                        label: 'Ribbon',
                         value: '\$${equipment.depositAmount.toStringAsFixed(2)}',
                       ),
                     ],
@@ -363,7 +363,7 @@ class EquipmentDetailsScreen extends ConsumerWidget {
           );
         },
         icon: const Icon(Icons.add),
-        label: const Text('Open Order'),
+        label: const Text('Open Bunch'),
       ),
     );
   }
@@ -396,9 +396,9 @@ class EquipmentDetailsScreen extends ConsumerWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete Roll'),
+        title: const Text('Delete Stem'),
         content: const Text(
-          'Are you sure you want to delete this roll? This action cannot be undone.',
+          'Are you sure you want to delete this stem? This action cannot be undone.',
         ),
         actions: [
           TextButton(
@@ -414,7 +414,7 @@ class EquipmentDetailsScreen extends ConsumerWidget {
                 Navigator.pop(context); // Close dialog
                 Navigator.pop(context); // Close details screen
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Roll deleted')),
+                  const SnackBar(content: Text('Stem deleted')),
                 );
               }
             },
@@ -474,8 +474,8 @@ class EquipmentDetailsScreen extends ConsumerWidget {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(newStatus == RentalConstants.equipmentArchived
-              ? 'Rolls archived'
-              : 'Rolls unarchived'),
+              ? 'Stems archived'
+              : 'Stems unarchived'),
         ),
       );
     }

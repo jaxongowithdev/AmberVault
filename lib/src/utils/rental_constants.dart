@@ -1,4 +1,4 @@
-// TrayBook - Rental Constants
+// StemBook - Rental Constants
 class RentalConstants {
   // Rental Status
   static const String statusDraft = 'draft';
@@ -42,14 +42,14 @@ class RentalConstants {
 
   // Default Categories
   static const List<String> defaultCategories = [
-    '35mm',
-    '120 Film',
-    'Sheet Film',
-    'Instant',
-    'Reversal',
-    'Ortho Film',
-    'Infrared',
-    'Other Rolls',
+    'Garden Roses',
+    'Peonies',
+    'Tulips',
+    'Ranunculus',
+    'Foliage',
+    'Branches',
+    'Dried',
+    'Other Stems',
   ];
 
   // Date Formats

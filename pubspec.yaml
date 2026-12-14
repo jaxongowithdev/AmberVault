@@ -1,5 +1,5 @@
 name: user_screen
-description: "TrayBook - Offline darkroom book. Track rolls, clients, orders, clips, and hangs on device. No sign-in and no network."
+description: "StemBook - Offline florist cooler book. Track stems, buyers, bunches, ribbons, and cuts on device. No sign-in and no network."
 version: 1.0.0+1
 
 environment:

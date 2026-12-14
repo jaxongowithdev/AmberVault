@@ -1,4 +1,4 @@
-// TrayBook - Database Layer using Drift
+// StemBook - Database Layer using Drift
 import 'dart:io';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
@@ -52,7 +52,7 @@ class Customers extends Table {
   DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
 }
 
-// Rental Orders Table
+// Rental Bunches Table
 class RentalOrders extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get orderNumber => text().unique().withLength(min: 1, max: 50)();
@@ -123,7 +123,7 @@ class FinancialTransactions extends Table {
 // App Settings Table
 class AppSettings extends Table {
   IntColumn get id => integer().autoIncrement()();
-  TextColumn get businessName => text().withDefault(const Constant('TrayBook Lab'))();
+  TextColumn get businessName => text().withDefault(const Constant('StemBook Cooler'))();
   TextColumn get businessPhone => text().nullable()();
   TextColumn get businessEmail => text().nullable()();
   TextColumn get currencyCode => text().withDefault(const Constant('USD'))();
@@ -166,14 +166,14 @@ class RentalDatabase extends _$RentalDatabase {
   Future<void> _seedDefaultData() async {
     // Insert default categories
     const defaultCategories = [
-      '35mm',
-      '120 Film',
-      'Sheet Film',
-      'Instant',
-      'Reversal',
-      'Ortho Film',
-      'Infrared',
-      'Other Rolls',
+      'Garden Roses',
+      'Peonies',
+      'Tulips',
+      'Ranunculus',
+      'Foliage',
+      'Branches',
+      'Dried',
+      'Other Stems',
     ];
 
     for (final categoryName in defaultCategories) {
@@ -247,7 +247,7 @@ class RentalDatabase extends _$RentalDatabase {
     return (delete(customers)..where((c) => c.id.equals(id))).go();
   }
 
-  // Rental Order Queries
+  // Rental Bunch Queries
   Future<List<RentalOrder>> getAllRentalOrders() {
     return select(rentalOrders).get();
   }
@@ -326,7 +326,7 @@ class RentalDatabase extends _$RentalDatabase {
 LazyDatabase _openConnection() {
   return LazyDatabase(() async {
     final dbFolder = await getApplicationDocumentsDirectory();
-    final file = File(p.join(dbFolder.path, 'traybook.db'));
+    final file = File(p.join(dbFolder.path, 'stembook.db'));
     return NativeDatabase(file);
   });
 }
