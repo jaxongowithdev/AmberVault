@@ -1,5 +1,5 @@
 name: user_screen
-description: "WickBook - Offline candle shelf book. Track candles, hosts, pours, tins, and trims on device. No sign-in and no network."
+description: "CaseBook - Offline letterpress case book. Track sorts, printers, forms, quoins, and proofs on device. No sign-in and no network."
 version: 1.0.0+1
 
 environment:

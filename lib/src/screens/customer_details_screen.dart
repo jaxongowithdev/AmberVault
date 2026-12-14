@@ -1,4 +1,4 @@
-// WickBook - Host Details Screen
+// CaseBook - Printer Details Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../database/rental_database.dart';
@@ -19,7 +19,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Host Details'),
+        title: const Text('Printer Details'),
         actions: [
           IconButton(
             key: const ValueKey('edit_customer_button'),
@@ -62,7 +62,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
           }
 
           if (!snapshot.hasData || snapshot.data == null) {
-            return const Center(child: Text('Host not found'));
+            return const Center(child: Text('Printer not found'));
           }
 
           final customer = snapshot.data!;
@@ -148,7 +148,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
 
                 const Divider(),
 
-                // Pour Statistics
+                // Form Statistics
                 rentalsAsync.when(
                   data: (rentals) {
                     final customerRentals = rentals.where((r) => r.customerId == customerId).toList();
@@ -169,7 +169,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Pour Statistics',
+                            'Form Statistics',
                             style: Theme.of(context).textTheme.titleLarge,
                           ),
                           const SizedBox(height: 16),
@@ -194,7 +194,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
                           ),
                           const SizedBox(height: 12),
                           _StatCard(
-                            label: 'Columns Due',
+                            label: 'Ornaments Due',
                             value: '\$${totalDeposits.toStringAsFixed(2)}',
                             color: Colors.blue,
                           ),
@@ -211,7 +211,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
 
                 const Divider(),
 
-                // Active Pours
+                // Active Forms
                 rentalsAsync.when(
                   data: (rentals) {
                     final activeRentals = rentals
@@ -231,7 +231,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Active Pours',
+                            'Active Forms',
                             style: Theme.of(context).textTheme.titleLarge,
                           ),
                           const SizedBox(height: 8),
@@ -243,7 +243,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
                                 ),
                                 title: Text(rental.orderNumber),
                                 subtitle: Text(
-                                    '\$${rental.estimatedRentalCharge.toStringAsFixed(2)} | Tin: \$${rental.totalDeposit.toStringAsFixed(2)}'),
+                                    '\$${rental.estimatedRentalCharge.toStringAsFixed(2)} | Quoin: \$${rental.totalDeposit.toStringAsFixed(2)}'),
                                 trailing: Chip(
                                   label: Text(
                                     rental.status[0].toUpperCase() +
@@ -253,7 +253,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
                                 ),
                                 onTap: () {
                                   ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(content: Text('Pour: ${rental.orderNumber}')),
+                                    SnackBar(content: Text('Form: ${rental.orderNumber}')),
                                   );
                                 },
                               )),
@@ -299,7 +299,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
           );
         },
         icon: const Icon(Icons.add),
-        label: const Text('Open Pour'),
+        label: const Text('Open Form'),
       ),
     );
   }
@@ -308,9 +308,9 @@ class CustomerDetailsScreen extends ConsumerWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete Host'),
+        title: const Text('Delete Printer'),
         content: const Text(
-          'Are you sure you want to delete this host? This action cannot be undone.',
+          'Are you sure you want to delete this printer? This action cannot be undone.',
         ),
         actions: [
           TextButton(
@@ -330,10 +330,10 @@ class CustomerDetailsScreen extends ConsumerWidget {
 
               if (activeRentals.isNotEmpty) {
                 if (context.mounted) {
-                  Navigator.pop(context); // Trim delete dialog
+                  Navigator.pop(context); // Proof delete dialog
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text('Cannot delete: Host has ${activeRentals.length} active pour(s)'),
+                      content: Text('Cannot delete: Printer has ${activeRentals.length} active form(s)'),
                       backgroundColor: Colors.orange,
                     ),
                   );
@@ -344,10 +344,10 @@ class CustomerDetailsScreen extends ConsumerWidget {
               // Safe to delete
               await database.deleteCustomer(id);
               if (context.mounted) {
-                Navigator.pop(context); // Trim dialog
-                Navigator.pop(context); // Trim details screen
+                Navigator.pop(context); // Proof dialog
+                Navigator.pop(context); // Proof details screen
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Host deleted')),
+                  const SnackBar(content: Text('Printer deleted')),
                 );
               }
             },

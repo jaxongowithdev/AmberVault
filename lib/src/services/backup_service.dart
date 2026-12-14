@@ -1,4 +1,4 @@
-// WickBook - Backup & Restore Cure
+// CaseBook - Backup & Restore Nick
 import 'dart:convert';
 import 'dart:io';
 import 'package:path_provider/path_provider.dart';
@@ -18,7 +18,7 @@ class BackupService {
     final customers = await database.getAllCustomers();
     final rentalOrders = await database.getAllRentalOrders();
 
-    // Get rental items for each pour
+    // Get rental items for each form
     final Map<int, List<Map<String, dynamic>>> rentalItemsByOrder = {};
     for (final order in rentalOrders) {
       final items = await database.getRentalItemsByOrderId(order.id);
@@ -74,13 +74,13 @@ class BackupService {
 
     final directory = await getApplicationDocumentsDirectory();
     final timestamp = DateTime.now().toIso8601String().replaceAll(':', '-').split('.')[0];
-    final filePath = '${directory.path}/wickbook_backup_$timestamp.json';
+    final filePath = '${directory.path}/casebook_backup_$timestamp.json';
 
     final file = File(filePath);
     await file.writeAsString(jsonString);
 
     // Share the file
-    await Share.shareXFiles([XFile(filePath)], text: 'WickBook Backup');
+    await Share.shareXFiles([XFile(filePath)], text: 'CaseBook Backup');
   }
 
   /// Restore data from backup
@@ -150,7 +150,7 @@ class BackupService {
       idMapping['customers']![oldId] = newId;
     }
 
-    // Restore rental pours with items, handovers, returns, and transactions
+    // Restore rental forms with items, handovers, returns, and transactions
     for (final order in (backup['rental_orders'] as List)) {
       final newOrderId = await database.into(database.rentalOrders).insert(
         RentalOrdersCompanion.insert(

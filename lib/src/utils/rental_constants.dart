@@ -1,4 +1,4 @@
-// WickBook - Rental Constants
+// CaseBook - Rental Constants
 class RentalConstants {
   // Rental Status
   static const String statusDraft = 'draft';
@@ -42,14 +42,14 @@ class RentalConstants {
 
   // Default Categories
   static const List<String> defaultCategories = [
-    'Pillars',
-    'Tapers',
-    'Votives',
-    'Jars',
-    'Tea Lights',
-    'Columns',
-    'Floats',
-    'Other Candles',
+    'Romans',
+    'Italics',
+    'Bolds',
+    'Scripts',
+    'Metals',
+    'Ornaments',
+    'Borders',
+    'Other Sorts',
   ];
 
   // Date Formats

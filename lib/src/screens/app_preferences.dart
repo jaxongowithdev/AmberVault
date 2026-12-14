@@ -1,4 +1,4 @@
-// WickBook - Settings Screen
+// CaseBook - Settings Screen
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
@@ -14,7 +14,7 @@ import '../services/demo_data_service.dart';
 import '../services/backup_service.dart';
 
 const String privacyPolicyUrl =
-    'https://freeprivacyone.netdummy.org/WICKBOOK_privacy.html';
+    'https://freeprivacyone.netdummy.org/CASEBOOK_privacy.html';
 
 class AppPreferences extends ConsumerWidget {
   const AppPreferences({super.key});
@@ -40,12 +40,12 @@ class AppPreferences extends ConsumerWidget {
             ),
             ListTile(
               leading: const Icon(Icons.business),
-              title: const Text('Shelf Name'),
+              title: const Text('Case Name'),
               subtitle: Text(settings.businessName),
               trailing: const Icon(Icons.edit),
               onTap: () => _showEditDialog(
                 context,
-                'Shelf Name',
+                'Case Name',
                 settings.businessName,
                 (value) async {
                   await database.updateSettings(
@@ -61,7 +61,7 @@ class AppPreferences extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.phone),
               title: const Text('Phone'),
-              subtitle: Text(settings.businessPhone ?? 'Not trim'),
+              subtitle: Text(settings.businessPhone ?? 'Not proof'),
               trailing: const Icon(Icons.edit),
               onTap: () => _showEditDialog(
                 context,
@@ -81,7 +81,7 @@ class AppPreferences extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.email),
               title: const Text('Email'),
-              subtitle: Text(settings.businessEmail ?? 'Not trim'),
+              subtitle: Text(settings.businessEmail ?? 'Not proof'),
               trailing: const Icon(Icons.edit),
               onTap: () => _showEditDialog(
                 context,
@@ -141,7 +141,7 @@ class AppPreferences extends ConsumerWidget {
             ),
             ListTile(
               leading: const Icon(Icons.alarm),
-              title: const Text('Pour End Reminder'),
+              title: const Text('Form End Reminder'),
               subtitle: Text('${settings.defaultReminderDays} day(s) before'),
               trailing: const Icon(Icons.arrow_forward_ios, size: 16),
               onTap: () => _showReminderDialog(context, settings, (days) async {
@@ -266,7 +266,7 @@ class AppPreferences extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.download),
               title: const Text('Export Reports'),
-              subtitle: const Text('Export pour data as CSV'),
+              subtitle: const Text('Export form data as CSV'),
               onTap: () async {
                 try {
                   final rentals = await database.getAllRentalOrders();
@@ -274,7 +274,7 @@ class AppPreferences extends ConsumerWidget {
 
                   // Create CSV content
                   final csv = StringBuffer();
-                  csv.writeln('Pour Number,Host,Start Date,Trim Date,Status,Amount,Tin');
+                  csv.writeln('Form Number,Printer,Start Date,Proof Date,Status,Amount,Quoin');
 
                   for (final rental in rentals) {
                     final customer = customers.firstWhere((c) => c.id == rental.customerId);
@@ -296,7 +296,7 @@ class AppPreferences extends ConsumerWidget {
                   final file = File(filePath);
                   await file.writeAsString(csv.toString());
 
-                  await Share.shareXFiles([XFile(filePath)], text: 'Pours Report');
+                  await Share.shareXFiles([XFile(filePath)], text: 'Forms Report');
 
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
@@ -323,7 +323,7 @@ class AppPreferences extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.cloud_download),
               title: const Text('Load Demo Data'),
-              subtitle: const Text('Add sample candles, hosts, and pours'),
+              subtitle: const Text('Add sample sorts, printers, and forms'),
               onTap: () async {
                 final database = ref.read(databaseProvider);
                 final demoService = DemoDataService(database);
@@ -349,13 +349,13 @@ class AppPreferences extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.delete_sweep, color: Colors.red),
               title: const Text('Clear All Data', style: TextStyle(color: Colors.red)),
-              subtitle: const Text('Delete all candles, hosts, and pours'),
+              subtitle: const Text('Delete all sorts, printers, and forms'),
               onTap: () {
                 showDialog(
                   context: context,
                   builder: (context) => AlertDialog(
                     title: const Text('Clear All Data'),
-                    content: const Text('Are you sure? This will delete ALL candles, hosts, and pours. This action cannot be undone.'),
+                    content: const Text('Are you sure? This will delete ALL sorts, printers, and forms. This action cannot be undone.'),
                     actions: [
                       TextButton(
                         onPressed: () => Navigator.pop(context),
@@ -407,13 +407,13 @@ class AppPreferences extends ConsumerWidget {
                   title: const Text('Privacy Policy'),
                   content: const SingleChildScrollView(
                     child: Text(
-                      'WickBook Privacy Policy\n$privacyPolicyUrl\n\n'
+                      'CaseBook Privacy Policy\n$privacyPolicyUrl\n\n'
                       '1. Data Storage:\n'
                       'All your data is stored locally on your device. We do not collect, transmit, or store any data on external servers.\n\n'
                       '2. Offline Operation:\n'
-                      'WickBook pours completely offline. No internet connection is required or used.\n\n'
+                      'CaseBook forms completely offline. No internet connection is required or used.\n\n'
                       '3. Data Ownership:\n'
-                      'You own all data created in WickBook. You can export, backup, and delete your data at any time.\n\n'
+                      'You own all data created in CaseBook. You can export, backup, and delete your data at any time.\n\n'
                       '4. No Tracking:\n'
                       'We do not use analytics, tracking, or advertising services.\n\n'
                       '5. Backups:\n'
@@ -423,7 +423,7 @@ class AppPreferences extends ConsumerWidget {
                   actions: [
                     TextButton(
                       onPressed: () => Navigator.pop(context),
-                      child: const Text('Trim'),
+                      child: const Text('Proof'),
                     ),
                   ],
                 ),
@@ -442,7 +442,7 @@ class AppPreferences extends ConsumerWidget {
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('WickBook Support\n', style: TextStyle(fontWeight: FontWeight.bold)),
+                        Text('CaseBook Support\n', style: TextStyle(fontWeight: FontWeight.bold)),
                         Text('Version: 1.0.0\n'),
                         Text('Need help?\n'),
                         Text('• Check the user guide in each section\n'),
@@ -450,21 +450,21 @@ class AppPreferences extends ConsumerWidget {
                         Text('• Backup your data regularly\n'),
                         SizedBox(height: 16),
                         Text('Features:\n', style: TextStyle(fontWeight: FontWeight.bold)),
-                        Text('✓ Candle Management\n'),
-                        Text('✓ Host Management\n'),
-                        Text('✓ Pour Tracking\n'),
-                        Text('✓ Candle Trim\n'),
-                        Text('✓ Tin Records\n'),
+                        Text('✓ Sort Management\n'),
+                        Text('✓ Printer Management\n'),
+                        Text('✓ Form Tracking\n'),
+                        Text('✓ Sort Proof\n'),
+                        Text('✓ Quoin Records\n'),
                         Text('✓ Backup & Restore\n'),
                         SizedBox(height: 16),
-                        Text('Thank you for using WickBook!'),
+                        Text('Thank you for using CaseBook!'),
                       ],
                     ),
                   ),
                   actions: [
                     TextButton(
                       onPressed: () => Navigator.pop(context),
-                      child: const Text('Trim'),
+                      child: const Text('Proof'),
                     ),
                   ],
                 ),
@@ -610,7 +610,7 @@ class AppPreferences extends ConsumerWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Pour Reminder'),
+        title: const Text('Form Reminder'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: days.map((day) {

@@ -1,4 +1,4 @@
-// WickBook - Shelf dock
+// CaseBook - Case dock
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -79,51 +79,46 @@ class _YardDock extends StatelessWidget {
   final ValueChanged<int> onSelected;
 
   static const _items = <(IconData, IconData, String)>[
-    (Icons.inventory_2_outlined, Icons.inventory_2, 'Shelf'),
-    (Icons.emoji_objects_outlined, Icons.emoji_objects, 'Candles'),
-    (Icons.local_fire_department_outlined, Icons.local_fire_department, 'Pours'),
-    (Icons.people_outline, Icons.people, 'Hosts'),
+    (Icons.grid_view_outlined, Icons.grid_view, 'Case'),
+    (Icons.text_fields_outlined, Icons.text_fields, 'Sorts'),
+    (Icons.view_column_outlined, Icons.view_column, 'Forms'),
+    (Icons.groups_outlined, Icons.groups, 'Printers'),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
-        color: Color(0xFFFBF3E4),
-        border: Border(top: BorderSide(color: Color(0xFFE7D7C3))),
-      ),
-      padding: const EdgeInsets.fromLTRB(6, 8, 6, 12),
+      color: const Color(0xFF1C1C1C),
+      padding: const EdgeInsets.fromLTRB(0, 0, 0, 10),
       child: Row(
         children: [
           for (var i = 0; i < _items.length; i++)
             Expanded(
               child: InkWell(
                 onTap: () => onSelected(i),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      i == currentIndex ? _items[i].$2 : _items[i].$1,
-                      size: 22,
-                      color: i == currentIndex ? const Color(0xFFE07A3D) : const Color(0xFF8A7B68),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      _items[i].$3,
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontFamily: 'Cochin',
-                        fontWeight: i == currentIndex ? FontWeight.w700 : FontWeight.w500,
-                        color: i == currentIndex ? const Color(0xFFE07A3D) : const Color(0xFF8A7B68),
+                child: Container(
+                  color: i == currentIndex ? const Color(0xFFC8372D) : const Color(0xFF1C1C1C),
+                  padding: const EdgeInsets.symmetric(vertical: 10),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        i == currentIndex ? _items[i].$2 : _items[i].$1,
+                        size: 20,
+                        color: const Color(0xFFFBF8F2),
                       ),
-                    ),
-                    const SizedBox(height: 4),
-                    Container(
-                      width: 18,
-                      height: 2,
-                      color: i == currentIndex ? const Color(0xFFE07A3D) : Colors.transparent,
-                    ),
-                  ],
+                      const SizedBox(height: 4),
+                      Text(
+                        _items[i].$3,
+                        style: const TextStyle(
+                          fontSize: 11,
+                          fontFamily: 'Copperplate',
+                          letterSpacing: 0.4,
+                          color: Color(0xFFFBF8F2),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
