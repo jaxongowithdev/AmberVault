@@ -1,5 +1,5 @@
 name: rentkit_example
-description: "CaseBook - Letterpress case book"
+description: "MapBook - Chart locker book"
 publish_to: 'none'
 version: 1.0.0+1
 environment:

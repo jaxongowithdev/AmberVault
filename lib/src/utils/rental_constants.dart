@@ -1,4 +1,4 @@
-// CaseBook - Rental Constants
+// MapBook - Rental Constants
 class RentalConstants {
   // Rental Status
   static const String statusDraft = 'draft';
@@ -42,14 +42,14 @@ class RentalConstants {
 
   // Default Categories
   static const List<String> defaultCategories = [
-    'Romans',
-    'Italics',
-    'Bolds',
-    'Scripts',
-    'Metals',
-    'Ornaments',
-    'Borders',
-    'Other Sorts',
+    'Coasts',
+    'Harbors',
+    'Rivers',
+    'Ridges',
+    'Islands',
+    'Trails',
+    'Inlets',
+    'Other Charts',
   ];
 
   // Date Formats

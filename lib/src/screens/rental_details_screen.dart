@@ -1,4 +1,4 @@
-// CaseBook - Form Details Screen
+// MapBook - Loan Details Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:drift/drift.dart' as drift;
@@ -52,7 +52,7 @@ class RentalDetailsScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Form Details'),
+        title: const Text('Loan Details'),
         actions: [
           PopupMenuButton<String>(
             onSelected: (value) {
@@ -78,7 +78,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                   children: [
                     Icon(Icons.check_circle),
                     SizedBox(width: 8),
-                    Text('Confirm Form'),
+                    Text('Confirm Loan'),
                   ],
                 ),
               ),
@@ -88,7 +88,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                   children: [
                     Icon(Icons.output),
                     SizedBox(width: 8),
-                    Text('Record Proof'),
+                    Text('Record Roll'),
                   ],
                 ),
               ),
@@ -98,7 +98,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                   children: [
                     Icon(Icons.assignment_return),
                     SizedBox(width: 8),
-                    Text('Proof Sort'),
+                    Text('Roll Chart'),
                   ],
                 ),
               ),
@@ -109,7 +109,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                   children: [
                     Icon(Icons.cancel, color: Colors.red),
                     SizedBox(width: 8),
-                    Text('Cancel Form', style: TextStyle(color: Colors.red)),
+                    Text('Cancel Loan', style: TextStyle(color: Colors.red)),
                   ],
                 ),
               ),
@@ -125,7 +125,7 @@ class RentalDetailsScreen extends ConsumerWidget {
           }
 
           if (!snapshot.hasData || snapshot.data == null) {
-            return const Center(child: Text('Form not found'));
+            return const Center(child: Text('Loan not found'));
           }
 
           final rental = snapshot.data!;
@@ -177,7 +177,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Printer',
+                        'Reader',
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                       const SizedBox(height: 8),
@@ -197,7 +197,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                           );
                         },
                         loading: () => const LinearProgressIndicator(),
-                        error: (_, __) => const Text('Error loading printer'),
+                        error: (_, __) => const Text('Error loading reader'),
                       ),
                     ],
                   ),
@@ -212,7 +212,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Form Period',
+                        'Loan Period',
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                       const SizedBox(height: 8),
@@ -224,7 +224,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                       const SizedBox(height: 8),
                       _InfoRow(
                         icon: Icons.event,
-                        label: 'Form End',
+                        label: 'Loan End',
                         value: DateFormat('MMM dd, yyyy').format(rental.expectedReturnDate),
                       ),
                     ],
@@ -240,7 +240,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Sorts',
+                        'Charts',
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                       const SizedBox(height: 8),
@@ -300,7 +300,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                       ),
                       const SizedBox(height: 16),
                       _SummaryRow(
-                        label: 'Form Fee',
+                        label: 'Loan Fee',
                         value: '\$${rental.estimatedRentalCharge.toStringAsFixed(2)}',
                       ),
                       if (rental.discount > 0) ...[
@@ -312,7 +312,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                       ],
                       const SizedBox(height: 8),
                       _SummaryRow(
-                        label: 'Quoin',
+                        label: 'Clip',
                         value: '\$${rental.totalDeposit.toStringAsFixed(2)}',
                         isBold: true,
                       ),
@@ -358,7 +358,7 @@ class RentalDetailsScreen extends ConsumerWidget {
     );
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Form confirmed')),
+        const SnackBar(content: Text('Loan confirmed')),
       );
     }
   }
@@ -367,8 +367,8 @@ class RentalDetailsScreen extends ConsumerWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Cancel Form'),
-        content: const Text('Are you sure you want to cancel this form?'),
+        title: const Text('Cancel Loan'),
+        content: const Text('Are you sure you want to cancel this loan?'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
@@ -386,9 +386,9 @@ class RentalDetailsScreen extends ConsumerWidget {
                 ),
               );
               if (context.mounted) {
-                Navigator.pop(context); // Proof dialog
+                Navigator.pop(context); // Roll dialog
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Form cancelled')),
+                  const SnackBar(content: Text('Loan cancelled')),
                 );
               }
             },
@@ -408,13 +408,13 @@ class RentalDetailsScreen extends ConsumerWidget {
       context: context,
       builder: (dialogContext) => StatefulBuilder(
         builder: (context, setState) => AlertDialog(
-          title: const Text('Record Proof'),
+          title: const Text('Record Roll'),
           content: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Sort condition at proof:'),
+                const Text('Chart condition at roll:'),
                 const SizedBox(height: 8),
                 DropdownButtonFormField<String>(
                   value: selectedCondition,
@@ -444,7 +444,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                   controller: notesController,
                   decoration: const InputDecoration(
                     labelText: 'Notes (Optional)',
-                    hintText: 'Proof notes',
+                    hintText: 'Roll notes',
                   ),
                   maxLines: 3,
                 ),
@@ -467,7 +467,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                     Navigator.pop(dialogContext);
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(
-                        content: Text('Proof already recorded for this form'),
+                        content: Text('Roll already recorded for this loan'),
                         backgroundColor: Colors.orange,
                       ),
                     );
@@ -502,11 +502,11 @@ class RentalDetailsScreen extends ConsumerWidget {
                 if (dialogContext.mounted) {
                   Navigator.pop(dialogContext);
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Proof recorded')),
+                    const SnackBar(content: Text('Roll recorded')),
                   );
                 }
               },
-              child: const Text('Record Proof'),
+              child: const Text('Record Roll'),
             ),
           ],
         ),

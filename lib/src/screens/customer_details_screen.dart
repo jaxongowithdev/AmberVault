@@ -1,4 +1,4 @@
-// CaseBook - Printer Details Screen
+// MapBook - Reader Details Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../database/rental_database.dart';
@@ -19,7 +19,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Printer Details'),
+        title: const Text('Reader Details'),
         actions: [
           IconButton(
             key: const ValueKey('edit_customer_button'),
@@ -62,7 +62,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
           }
 
           if (!snapshot.hasData || snapshot.data == null) {
-            return const Center(child: Text('Printer not found'));
+            return const Center(child: Text('Reader not found'));
           }
 
           final customer = snapshot.data!;
@@ -148,7 +148,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
 
                 const Divider(),
 
-                // Form Statistics
+                // Loan Statistics
                 rentalsAsync.when(
                   data: (rentals) {
                     final customerRentals = rentals.where((r) => r.customerId == customerId).toList();
@@ -169,7 +169,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Form Statistics',
+                            'Loan Statistics',
                             style: Theme.of(context).textTheme.titleLarge,
                           ),
                           const SizedBox(height: 16),
@@ -194,7 +194,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
                           ),
                           const SizedBox(height: 12),
                           _StatCard(
-                            label: 'Ornaments Due',
+                            label: 'Trails Due',
                             value: '\$${totalDeposits.toStringAsFixed(2)}',
                             color: Colors.blue,
                           ),
@@ -211,7 +211,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
 
                 const Divider(),
 
-                // Active Forms
+                // Active Loans
                 rentalsAsync.when(
                   data: (rentals) {
                     final activeRentals = rentals
@@ -231,7 +231,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Active Forms',
+                            'Active Loans',
                             style: Theme.of(context).textTheme.titleLarge,
                           ),
                           const SizedBox(height: 8),
@@ -243,7 +243,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
                                 ),
                                 title: Text(rental.orderNumber),
                                 subtitle: Text(
-                                    '\$${rental.estimatedRentalCharge.toStringAsFixed(2)} | Quoin: \$${rental.totalDeposit.toStringAsFixed(2)}'),
+                                    '\$${rental.estimatedRentalCharge.toStringAsFixed(2)} | Clip: \$${rental.totalDeposit.toStringAsFixed(2)}'),
                                 trailing: Chip(
                                   label: Text(
                                     rental.status[0].toUpperCase() +
@@ -253,7 +253,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
                                 ),
                                 onTap: () {
                                   ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(content: Text('Form: ${rental.orderNumber}')),
+                                    SnackBar(content: Text('Loan: ${rental.orderNumber}')),
                                   );
                                 },
                               )),
@@ -299,7 +299,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
           );
         },
         icon: const Icon(Icons.add),
-        label: const Text('Open Form'),
+        label: const Text('Open Loan'),
       ),
     );
   }
@@ -308,9 +308,9 @@ class CustomerDetailsScreen extends ConsumerWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete Printer'),
+        title: const Text('Delete Reader'),
         content: const Text(
-          'Are you sure you want to delete this printer? This action cannot be undone.',
+          'Are you sure you want to delete this reader? This action cannot be undone.',
         ),
         actions: [
           TextButton(
@@ -330,10 +330,10 @@ class CustomerDetailsScreen extends ConsumerWidget {
 
               if (activeRentals.isNotEmpty) {
                 if (context.mounted) {
-                  Navigator.pop(context); // Proof delete dialog
+                  Navigator.pop(context); // Roll delete dialog
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text('Cannot delete: Printer has ${activeRentals.length} active form(s)'),
+                      content: Text('Cannot delete: Reader has ${activeRentals.length} active loan(s)'),
                       backgroundColor: Colors.orange,
                     ),
                   );
@@ -344,10 +344,10 @@ class CustomerDetailsScreen extends ConsumerWidget {
               // Safe to delete
               await database.deleteCustomer(id);
               if (context.mounted) {
-                Navigator.pop(context); // Proof dialog
-                Navigator.pop(context); // Proof details screen
+                Navigator.pop(context); // Roll dialog
+                Navigator.pop(context); // Roll details screen
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Printer deleted')),
+                  const SnackBar(content: Text('Reader deleted')),
                 );
               }
             },

@@ -1,5 +1,5 @@
 name: user_screen
-description: "CaseBook - Offline letterpress case book. Track sorts, printers, forms, quoins, and proofs on device. No sign-in and no network."
+description: "MapBook - Offline chart locker book. Track charts, readers, loans, clips, and rolls on device. No sign-in and no network."
 version: 1.0.0+1
 
 environment:

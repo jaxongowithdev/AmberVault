@@ -1,4 +1,4 @@
-// CaseBook - Equipment Form (Add/Edit)
+// MapBook - Equipment Loan (Add/Edit)
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -152,8 +152,8 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(widget.equipmentId != null
-                ? 'Sort updated'
-                : 'Sort added'),
+                ? 'Chart updated'
+                : 'Chart added'),
           ),
         );
         Navigator.pop(context);
@@ -177,7 +177,7 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.equipmentId != null ? 'Edit Sort' : 'Add Sort'),
+        title: Text(widget.equipmentId != null ? 'Edit Chart' : 'Add Chart'),
         actions: [
           if (_isLoading)
             const Center(
@@ -215,12 +215,12 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                     key: const ValueKey('equipment_name_field'),
                     controller: _nameController,
                     decoration: const InputDecoration(
-                      labelText: 'Sort Name *',
-                      hintText: 'e.g., Roman 12',
+                      labelText: 'Chart Name *',
+                      hintText: 'e.g., Coast 12',
                     ),
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
-                        return 'Please enter a sort name';
+                        return 'Please enter a chart name';
                       }
                       return null;
                     },
@@ -231,7 +231,7 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                     controller: _assetCodeController,
                     decoration: const InputDecoration(
                       labelText: 'Asset Code *',
-                      hintText: 'e.g., SORT-ROM-12',
+                      hintText: 'e.g., CHART-CST-12',
                     ),
                     textCapitalization: TextCapitalization.characters,
                     validator: (value) {
@@ -305,7 +305,7 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                     controller: _descriptionController,
                     decoration: const InputDecoration(
                       labelText: 'Description (Optional)',
-                      hintText: 'What this sort is for',
+                      hintText: 'What this chart is for',
                     ),
                     maxLines: 3,
                   ),
@@ -346,7 +346,7 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                           key: const ValueKey('rental_price_field'),
                           controller: _rentalPriceController,
                           decoration: const InputDecoration(
-                            labelText: 'Form Rate *',
+                            labelText: 'Loan Rate *',
                             hintText: '0.00',
                             prefixText: '\$ ',
                           ),
@@ -392,18 +392,18 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                     key: const ValueKey('deposit_field'),
                     controller: _depositController,
                     decoration: const InputDecoration(
-                      labelText: 'Quoin *',
+                      labelText: 'Clip *',
                       hintText: '0.00',
                       prefixText: '\$ ',
                     ),
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Please enter a quoin amount';
+                        return 'Please enter a clip amount';
                       }
                       final deposit = double.tryParse(value);
                       if (deposit == null || deposit < 0) {
-                        return 'Quoin must be 0 or greater';
+                        return 'Clip must be 0 or greater';
                       }
                       return null;
                     },
@@ -421,7 +421,7 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                     title: const Text('Purchase Date (Optional)'),
                     subtitle: Text(_purchaseDate != null
                         ? DateFormat('MMM dd, yyyy').format(_purchaseDate!)
-                        : 'Not proof'),
+                        : 'Not roll'),
                     trailing: const Icon(Icons.calendar_today),
                     onTap: () async {
                       final date = await showDatePicker(
@@ -471,7 +471,7 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                     ),
                     items: const [
                       DropdownMenuItem(value: RentalConstants.equipmentAvailable, child: Text('Available')),
-                      DropdownMenuItem(value: RentalConstants.equipmentMaintenance, child: Text('Nick')),
+                      DropdownMenuItem(value: RentalConstants.equipmentMaintenance, child: Text('Mend')),
                       DropdownMenuItem(value: RentalConstants.equipmentArchived, child: Text('Archived')),
                     ],
                     onChanged: (value) {
@@ -496,7 +496,7 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                     child: Padding(
                       padding: const EdgeInsets.all(16),
                       child: Text(
-                        widget.equipmentId != null ? 'Update Sort' : 'Add Sort',
+                        widget.equipmentId != null ? 'Update Chart' : 'Add Chart',
                         style: const TextStyle(fontSize: 16),
                       ),
                     ),

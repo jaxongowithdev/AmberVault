@@ -1,4 +1,4 @@
-package com.casebook.sorts
+package com.mapbook.charts
 
 import io.flutter.embedding.android.FlutterActivity
 

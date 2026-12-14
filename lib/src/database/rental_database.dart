@@ -1,4 +1,4 @@
-// CaseBook - Database Layer using Drift
+// MapBook - Database Layer using Drift
 import 'dart:io';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
@@ -52,7 +52,7 @@ class Customers extends Table {
   DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
 }
 
-// Rental Forms Table
+// Rental Loans Table
 class RentalOrders extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get orderNumber => text().unique().withLength(min: 1, max: 50)();
@@ -123,7 +123,7 @@ class FinancialTransactions extends Table {
 // App Settings Table
 class AppSettings extends Table {
   IntColumn get id => integer().autoIncrement()();
-  TextColumn get businessName => text().withDefault(const Constant('CaseBook Shop'))();
+  TextColumn get businessName => text().withDefault(const Constant('MapBook Room'))();
   TextColumn get businessPhone => text().nullable()();
   TextColumn get businessEmail => text().nullable()();
   TextColumn get currencyCode => text().withDefault(const Constant('USD'))();
@@ -166,14 +166,14 @@ class RentalDatabase extends _$RentalDatabase {
   Future<void> _seedDefaultData() async {
     // Insert default categories
     const defaultCategories = [
-      'Romans',
-      'Italics',
-      'Bolds',
-      'Scripts',
-      'Metals',
-      'Ornaments',
-      'Borders',
-      'Other Sorts',
+      'Coasts',
+      'Harbors',
+      'Rivers',
+      'Ridges',
+      'Islands',
+      'Trails',
+      'Inlets',
+      'Other Charts',
     ];
 
     for (final categoryName in defaultCategories) {
@@ -247,7 +247,7 @@ class RentalDatabase extends _$RentalDatabase {
     return (delete(customers)..where((c) => c.id.equals(id))).go();
   }
 
-  // Rental Form Queries
+  // Rental Loan Queries
   Future<List<RentalOrder>> getAllRentalOrders() {
     return select(rentalOrders).get();
   }
@@ -326,7 +326,7 @@ class RentalDatabase extends _$RentalDatabase {
 LazyDatabase _openConnection() {
   return LazyDatabase(() async {
     final dbFolder = await getApplicationDocumentsDirectory();
-    final file = File(p.join(dbFolder.path, 'casebook.db'));
+    final file = File(p.join(dbFolder.path, 'mapbook.db'));
     return NativeDatabase(file);
   });
 }

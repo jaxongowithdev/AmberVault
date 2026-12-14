@@ -1,4 +1,4 @@
-// CaseBook - Dashboard Screen
+// MapBook - Dashboard Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -22,8 +22,8 @@ class BusinessDashboard extends ConsumerWidget {
       appBar: AppBar(
         title: settingsAsync.when(
           data: (settings) => Text(settings.businessName),
-          loading: () => const Text('CaseBook'),
-          error: (_, __) => const Text('CaseBook'),
+          loading: () => const Text('MapBook'),
+          error: (_, __) => const Text('MapBook'),
         ),
         actions: [
           IconButton(
@@ -46,40 +46,37 @@ class BusinessDashboard extends ConsumerWidget {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            Container(
-              width: double.infinity,
-              color: const Color(0xFF1C1C1C),
-              padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
-              child: const Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'IN THE CASE',
-                    style: TextStyle(
-                      color: Color(0xFFC8372D),
-                      fontSize: 13,
-                      letterSpacing: 2.4,
-                      fontFamily: 'Copperplate',
-                    ),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(width: 18, height: 4, color: const Color(0xFFE2B43A)),
+                const SizedBox(height: 8),
+                const Text(
+                  'IN THE LOCKER',
+                  style: TextStyle(
+                    color: Color(0xFF14342B),
+                    fontSize: 12,
+                    letterSpacing: 2.2,
+                    fontFamily: 'Times New Roman',
                   ),
-                  SizedBox(height: 6),
-                  Text(
-                    'CaseBook shop',
-                    style: TextStyle(
-                      color: Color(0xFFFBF8F2),
-                      fontSize: 28,
-                      height: 1.05,
-                      fontWeight: FontWeight.w600,
-                      fontFamily: 'Copperplate',
-                    ),
+                ),
+                const SizedBox(height: 2),
+                const Text(
+                  'MapBook room',
+                  style: TextStyle(
+                    color: Color(0xFF14342B),
+                    fontSize: 32,
+                    height: 1.05,
+                    fontWeight: FontWeight.w700,
+                    fontFamily: 'Times New Roman',
                   ),
-                  SizedBox(height: 6),
-                  Text(
-                    'Sorts, printers, and proofs stay on this device.',
-                    style: TextStyle(color: Color(0xFFD9D2C5), height: 1.3, fontSize: 15, fontFamily: 'Copperplate'),
-                  ),
-                ],
-              ),
+                ),
+                const SizedBox(height: 4),
+                const Text(
+                  'Charts, readers, and rolls stay on this device.',
+                  style: TextStyle(color: Color(0xFF5C6B64), height: 1.3, fontSize: 16, fontFamily: 'Times New Roman'),
+                ),
+              ],
             ),
             const SizedBox(height: 12),
             // Statistics Cards
@@ -94,52 +91,55 @@ class BusinessDashboard extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Sorts in the case',
+                      'Charts in the locker',
                       style: Theme.of(context).textTheme.titleLarge,
                     ),
-                    const SizedBox(height: 10),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: _StatCard(
-                            title: 'Total',
-                            value: '$totalEquipment',
-                            icon: Icons.inventory_2,
-                            color: const Color(0xFFC8372D),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: _StatCard(
-                            title: 'Available',
-                            value: '$availableCount',
-                            icon: Icons.check_circle,
-                            color: const Color(0xFF2F6B4F),
-                          ),
-                        ),
-                      ],
-                    ),
                     const SizedBox(height: 8),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: _StatCard(
-                            title: 'Locked',
-                            value: '$rentedCount',
-                            icon: Icons.shopping_bag,
-                            color: const Color(0xFFC8372D),
+                    Container(
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFF7FBF8),
+                        borderRadius: BorderRadius.circular(18),
+                        border: Border.all(color: const Color(0xFF14342B)),
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: _StatCard(
+                              title: 'Total',
+                              value: '$totalEquipment',
+                              icon: Icons.inventory_2,
+                              color: const Color(0xFF14342B),
+                            ),
                           ),
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: _StatCard(
-                            title: 'Nick',
-                            value: '$maintenanceCount',
-                            icon: Icons.build,
-                            color: const Color(0xFF7A736C),
+                          Container(width: 1, height: 46, color: const Color(0xFFC9D6CE)),
+                          Expanded(
+                            child: _StatCard(
+                              title: 'Available',
+                              value: '$availableCount',
+                              icon: Icons.check_circle,
+                              color: const Color(0xFF1F6B4A),
+                            ),
                           ),
-                        ),
-                      ],
+                          Container(width: 1, height: 46, color: const Color(0xFFC9D6CE)),
+                          Expanded(
+                            child: _StatCard(
+                              title: 'Out',
+                              value: '$rentedCount',
+                              icon: Icons.shopping_bag,
+                              color: const Color(0xFFE2B43A),
+                            ),
+                          ),
+                          Container(width: 1, height: 46, color: const Color(0xFFC9D6CE)),
+                          Expanded(
+                            child: _StatCard(
+                              title: 'Mend',
+                              value: '$maintenanceCount',
+                              icon: Icons.build,
+                              color: const Color(0xFF7D8A84),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 );
@@ -168,37 +168,46 @@ class BusinessDashboard extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Open forms',
+                      'Open loans',
                       style: Theme.of(context).textTheme.titleLarge,
                     ),
-                    const SizedBox(height: 10),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: _StatCard(
-                            title: 'Active',
-                            value: '$activeRentals',
-                            icon: Icons.pending_actions,
-                            color: const Color(0xFFC8372D),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: _StatCard(
-                            title: 'Due Today',
-                            value: '$todayReturns',
-                            icon: Icons.today,
-                            color: const Color(0xFFC8372D),
-                          ),
-                        ),
-                      ],
-                    ),
                     const SizedBox(height: 8),
-                    _StatCard(
-                      title: 'Overdue',
-                      value: '$overdueRentals',
-                      icon: Icons.warning,
-                      color: const Color(0xFFC8372D),
+                    Container(
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFF7FBF8),
+                        borderRadius: BorderRadius.circular(18),
+                        border: Border.all(color: const Color(0xFF14342B)),
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: _StatCard(
+                              title: 'Active',
+                              value: '$activeRentals',
+                              icon: Icons.pending_actions,
+                              color: const Color(0xFF14342B),
+                            ),
+                          ),
+                          Container(width: 1, height: 46, color: const Color(0xFFC9D6CE)),
+                          Expanded(
+                            child: _StatCard(
+                              title: 'Due Today',
+                              value: '$todayReturns',
+                              icon: Icons.today,
+                              color: const Color(0xFFE2B43A),
+                            ),
+                          ),
+                          Container(width: 1, height: 46, color: const Color(0xFFC9D6CE)),
+                          Expanded(
+                            child: _StatCard(
+                              title: 'Overdue',
+                              value: '$overdueRentals',
+                              icon: Icons.warning,
+                              color: const Color(0xFFC46B3A),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 );
@@ -207,19 +216,17 @@ class BusinessDashboard extends ConsumerWidget {
               error: (error, _) => Center(child: Text('Error: $error')),
             ),
             const SizedBox(height: 14),
-            // Case tasks
+            // Room tasks
             Text(
-              'Case tasks',
+              'Room tasks',
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 8),
-            Wrap(
-              spacing: 12,
-              runSpacing: 12,
+            Column(
               children: [
                 _QuickActionButton(
                   key: const ValueKey('add_equipment_button'),
-                  label: 'Add Sort',
+                  label: 'Add Chart',
                   icon: Icons.add_box,
                   onPressed: () {
                     Navigator.push(
@@ -232,7 +239,7 @@ class BusinessDashboard extends ConsumerWidget {
                 ),
                 _QuickActionButton(
                   key: const ValueKey('create_rental_button'),
-                  label: 'Open Form',
+                  label: 'Open Loan',
                   icon: Icons.receipt,
                   onPressed: () {
                     Navigator.push(
@@ -245,7 +252,7 @@ class BusinessDashboard extends ConsumerWidget {
                 ),
                 _QuickActionButton(
                   key: const ValueKey('add_customer_button'),
-                  label: 'Add Printer',
+                  label: 'Add Reader',
                   icon: Icons.person_add,
                   onPressed: () {
                     Navigator.push(
@@ -258,7 +265,7 @@ class BusinessDashboard extends ConsumerWidget {
                 ),
                 _QuickActionButton(
                   key: const ValueKey('process_return_button'),
-                  label: 'Proof Sort',
+                  label: 'Roll Chart',
                   icon: Icons.assignment_return,
                   onPressed: () {
                     Navigator.push(
@@ -291,37 +298,31 @@ class _StatCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
-      color: const Color(0xFF1C1C1C),
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 2),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          Icon(icon, color: color, size: 14),
+          const SizedBox(height: 4),
           Text(
             value,
+            textAlign: TextAlign.center,
             style: const TextStyle(
-              fontFamily: 'Copperplate',
+              fontFamily: 'Times New Roman',
               fontSize: 22,
               height: 1,
-              color: Color(0xFFFBF8F2),
+              color: Color(0xFF14342B),
             ),
           ),
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              Icon(icon, color: color, size: 14),
-              const SizedBox(width: 6),
-              Text(
-                title,
-                style: const TextStyle(
-                  fontFamily: 'Copperplate',
-                  fontSize: 13,
-                  letterSpacing: 0.8,
-                  color: Color(0xFFC8372D),
-                ),
-              ),
-            ],
+          const SizedBox(height: 4),
+          Text(
+            title,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              fontFamily: 'Times New Roman',
+              fontSize: 11,
+              color: Color(0xFF5C6B64),
+            ),
           ),
         ],
       ),
@@ -343,18 +344,30 @@ class _QuickActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: (MediaQuery.of(context).size.width - 52) / 2,
-      child: OutlinedButton.icon(
-        onPressed: onPressed,
-        icon: Icon(icon, size: 16),
-        label: Text(label),
-        style: OutlinedButton.styleFrom(
-          foregroundColor: const Color(0xFF1C1C1C),
-          backgroundColor: const Color(0xFFFBF8F2),
-          side: const BorderSide(color: Color(0xFF1C1C1C), width: 1.4),
-          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
-          shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+    return InkWell(
+      onTap: onPressed,
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(vertical: 11),
+        decoration: const BoxDecoration(
+          border: Border(bottom: BorderSide(color: Color(0xFFC9D6CE))),
+        ),
+        child: Row(
+          children: [
+            Icon(icon, size: 18, color: const Color(0xFF14342B)),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                label,
+                style: const TextStyle(
+                  fontFamily: 'Times New Roman',
+                  fontSize: 17,
+                  color: Color(0xFF14342B),
+                ),
+              ),
+            ),
+            const Icon(Icons.east, size: 16, color: Color(0xFFE2B43A)),
+          ],
         ),
       ),
     );
