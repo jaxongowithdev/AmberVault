@@ -1,4 +1,4 @@
-// BeatBook - Demo Data Service
+// WickBook - Demo Data Cure
 import 'dart:io';
 
 import 'package:drift/drift.dart' as drift;
@@ -22,18 +22,18 @@ class DemoDataService {
     // === ADD EQUIPMENT (15 items) ===
     final drillId = await database.addEquipment(
       EquipmentCompanion.insert(
-        name: 'Caliber 12',
-        assetCode: 'PIECE-CAL-12',
+        name: 'Pillar 12',
+        assetCode: 'WICK-PIL-12',
         serialNumber: const drift.Value('ED-12345'),
         categoryId: 1,
-        brand: const drift.Value('Meridian'),
+        brand: const drift.Value('Apiary'),
         model: const drift.Value('4x8'),
-        description: const drift.Value('Caliber, manual wind'),
+        description: const drift.Value('Pillar, soy blend'),
         totalQuantity: const drift.Value(5),
         rentalPrice: const drift.Value(12.0),
         pricingUnit: const drift.Value(RentalConstants.unitDay),
         depositAmount: const drift.Value(50.0),
-        storageLocation: const drift.Value('Drawer A, tray 1'),
+        storageLocation: const drift.Value('Shelf A, bin 1'),
         condition: const drift.Value(RentalConstants.conditionGood),
         status: const drift.Value(RentalConstants.equipmentAvailable),
       ),
@@ -41,11 +41,11 @@ class DemoDataService {
 
     final sawId = await database.addEquipment(
       EquipmentCompanion.insert(
-        name: 'Pocket 4',
-        assetCode: 'PIECE-PKT-04',
+        name: 'Taper 4',
+        assetCode: 'WICK-TAP-04',
         categoryId: 1,
-        brand: const drift.Value('Lumen'),
-        model: const drift.Value('lumen'),
+        brand: const drift.Value('Meadow'),
+        model: const drift.Value('meadow'),
         totalQuantity: const drift.Value(4),
         rentalPrice: const drift.Value(15.0),
         pricingUnit: const drift.Value(RentalConstants.unitDay),
@@ -57,17 +57,17 @@ class DemoDataService {
 
     final washerId = await database.addEquipment(
       EquipmentCompanion.insert(
-        name: 'Wrist 7',
-        assetCode: 'PIECE-WRS-07',
+        name: 'Votive 7',
+        assetCode: 'WICK-VOT-07',
         categoryId: 3,
-        brand: const drift.Value('Harbor'),
+        brand: const drift.Value('Hearth'),
         model: const drift.Value('row 3'),
-        description: const drift.Value('Chrono, column wheel'),
+        description: const drift.Value('Votive, cotton wick'),
         totalQuantity: const drift.Value(3),
         rentalPrice: const drift.Value(25.0),
         pricingUnit: const drift.Value(RentalConstants.unitDay),
         depositAmount: const drift.Value(100.0),
-        storageLocation: const drift.Value('North bench'),
+        storageLocation: const drift.Value('North rack'),
         condition: const drift.Value(RentalConstants.conditionGood),
         status: const drift.Value(RentalConstants.equipmentAvailable),
       ),
@@ -75,11 +75,11 @@ class DemoDataService {
 
     final mixerId = await database.addEquipment(
       EquipmentCompanion.insert(
-        name: 'Chrono 19',
-        assetCode: 'PIECE-CHR-19',
+        name: 'Jar 19',
+        assetCode: 'WICK-JAR-19',
         categoryId: 2,
-        brand: const drift.Value('Fieldnote'),
-        description: const drift.Value('Pocket, second service'),
+        brand: const drift.Value('Cedar'),
+        description: const drift.Value('Taper, second dip'),
         totalQuantity: const drift.Value(2),
         rentalPrice: const drift.Value(45.0),
         pricingUnit: const drift.Value(RentalConstants.unitDay),
@@ -91,10 +91,10 @@ class DemoDataService {
 
     final ladderId = await database.addEquipment(
       EquipmentCompanion.insert(
-        name: 'Dress 3',
-        assetCode: 'PIECE-DRS-03',
+        name: 'Beeswax 3',
+        assetCode: 'WICK-BEE-03',
         categoryId: 2,
-        brand: const drift.Value('Keel'),
+        brand: const drift.Value('Citrus'),
         totalQuantity: const drift.Value(6),
         rentalPrice: const drift.Value(10.0),
         pricingUnit: const drift.Value(RentalConstants.unitDay),
@@ -106,12 +106,12 @@ class DemoDataService {
 
     final mowerId = await database.addEquipment(
       EquipmentCompanion.insert(
-        name: 'Field 8',
-        assetCode: 'PIECE-FLD-08',
+        name: 'Tea Light 8',
+        assetCode: 'WICK-TEA-08',
         categoryId: 4,
-        brand: const drift.Value('Atlas'),
+        brand: const drift.Value('Smoke'),
         model: const drift.Value('east'),
-        description: const drift.Value('Field, fresh oil'),
+        description: const drift.Value('Tea light, fresh pour'),
         totalQuantity: const drift.Value(4),
         rentalPrice: const drift.Value(30.0),
         pricingUnit: const drift.Value(RentalConstants.unitDay),
@@ -123,10 +123,10 @@ class DemoDataService {
 
     await database.addEquipment(
       EquipmentCompanion.insert(
-        name: 'Minute 2',
-        assetCode: 'PIECE-MIN-02',
+        name: 'Mini 2',
+        assetCode: 'WICK-MIN-02',
         categoryId: 4,
-        brand: const drift.Value('Vesper'),
+        brand: const drift.Value('Linen'),
         totalQuantity: const drift.Value(5),
         rentalPrice: const drift.Value(20.0),
         pricingUnit: const drift.Value(RentalConstants.unitDay),
@@ -138,12 +138,12 @@ class DemoDataService {
 
     final speakerId = await database.addEquipment(
       EquipmentCompanion.insert(
-        name: 'New Piece 15',
-        assetCode: 'PIECE-NEW-15',
+        name: 'New Candle 15',
+        assetCode: 'WICK-NEW-15',
         categoryId: 6,
-        brand: const drift.Value('Northline'),
-        model: const drift.Value('manual'),
-        description: const drift.Value('New piece, first wind'),
+        brand: const drift.Value('Amber'),
+        model: const drift.Value('soy'),
+        description: const drift.Value('New candle, first pour'),
         totalQuantity: const drift.Value(6),
         rentalPrice: const drift.Value(20.0),
         pricingUnit: const drift.Value(RentalConstants.unitDay),
@@ -155,10 +155,10 @@ class DemoDataService {
 
     final projectorId = await database.addEquipment(
       EquipmentCompanion.insert(
-        name: 'Repeater 6',
-        assetCode: 'PIECE-RPT-06',
+        name: 'Column 6',
+        assetCode: 'WICK-COL-06',
         categoryId: 6,
-        brand: const drift.Value('Meridian'),
+        brand: const drift.Value('Apiary'),
         totalQuantity: const drift.Value(3),
         rentalPrice: const drift.Value(50.0),
         pricingUnit: const drift.Value(RentalConstants.unitDay),
@@ -170,11 +170,11 @@ class DemoDataService {
 
     final generatorId = await database.addEquipment(
       EquipmentCompanion.insert(
-        name: 'Tank 11',
-        assetCode: 'PIECE-TNK-11',
+        name: 'Float 11',
+        assetCode: 'WICK-FLT-11',
         categoryId: 1,
-        brand: const drift.Value('Atlas'),
-        model: const drift.Value('Wristwatches'),
+        brand: const drift.Value('Smoke'),
+        model: const drift.Value('Pillars'),
         totalQuantity: const drift.Value(3),
         rentalPrice: const drift.Value(55.0),
         pricingUnit: const drift.Value(RentalConstants.unitDay),
@@ -186,10 +186,10 @@ class DemoDataService {
 
     await database.addEquipment(
       EquipmentCompanion.insert(
-        name: 'Aviator 9',
-        assetCode: 'PIECE-AVI-09',
+        name: 'Scent 9',
+        assetCode: 'WICK-SNT-09',
         categoryId: 1,
-        brand: const drift.Value('Keel'),
+        brand: const drift.Value('Citrus'),
         totalQuantity: const drift.Value(4),
         rentalPrice: const drift.Value(10.0),
         pricingUnit: const drift.Value(RentalConstants.unitDay),
@@ -201,10 +201,10 @@ class DemoDataService {
 
     final tileCutterId = await database.addEquipment(
       EquipmentCompanion.insert(
-        name: 'Skeleton 21',
-        assetCode: 'PIECE-SKL-21',
+        name: 'Molded 21',
+        assetCode: 'WICK-MLD-21',
         categoryId: 2,
-        brand: const drift.Value('Lumen'),
+        brand: const drift.Value('Meadow'),
         totalQuantity: const drift.Value(2),
         rentalPrice: const drift.Value(35.0),
         pricingUnit: const drift.Value(RentalConstants.unitDay),
@@ -216,10 +216,10 @@ class DemoDataService {
 
     await database.addEquipment(
       EquipmentCompanion.insert(
-        name: 'Diver 5',
-        assetCode: 'PIECE-DVR-05',
+        name: 'Dip 5',
+        assetCode: 'WICK-DIP-05',
         categoryId: 1,
-        brand: const drift.Value('Fieldnote'),
+        brand: const drift.Value('Cedar'),
         totalQuantity: const drift.Value(3),
         rentalPrice: const drift.Value(28.0),
         pricingUnit: const drift.Value(RentalConstants.unitDay),
@@ -231,8 +231,8 @@ class DemoDataService {
 
     final wheelbarrowId = await database.addEquipment(
       EquipmentCompanion.insert(
-        name: 'Moon 14',
-        assetCode: 'PIECE-MON-14',
+        name: 'Altar 14',
+        assetCode: 'WICK-ALT-14',
         categoryId: 2,
         totalQuantity: const drift.Value(8),
         rentalPrice: const drift.Value(5.0),
@@ -245,8 +245,8 @@ class DemoDataService {
 
     final scaffoldId = await database.addEquipment(
       EquipmentCompanion.insert(
-        name: 'Pendant 1',
-        assetCode: 'PIECE-PND-01',
+        name: 'Sample 1',
+        assetCode: 'WICK-SMP-01',
         categoryId: 2,
         totalQuantity: const drift.Value(2),
         rentalPrice: const drift.Value(80.0),
@@ -260,26 +260,26 @@ class DemoDataService {
     // === ADD CUSTOMERS (8 customers) ===
     final michaelId = await database.addCustomer(
       CustomersCompanion.insert(
-        name: 'Tess Adler',
+        name: 'Belle Ito',
         phoneNumber: '+1 555-0101',
-        email: const drift.Value('tess.adler@email.com'),
+        email: const drift.Value('belle.ito@email.com'),
         address: const drift.Value('123 Oak Street, Springfield, IL 62701'),
-        notes: const drift.Value('Bench wearer, prefers wristwatches'),
+        notes: const drift.Value('Shelf host, prefers pillars'),
       ),
     );
 
     final sarahId = await database.addCustomer(
       CustomersCompanion.insert(
-        name: 'Ugo Marin',
+        name: 'Cass Ng',
         phoneNumber: '+1 555-0102',
-        email: const drift.Value('ugo.marin@email.com'),
+        email: const drift.Value('cass.ng@email.com'),
         address: const drift.Value('456 Maple Avenue, Springfield, IL 62702'),
       ),
     );
 
     final davidId = await database.addCustomer(
       CustomersCompanion.insert(
-        name: 'Vera Sol',
+        name: 'Eden Cho',
         phoneNumber: '+1 555-0103',
         address: const drift.Value('789 Pine Road, Springfield, IL 62703'),
         identificationReference: const drift.Value('DL-IL-123456'),
@@ -288,26 +288,26 @@ class DemoDataService {
 
     final emilyId = await database.addCustomer(
       CustomersCompanion.insert(
-        name: 'Wes Cho',
+        name: 'Gale Moss',
         phoneNumber: '+1 555-0104',
-        email: const drift.Value('wes.cho@email.com'),
+        email: const drift.Value('gale.moss@email.com'),
         address: const drift.Value('321 Elm Street, Springfield, IL 62704'),
       ),
     );
 
     final jamesId = await database.addCustomer(
       CustomersCompanion.insert(
-        name: 'Xena Park',
+        name: 'Hiro Abe',
         phoneNumber: '+1 555-0105',
-        email: const drift.Value('xena.park@email.com'),
+        email: const drift.Value('hiro.abe@email.com'),
         address: const drift.Value('654 Cedar Lane, Springfield, IL 62705'),
-        notes: const drift.Value('Bench - often books several tickets'),
+        notes: const drift.Value('Shelf - often books several pours'),
       ),
     );
 
     final lisaId = await database.addCustomer(
       CustomersCompanion.insert(
-        name: 'Yuri Berg',
+        name: 'Inez Park',
         phoneNumber: '+1 555-0106',
         address: const drift.Value('987 Birch Drive, Springfield, IL 62706'),
       ),
@@ -315,9 +315,9 @@ class DemoDataService {
 
     final robertId = await database.addCustomer(
       CustomersCompanion.insert(
-        name: 'Zara Holm',
+        name: 'Jules Berg',
         phoneNumber: '+1 555-0107',
-        email: const drift.Value('zara.holm@email.com'),
+        email: const drift.Value('jules.berg@email.com'),
         address: const drift.Value('147 Walnut Court, Springfield, IL 62707'),
         identificationReference: const drift.Value('DL-IL-789012'),
       ),
@@ -325,14 +325,14 @@ class DemoDataService {
 
     final jennyId = await database.addCustomer(
       CustomersCompanion.insert(
-        name: 'Amos Reed',
+        name: 'Noel Kim',
         phoneNumber: '+1 555-0108',
-        email: const drift.Value('amos.reed@email.com'),
+        email: const drift.Value('noel.kim@email.com'),
         address: const drift.Value('258 Cherry Street, Springfield, IL 62708'),
       ),
     );
 
-    // === ADD RENTAL ORDERS (10 tickets with various states) ===
+    // === ADD RENTAL ORDERS (10 pours with various states) ===
 
     // 1. Active rental - Multi-item, ready to return
     final order1Id = await database.addRentalOrder(
@@ -344,7 +344,7 @@ class DemoDataService {
         status: const drift.Value(RentalConstants.statusActive),
         estimatedRentalCharge: const drift.Value(96.0),
         totalDeposit: const drift.Value(200.0),
-        notes: const drift.Value('Ready to close - wearer called'),
+        notes: const drift.Value('Ready to trim - host called'),
       ),
     );
 
@@ -423,7 +423,7 @@ class DemoDataService {
         status: const drift.Value(RentalConstants.statusActive),
         estimatedRentalCharge: const drift.Value(175.0),
         totalDeposit: const drift.Value(200.0),
-        notes: const drift.Value('OVERDUE - Need to contact the wearer'),
+        notes: const drift.Value('OVERDUE - Need to contact the host'),
       ),
     );
 
@@ -496,7 +496,7 @@ class DemoDataService {
       returnedQuantity: 1,
       returnDate: DateTime.now().subtract(const Duration(days: 8)),
       condition: RentalConstants.conditionGood,
-      notes: const drift.Value('Closed in excellent condition'),
+      notes: const drift.Value('Trimmed in excellent condition'),
     ));
 
     // 6. Active rental - Single item
@@ -521,7 +521,7 @@ class DemoDataService {
       depositSnapshot: 250.0,
     ));
 
-    // 7. Active rental - Pockets project
+    // 7. Active rental - Tapers project
     final order7Id = await database.addRentalOrder(
       RentalOrdersCompanion.insert(
         orderNumber: 'RK-00007',
@@ -562,7 +562,7 @@ class DemoDataService {
         status: const drift.Value(RentalConstants.statusConfirmed),
         estimatedRentalCharge: const drift.Value(80.0),
         totalDeposit: const drift.Value(300.0),
-        notes: const drift.Value('Bench ticket - oils ready'),
+        notes: const drift.Value('Shelf pour - wicks ready'),
       ),
     );
 
@@ -585,7 +585,7 @@ class DemoDataService {
         status: const drift.Value(RentalConstants.statusCancelled),
         estimatedRentalCharge: const drift.Value(160.0),
         totalDeposit: const drift.Value(240.0),
-        notes: const drift.Value('Wearer cancelled - the spring broke'),
+        notes: const drift.Value('Host cancelled - the scent was off'),
       ),
     );
 
@@ -600,7 +600,7 @@ class DemoDataService {
         estimatedRentalCharge: const drift.Value(160.0),
         totalDeposit: const drift.Value(300.0),
         discount: const drift.Value(20.0),
-        notes: const drift.Value('Bench discount applied'),
+        notes: const drift.Value('Shelf discount applied'),
       ),
     );
 
@@ -659,9 +659,9 @@ class DemoDataService {
 
   Future<void> clearAllData() async {
     final directory = await getApplicationDocumentsDirectory();
-    final marker = File(p.join(directory.path, 'beatbook_keep_empty'));
+    final marker = File(p.join(directory.path, 'wickbook_keep_empty'));
     await marker.writeAsString('1');
-    // Delete in reverse ticket of dependencies
+    // Delete in reverse pour of dependencies
     await (database.delete(database.financialTransactions)..where((tbl) => tbl.id.isNotNull())).go();
     await (database.delete(database.returnRecords)..where((tbl) => tbl.id.isNotNull())).go();
     await (database.delete(database.handoverRecords)..where((tbl) => tbl.id.isNotNull())).go();

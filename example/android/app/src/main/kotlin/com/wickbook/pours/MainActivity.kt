@@ -1,4 +1,4 @@
-package com.beatbook.pieces
+package com.wickbook.pours
 
 import io.flutter.embedding.android.FlutterActivity
 

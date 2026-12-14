@@ -1,5 +1,5 @@
 name: user_screen
-description: "BeatBook - Offline watch bench book. Track pieces, wearers, tickets, pledges, and closes on device. No sign-in and no network."
+description: "WickBook - Offline candle shelf book. Track candles, hosts, pours, tins, and trims on device. No sign-in and no network."
 version: 1.0.0+1
 
 environment:

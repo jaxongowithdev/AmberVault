@@ -1,4 +1,4 @@
-// BeatBook - Bench dock
+// WickBook - Shelf dock
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -79,17 +79,20 @@ class _YardDock extends StatelessWidget {
   final ValueChanged<int> onSelected;
 
   static const _items = <(IconData, IconData, String)>[
-    (Icons.schedule_outlined, Icons.schedule, 'Bench'),
-    (Icons.watch_outlined, Icons.watch, 'Pieces'),
-    (Icons.confirmation_number_outlined, Icons.confirmation_number, 'Tickets'),
-    (Icons.person_outline, Icons.person, 'Wearers'),
+    (Icons.inventory_2_outlined, Icons.inventory_2, 'Shelf'),
+    (Icons.emoji_objects_outlined, Icons.emoji_objects, 'Candles'),
+    (Icons.local_fire_department_outlined, Icons.local_fire_department, 'Pours'),
+    (Icons.people_outline, Icons.people, 'Hosts'),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: const Color(0xFF14213D),
-      padding: const EdgeInsets.fromLTRB(4, 8, 4, 12),
+      decoration: const BoxDecoration(
+        color: Color(0xFFFBF3E4),
+        border: Border(top: BorderSide(color: Color(0xFFE7D7C3))),
+      ),
+      padding: const EdgeInsets.fromLTRB(6, 8, 6, 12),
       child: Row(
         children: [
           for (var i = 0; i < _items.length; i++)
@@ -99,26 +102,26 @@ class _YardDock extends StatelessWidget {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Container(
-                      width: 16,
-                      height: 3,
-                      color: i == currentIndex ? const Color(0xFFB08D57) : Colors.transparent,
-                    ),
-                    const SizedBox(height: 6),
                     Icon(
                       i == currentIndex ? _items[i].$2 : _items[i].$1,
-                      size: 20,
-                      color: i == currentIndex ? const Color(0xFFF6F1E6) : const Color(0xFFC8D0D8),
+                      size: 22,
+                      color: i == currentIndex ? const Color(0xFFE07A3D) : const Color(0xFF8A7B68),
                     ),
-                    const SizedBox(height: 3),
+                    const SizedBox(height: 4),
                     Text(
                       _items[i].$3,
                       style: TextStyle(
-                        fontSize: 11,
-                        fontFamily: 'Helvetica Neue',
-                        fontWeight: FontWeight.w600,
-                        color: i == currentIndex ? const Color(0xFFB08D57) : const Color(0xFFC8D0D8),
+                        fontSize: 12,
+                        fontFamily: 'Cochin',
+                        fontWeight: i == currentIndex ? FontWeight.w700 : FontWeight.w500,
+                        color: i == currentIndex ? const Color(0xFFE07A3D) : const Color(0xFF8A7B68),
                       ),
+                    ),
+                    const SizedBox(height: 4),
+                    Container(
+                      width: 18,
+                      height: 2,
+                      color: i == currentIndex ? const Color(0xFFE07A3D) : Colors.transparent,
                     ),
                   ],
                 ),

@@ -1,4 +1,4 @@
-// BeatBook - Rental Constants
+// WickBook - Rental Constants
 class RentalConstants {
   // Rental Status
   static const String statusDraft = 'draft';
@@ -42,14 +42,14 @@ class RentalConstants {
 
   // Default Categories
   static const List<String> defaultCategories = [
-    'Wristwatches',
-    'Pockets',
-    'Chronographs',
-    'Dress Watches',
-    'Fields',
-    'Divers',
-    'Pendants',
-    'Other Pieces',
+    'Pillars',
+    'Tapers',
+    'Votives',
+    'Jars',
+    'Tea Lights',
+    'Columns',
+    'Floats',
+    'Other Candles',
   ];
 
   // Date Formats
