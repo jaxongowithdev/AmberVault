@@ -5,10 +5,10 @@
 // 'flutter create' template.
 
 // The application's name. By default this is also the title of the Flutter window.
-PRODUCT_NAME = SeedVault
+PRODUCT_NAME = ClayNest
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.seedvault.packets
+PRODUCT_BUNDLE_IDENTIFIER = com.claynest.bodies
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2026 SeedVault Library. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2026 ClayNest Studio. All rights reserved.

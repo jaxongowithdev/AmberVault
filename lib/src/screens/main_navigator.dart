@@ -1,4 +1,4 @@
-// SeedVault - Vault tabs
+// ClayNest - Nest tabs
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -19,71 +19,51 @@ class MainNavigator extends ConsumerWidget {
       const RentalListView(),
       const CustomerDirectory(),
     ];
-    const labels = ['Vault', 'Packets', 'Holds', 'Sowers'];
 
     return Scaffold(
-      body: Column(
+      body: Stack(
         children: [
-          Material(
-            color: const Color(0xFFFBF6EA),
-            child: SafeArea(
-              bottom: false,
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
-                child: Row(
-                  children: [
-                    for (var i = 0; i < labels.length; i++)
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 4),
-                          child: InkWell(
-                            borderRadius: BorderRadius.circular(20),
-                            onTap: () {
-                              ref.read(navigationIndexProvider.notifier).state =
-                                  i;
-                            },
-                            child: AnimatedContainer(
-                              duration: const Duration(milliseconds: 180),
-                              padding: const EdgeInsets.symmetric(vertical: 10),
-                              decoration: BoxDecoration(
-                                color: currentIndex == i
-                                    ? const Color(0xFF1F3D2B)
-                                    : const Color(0xFFF4EBD8),
-                                borderRadius: BorderRadius.circular(20),
-                                border: Border.all(
-                                  color: currentIndex == i
-                                      ? const Color(0xFFC9A227)
-                                      : const Color(0xFFD8C9A4),
-                                ),
-                              ),
-                              child: Text(
-                                labels[i],
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                  fontFamily: 'Optima',
-                                  fontWeight: FontWeight.w700,
-                                  fontSize: 13,
-                                  color: currentIndex == i
-                                      ? const Color(0xFFFBF6EA)
-                                      : const Color(0xFF1F3D2B),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-            ),
+          IndexedStack(index: currentIndex, children: screens),
+          const _ShotTour(),
+        ],
+      ),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: currentIndex,
+        backgroundColor: const Color(0xFF2C3338),
+        indicatorColor: const Color(0xFFC45C26),
+        surfaceTintColor: Colors.transparent,
+        labelTextStyle: WidgetStateProperty.resolveWith((states) {
+          final selected = states.contains(WidgetState.selected);
+          return TextStyle(
+            fontFamily: 'Hoefler Text',
+            fontSize: 12,
+            fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+            color: selected ? const Color(0xFFF7F1EA) : const Color(0xFFE8D5C4),
+          );
+        }),
+        onDestinationSelected: (index) {
+          ref.read(navigationIndexProvider.notifier).state = index;
+        },
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.cottage_outlined, color: Color(0xFFE8D5C4)),
+            selectedIcon: Icon(Icons.cottage, color: Colors.white),
+            label: 'Nest',
           ),
-          Expanded(
-            child: Stack(
-              children: [
-                IndexedStack(index: currentIndex, children: screens),
-                const _ShotTour(),
-              ],
-            ),
+          NavigationDestination(
+            icon: Icon(Icons.hexagon_outlined, color: Color(0xFFE8D5C4)),
+            selectedIcon: Icon(Icons.hexagon, color: Colors.white),
+            label: 'Bodies',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.receipt_long_outlined, color: Color(0xFFE8D5C4)),
+            selectedIcon: Icon(Icons.receipt_long, color: Colors.white),
+            label: 'Loans',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.person_outline, color: Color(0xFFE8D5C4)),
+            selectedIcon: Icon(Icons.person, color: Colors.white),
+            label: 'Potters',
           ),
         ],
       ),

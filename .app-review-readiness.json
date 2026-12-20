@@ -12,10 +12,10 @@
     "iap_reachable_by_reviewer": "n/a"
   },
   "notes": {
-    "demo_account": "No sign-in. First launch loads sample packets, sowers, and holds. Review notes in com.seedvault.packets.json say so.",
+    "demo_account": "No sign-in. First launch loads sample bodies, potters, and loans. Review notes in com.claynest.bodies.json say so.",
     "live_backend": "No backend. Records stay in on-device SQLite.",
-    "review_notes": "Review notes name the Vault, Packets, Holds, and Sowers labels and Settings.",
-    "screenshots_match_build": "srcs/SeedVault-vault.png, SeedVault-packets.png, SeedVault-holds.png, SeedVault-sowers.png, and SeedVault-vault.mov were captured from this build on an iPhone simulator with sample packets, holds, and sowers on screen.",
+    "review_notes": "Review notes name the Nest, Bodies, Loans, and Potters labels and Settings.",
+    "screenshots_match_build": "srcs/ClayNest-nest.png, ClayNest-bodies.png, ClayNest-loans.png, ClayNest-potters.png, and ClayNest-nest.mov were captured from this build on an iPhone simulator with sample bodies, loans, and potters on screen.",
     "account_deletion_device_test": "The app does not create a sign-in. Settings includes Clear All Data for records stored on the device.",
     "privacy_labels_match_runtime": "No sign-in, no analytics, no ads, and no network calls. The app uses a system font. The photo library purpose string is absent because the app does not read photos. App privacy nutrition labels must say data is not collected.",
     "iap_reachable_by_reviewer": "The app has no in-app purchases and no subscriptions."

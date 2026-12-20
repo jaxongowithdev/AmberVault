@@ -1,4 +1,4 @@
-// SeedVault - Dashboard Screen
+// ClayNest - Dashboard Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -22,8 +22,8 @@ class BusinessDashboard extends ConsumerWidget {
       appBar: AppBar(
         title: settingsAsync.when(
           data: (settings) => Text(settings.businessName),
-          loading: () => const Text('SeedVault'),
-          error: (_, __) => const Text('SeedVault'),
+          loading: () => const Text('ClayNest'),
+          error: (_, __) => const Text('ClayNest'),
         ),
         actions: [
           IconButton(
@@ -42,47 +42,35 @@ class BusinessDashboard extends ConsumerWidget {
           ref.invalidate(rentalOrdersProvider);
         },
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+          padding: const EdgeInsets.all(16),
           children: [
-            Container(
-              padding: const EdgeInsets.all(18),
-              decoration: BoxDecoration(
-                color: const Color(0xFF1F3D2B),
-                borderRadius: BorderRadius.circular(22),
+            const Text(
+              'CLAY NEST STUDIO',
+              style: TextStyle(
+                fontFamily: 'Hoefler Text',
+                letterSpacing: 1.6,
+                fontSize: 12,
+                color: Color(0xFFC45C26),
               ),
-              child: const Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'SEED VAULT',
-                    style: TextStyle(
-                      fontFamily: 'Optima',
-                      letterSpacing: 2.2,
-                      fontSize: 12,
-                      color: Color(0xFFC9A227),
-                    ),
-                  ),
-                  SizedBox(height: 8),
-                  Text(
-                    'Packets on the shelf',
-                    style: TextStyle(
-                      fontFamily: 'Optima',
-                      fontSize: 28,
-                      fontWeight: FontWeight.w700,
-                      color: Color(0xFFFBF6EA),
-                      height: 1.05,
-                    ),
-                  ),
-                  SizedBox(height: 6),
-                  Text(
-                    'Packets, sowers, and returns stay on this device.',
-                    style: TextStyle(
-                      fontFamily: 'Optima',
-                      fontSize: 15,
-                      color: Color(0xFFF4EBD8),
-                    ),
-                  ),
-                ],
+            ),
+            const SizedBox(height: 6),
+            const Text(
+              'Bodies on the shelf',
+              style: TextStyle(
+                fontFamily: 'Hoefler Text',
+                fontSize: 28,
+                fontWeight: FontWeight.w700,
+                color: Color(0xFF2C3338),
+                height: 1.05,
+              ),
+            ),
+            const SizedBox(height: 6),
+            const Text(
+              'Bodies, potters, and returns stay on this device.',
+              style: TextStyle(
+                fontFamily: 'Hoefler Text',
+                fontSize: 15,
+                color: Color(0xFF6B5E55),
               ),
             ),
             const SizedBox(height: 16),
@@ -100,25 +88,21 @@ class BusinessDashboard extends ConsumerWidget {
                     .where(
                         (e) => e.status == RentalConstants.equipmentMaintenance)
                     .length;
-                return GridView.count(
-                  crossAxisCount: 2,
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  mainAxisSpacing: 10,
-                  crossAxisSpacing: 10,
-                  childAspectRatio: 1.55,
+                return Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
                   children: [
-                    _VaultTile(label: 'Packets', value: '$total'),
-                    _VaultTile(label: 'Ready', value: '$ready'),
-                    _VaultTile(label: 'On hold', value: '$held'),
-                    _VaultTile(label: 'Resting', value: '$rest'),
+                    _NestChip(label: 'Bodies', value: '$total'),
+                    _NestChip(label: 'Ready', value: '$ready'),
+                    _NestChip(label: 'On loan', value: '$held'),
+                    _NestChip(label: 'Resting', value: '$rest'),
                   ],
                 );
               },
               loading: () => const Center(child: CircularProgressIndicator()),
               error: (error, _) => Center(child: Text('Error: $error')),
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 12),
             rentalsAsync.when(
               data: (rentals) {
                 final active = rentals
@@ -128,13 +112,12 @@ class BusinessDashboard extends ConsumerWidget {
                   if (r.status != RentalConstants.statusActive) return false;
                   return r.expectedReturnDate.isBefore(DateTime.now());
                 }).length;
-                return Row(
+                return Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
                   children: [
-                    Expanded(
-                        child: _VaultTile(label: 'Open holds', value: '$active')),
-                    const SizedBox(width: 10),
-                    Expanded(
-                        child: _VaultTile(label: 'Overdue', value: '$overdue')),
+                    _NestChip(label: 'Open loans', value: '$active'),
+                    _NestChip(label: 'Overdue', value: '$overdue'),
                   ],
                 );
               },
@@ -142,33 +125,33 @@ class BusinessDashboard extends ConsumerWidget {
               error: (error, _) => Text('Error: $error'),
             ),
             const SizedBox(height: 16),
-            _VaultAction(
+            _NestAction(
               key: const ValueKey('add_equipment_button'),
-              label: 'Add Packet',
+              label: 'Add Body',
               onPressed: () => Navigator.push(
                   context,
                   MaterialPageRoute(
                       builder: (_) => const EquipmentFormScreen())),
             ),
-            _VaultAction(
+            _NestAction(
               key: const ValueKey('create_rental_button'),
-              label: 'Open Hold',
+              label: 'Open Loan',
               onPressed: () => Navigator.push(
                   context,
                   MaterialPageRoute(
                       builder: (_) => const CreateRentalScreen())),
             ),
-            _VaultAction(
+            _NestAction(
               key: const ValueKey('add_customer_button'),
-              label: 'Add Sower',
+              label: 'Add Potter',
               onPressed: () => Navigator.push(
                   context,
                   MaterialPageRoute(
                       builder: (_) => const CustomerFormScreen())),
             ),
-            _VaultAction(
+            _NestAction(
               key: const ValueKey('process_return_button'),
-              label: 'Return Packet',
+              label: 'Return Body',
               onPressed: () => Navigator.push(context,
                   MaterialPageRoute(builder: (_) => const RentalListView())),
             ),
@@ -179,35 +162,35 @@ class BusinessDashboard extends ConsumerWidget {
   }
 }
 
-class _VaultTile extends StatelessWidget {
+class _NestChip extends StatelessWidget {
   final String label;
   final String value;
-  const _VaultTile({required this.label, required this.value});
+  const _NestChip({required this.label, required this.value});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      width: 132,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
       decoration: BoxDecoration(
-        color: const Color(0xFFF4EBD8),
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFD8C9A4)),
+        color: const Color(0xFFE8D5C4),
+        borderRadius: BorderRadius.circular(4),
+        border: Border.all(color: const Color(0xFFD7C4B4)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(label,
               style: const TextStyle(
-                  fontFamily: 'Optima',
-                  color: Color(0xFF5C4632),
-                  fontSize: 14)),
+                  fontFamily: 'Hoefler Text',
+                  color: Color(0xFF6B5E55),
+                  fontSize: 13)),
           const SizedBox(height: 4),
           Text(value,
               style: const TextStyle(
-                  fontFamily: 'Optima',
-                  color: Color(0xFF1F3D2B),
-                  fontSize: 26,
+                  fontFamily: 'Hoefler Text',
+                  color: Color(0xFFC45C26),
+                  fontSize: 24,
                   fontWeight: FontWeight.w700)),
         ],
       ),
@@ -215,10 +198,10 @@ class _VaultTile extends StatelessWidget {
   }
 }
 
-class _VaultAction extends StatelessWidget {
+class _NestAction extends StatelessWidget {
   final String label;
   final VoidCallback onPressed;
-  const _VaultAction({super.key, required this.label, required this.onPressed});
+  const _NestAction({super.key, required this.label, required this.onPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -229,17 +212,17 @@ class _VaultAction extends StatelessWidget {
         child: ElevatedButton(
           onPressed: onPressed,
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFFC9A227),
-            foregroundColor: const Color(0xFF1F3D2B),
+            backgroundColor: const Color(0xFF2C3338),
+            foregroundColor: const Color(0xFFF7F1EA),
             elevation: 0,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(4),
             ),
             padding: const EdgeInsets.symmetric(vertical: 14),
           ),
           child: Text(label,
               style: const TextStyle(
-                  fontFamily: 'Optima', fontWeight: FontWeight.w700)),
+                  fontFamily: 'Hoefler Text', fontWeight: FontWeight.w700)),
         ),
       ),
     );

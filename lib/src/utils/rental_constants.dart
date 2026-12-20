@@ -1,4 +1,4 @@
-// SeedVault - Rental Constants
+// ClayNest - Rental Constants
 class RentalConstants {
   static const String statusDraft = 'draft';
   static const String statusConfirmed = 'confirmed';
@@ -35,14 +35,14 @@ class RentalConstants {
   static const String paymentOther = 'other';
 
   static const List<String> defaultCategories = [
-    'Tomato',
-    'Bean',
-    'Herb',
-    'Flower',
-    'Grains',
-    'Covers',
-    'Heirloom',
-    'Other Seeds',
+    'Stoneware',
+    'Porcelain',
+    'Earthenware',
+    'Slip',
+    'Grog',
+    'Terracotta',
+    'Raku',
+    'Other Bodies',
   ];
 
   static const String dateFormat = 'yyyy-MM-dd';
