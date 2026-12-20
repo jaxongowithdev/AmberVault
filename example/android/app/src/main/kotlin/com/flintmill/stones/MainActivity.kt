@@ -1,4 +1,4 @@
-package com.copperstill.stills
+package com.flintmill.stones
 
 import io.flutter.embedding.android.FlutterActivity
 

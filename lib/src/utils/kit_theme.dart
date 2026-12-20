@@ -1,114 +1,131 @@
-// CopperStill - Stillhouse theme
+// FlintMill - Millhouse theme
 import 'package:flutter/material.dart';
 
 class KitTheme {
-  static const Color copper = Color(0xFFB87333);
-  static const Color flame = Color(0xFFD97706);
-  static const Color parchment = Color(0xFFF3E6D0);
-  static const Color paper = Color(0xFFFBF6EE);
-  static const Color ink = Color(0xFF1C1917);
-  static const Color line = Color(0xFFD6C4A8);
+  static const Color mill = Color(0xFF5C5346);
+  static const Color wheat = Color(0xFFC4A35A);
+  static const Color stone = Color(0xFFE7E1D6);
+  static const Color paper = Color(0xFFF6F3EC);
+  static const Color ink = Color(0xFF2A2723);
+  static const Color line = Color(0xFFC9C0B2);
 
   static ThemeData get lightTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
       scaffoldBackgroundColor: paper,
-      fontFamily: 'Palatino',
+      fontFamily: 'Gill Sans',
       colorScheme: const ColorScheme(
         brightness: Brightness.light,
-        primary: copper,
+        primary: mill,
         onPrimary: paper,
-        secondary: flame,
+        secondary: wheat,
         onSecondary: ink,
         error: Color(0xFF9B2226),
         onError: Colors.white,
-        surface: parchment,
+        surface: stone,
         onSurface: ink,
       ),
       appBarTheme: const AppBarTheme(
-        centerTitle: true,
+        centerTitle: false,
         elevation: 0,
         scrolledUnderElevation: 0,
-        backgroundColor: paper,
-        foregroundColor: ink,
+        backgroundColor: mill,
+        foregroundColor: paper,
         surfaceTintColor: Colors.transparent,
         titleTextStyle: TextStyle(
-          fontFamily: 'Palatino',
+          fontFamily: 'Gill Sans',
           fontSize: 22,
           fontWeight: FontWeight.w700,
-          color: ink,
+          color: paper,
         ),
-        iconTheme: IconThemeData(color: copper),
+        iconTheme: IconThemeData(color: paper),
       ),
       cardTheme: CardThemeData(
-        color: parchment,
+        color: stone,
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(4)),
+          borderRadius: BorderRadius.all(Radius.circular(18)),
           side: BorderSide(color: line),
         ),
       ),
       dividerTheme: const DividerThemeData(color: line, space: 1),
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
-        backgroundColor: copper,
-        foregroundColor: paper,
+        backgroundColor: wheat,
+        foregroundColor: ink,
         elevation: 0,
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: copper,
+          backgroundColor: mill,
           foregroundColor: paper,
           elevation: 0,
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: parchment,
+        fillColor: stone,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(4),
+          borderRadius: BorderRadius.circular(18),
           borderSide: const BorderSide(color: line),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(4),
+          borderRadius: BorderRadius.circular(18),
           borderSide: const BorderSide(color: line),
         ),
+      ),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: mill,
+        indicatorColor: wheat,
+        labelTextStyle: WidgetStateProperty.resolveWith((states) {
+          final selected = states.contains(WidgetState.selected);
+          return TextStyle(
+            fontFamily: 'Gill Sans',
+            fontSize: 12,
+            fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+            color: selected ? wheat : const Color(0xFFD9D2C5),
+          );
+        }),
+        iconTheme: WidgetStateProperty.resolveWith((states) {
+          final selected = states.contains(WidgetState.selected);
+          return IconThemeData(color: selected ? ink : const Color(0xFFD9D2C5));
+        }),
       ),
     );
   }
 
   static ThemeData get darkTheme {
-    const night = Color(0xFF1C1917);
-    const card = Color(0xFF292524);
+    const night = Color(0xFF2A2723);
+    const card = Color(0xFF3A3530);
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.dark,
       scaffoldBackgroundColor: night,
-      fontFamily: 'Palatino',
+      fontFamily: 'Gill Sans',
       colorScheme: const ColorScheme(
         brightness: Brightness.dark,
-        primary: Color(0xFFB87333),
-        onPrimary: Color(0xFFFBF6EE),
-        secondary: Color(0xFFD97706),
-        onSecondary: Color(0xFF1C1917),
+        primary: Color(0xFFC4A35A),
+        onPrimary: Color(0xFF2A2723),
+        secondary: Color(0xFFE7E1D6),
+        onSecondary: Color(0xFF2A2723),
         error: Color(0xFFFFB4AB),
         onError: Color(0xFF690005),
         surface: card,
-        onSurface: Color(0xFFFBF6EE),
+        onSurface: Color(0xFFF6F3EC),
       ),
       appBarTheme: const AppBarTheme(
-        centerTitle: true,
+        centerTitle: false,
         elevation: 0,
         backgroundColor: night,
-        foregroundColor: Color(0xFFFBF6EE),
+        foregroundColor: Color(0xFFF6F3EC),
         titleTextStyle: TextStyle(
-          fontFamily: 'Palatino',
+          fontFamily: 'Gill Sans',
           fontSize: 22,
           fontWeight: FontWeight.w700,
-          color: Color(0xFFFBF6EE),
+          color: Color(0xFFF6F3EC),
         ),
       ),
     );

@@ -1,4 +1,4 @@
-// CopperStill - Rental Constants
+// FlintMill - Rental Constants
 class RentalConstants {
   static const String statusDraft = 'draft';
   static const String statusConfirmed = 'confirmed';
@@ -35,14 +35,14 @@ class RentalConstants {
   static const String paymentOther = 'other';
 
   static const List<String> defaultCategories = [
-    'Copper',
-    'Brass',
-    'Pewter',
-    'Oak',
-    'Tin',
-    'Zinc',
-    'Iron',
-    'Other Stills',
+    'Flint',
+    'Quartz',
+    'Granite',
+    'Basalt',
+    'Sandstone',
+    'Slate',
+    'Chert',
+    'Other Stones',
   ];
 
   static const String dateFormat = 'yyyy-MM-dd';

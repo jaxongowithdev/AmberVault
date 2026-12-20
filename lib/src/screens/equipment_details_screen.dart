@@ -1,4 +1,4 @@
-// CopperStill - Still Details Screen
+// FlintMill - Stone Details Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:drift/drift.dart' as drift;
@@ -44,7 +44,7 @@ class EquipmentDetailsScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Still Details'),
+        title: const Text('Stone Details'),
         actions: [
           IconButton(
             key: const ValueKey('edit_equipment_button'),
@@ -85,7 +85,7 @@ class EquipmentDetailsScreen extends ConsumerWidget {
                   children: [
                     Icon(Icons.archive),
                     SizedBox(width: 8),
-                    Text('Archive Still'),
+                    Text('Archive Stone'),
                   ],
                 ),
               ),
@@ -112,7 +112,7 @@ class EquipmentDetailsScreen extends ConsumerWidget {
           }
 
           if (!snapshot.hasData || snapshot.data == null) {
-            return const Center(child: Text('Still not found'));
+            return const Center(child: Text('Stone not found'));
           }
 
           final equipment = snapshot.data!;
@@ -298,13 +298,13 @@ class EquipmentDetailsScreen extends ConsumerWidget {
                       const SizedBox(height: 16),
                       _InfoRow(
                         icon: Icons.attach_money,
-                        label: 'Batch Rate',
+                        label: 'Grind Rate',
                         value: '\$${equipment.rentalPrice.toStringAsFixed(2)} / ${equipment.pricingUnit}',
                       ),
                       const SizedBox(height: 12),
                       _InfoRow(
                         icon: Icons.account_balance_wallet,
-                        label: 'Still fee',
+                        label: 'Stone fee',
                         value: '\$${equipment.depositAmount.toStringAsFixed(2)}',
                       ),
                     ],
@@ -363,7 +363,7 @@ class EquipmentDetailsScreen extends ConsumerWidget {
           );
         },
         icon: const Icon(Icons.add),
-        label: const Text('Open Batch'),
+        label: const Text('Open Grind'),
       ),
     );
   }
@@ -396,9 +396,9 @@ class EquipmentDetailsScreen extends ConsumerWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete Still'),
+        title: const Text('Delete Stone'),
         content: const Text(
-          'Are you sure you want to delete this still? This action cannot be undone.',
+          'Are you sure you want to delete this stone? This action cannot be undone.',
         ),
         actions: [
           TextButton(
@@ -414,7 +414,7 @@ class EquipmentDetailsScreen extends ConsumerWidget {
                 Navigator.pop(context); // Store dialog
                 Navigator.pop(context); // Store details screen
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Still deleted')),
+                  const SnackBar(content: Text('Stone deleted')),
                 );
               }
             },
@@ -474,8 +474,8 @@ class EquipmentDetailsScreen extends ConsumerWidget {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(newStatus == RentalConstants.equipmentArchived
-              ? 'Stills archived'
-              : 'Stills unarchived'),
+              ? 'Stones archived'
+              : 'Stones unarchived'),
         ),
       );
     }

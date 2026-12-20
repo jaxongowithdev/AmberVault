@@ -1,5 +1,5 @@
 name: user_screen
-description: "CopperStill - Offline stillhouse still book. Track stills, distillers, batches, still fees, and return dates on device. No sign-in and no network."
+description: "FlintMill - Offline millhouse stone book. Track stones, millers, grinds, stone fees, and return dates on device. No sign-in and no network."
 version: 1.0.0+1
 
 environment:

@@ -1,4 +1,4 @@
-// CopperStill - Database Layer using Drift
+// FlintMill - Database Layer using Drift
 import 'dart:io';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
@@ -123,7 +123,7 @@ class FinancialTransactions extends Table {
 // App Settings Table
 class AppSettings extends Table {
   IntColumn get id => integer().autoIncrement()();
-  TextColumn get businessName => text().withDefault(const Constant('CopperStill Studio'))();
+  TextColumn get businessName => text().withDefault(const Constant('FlintMill Studio'))();
   TextColumn get businessPhone => text().nullable()();
   TextColumn get businessEmail => text().nullable()();
   TextColumn get currencyCode => text().withDefault(const Constant('USD'))();
@@ -166,14 +166,14 @@ class RentalDatabase extends _$RentalDatabase {
   Future<void> _seedDefaultData() async {
     // Insert default categories
     const defaultCategories = [
-      'Copper',
-      'Brass',
-      'Pewter',
-      'Oak',
-      'Tin',
-      'Zinc',
-      'Iron',
-      'Other Stills',
+      'Flint',
+      'Quartz',
+      'Granite',
+      'Basalt',
+      'Sandstone',
+      'Slate',
+      'Chert',
+      'Other Stones',
     ];
 
     for (final categoryName in defaultCategories) {
@@ -326,7 +326,7 @@ class RentalDatabase extends _$RentalDatabase {
 LazyDatabase _openConnection() {
   return LazyDatabase(() async {
     final dbFolder = await getApplicationDocumentsDirectory();
-    final file = File(p.join(dbFolder.path, 'copperstill.db'));
+    final file = File(p.join(dbFolder.path, 'flintmill.db'));
     return NativeDatabase(file);
   });
 }

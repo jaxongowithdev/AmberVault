@@ -1,4 +1,4 @@
-// CopperStill - Stillhouse tabs
+// FlintMill - Millhouse tabs
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -19,64 +19,39 @@ class MainNavigator extends ConsumerWidget {
       const RentalListView(),
       const CustomerDirectory(),
     ];
-    const labels = ['Stillhouse', 'Stills', 'Batches', 'Distillers'];
 
     return Scaffold(
-      body: Column(
+      body: Stack(
         children: [
-          SafeArea(
-            bottom: false,
-            child: Container(
-              color: const Color(0xFFFBF6EE),
-              padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
-              child: Row(
-                children: [
-                  for (var i = 0; i < labels.length; i++)
-                    Expanded(
-                      child: InkWell(
-                        onTap: () {
-                          ref.read(navigationIndexProvider.notifier).state = i;
-                        },
-                        child: Container(
-                          padding: const EdgeInsets.only(bottom: 8, top: 6),
-                          decoration: BoxDecoration(
-                            border: Border(
-                              bottom: BorderSide(
-                                color: currentIndex == i
-                                    ? const Color(0xFFB87333)
-                                    : Colors.transparent,
-                                width: 3,
-                              ),
-                            ),
-                          ),
-                          child: Text(
-                            labels[i],
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontFamily: 'Palatino',
-                              fontSize: 13,
-                              fontWeight: currentIndex == i
-                                  ? FontWeight.w700
-                                  : FontWeight.w500,
-                              color: currentIndex == i
-                                  ? const Color(0xFFB87333)
-                                  : const Color(0xFF78716C),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-            ),
+          IndexedStack(index: currentIndex, children: screens),
+          const _ShotTour(),
+        ],
+      ),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: currentIndex,
+        onDestinationSelected: (index) {
+          ref.read(navigationIndexProvider.notifier).state = index;
+        },
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.cottage_outlined),
+            selectedIcon: Icon(Icons.cottage),
+            label: 'Millhouse',
           ),
-          Expanded(
-            child: Stack(
-              children: [
-                IndexedStack(index: currentIndex, children: screens),
-                const _ShotTour(),
-              ],
-            ),
+          NavigationDestination(
+            icon: Icon(Icons.landscape_outlined),
+            selectedIcon: Icon(Icons.landscape),
+            label: 'Stones',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.autorenew),
+            selectedIcon: Icon(Icons.sync),
+            label: 'Grinds',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.groups_outlined),
+            selectedIcon: Icon(Icons.groups),
+            label: 'Millers',
           ),
         ],
       ),
