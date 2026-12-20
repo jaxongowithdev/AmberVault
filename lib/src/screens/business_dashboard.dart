@@ -1,4 +1,4 @@
-// ClayNest - Dashboard Screen
+// OrchardBin - Dashboard Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -22,8 +22,8 @@ class BusinessDashboard extends ConsumerWidget {
       appBar: AppBar(
         title: settingsAsync.when(
           data: (settings) => Text(settings.businessName),
-          loading: () => const Text('ClayNest'),
-          error: (_, __) => const Text('ClayNest'),
+          loading: () => const Text('OrchardBin'),
+          error: (_, __) => const Text('OrchardBin'),
         ),
         actions: [
           IconButton(
@@ -45,32 +45,32 @@ class BusinessDashboard extends ConsumerWidget {
           padding: const EdgeInsets.all(16),
           children: [
             const Text(
-              'CLAY NEST STUDIO',
+              'ORCHARD GROVE',
               style: TextStyle(
-                fontFamily: 'Hoefler Text',
-                letterSpacing: 1.6,
+                fontFamily: 'Didot',
+                letterSpacing: 2.2,
                 fontSize: 12,
-                color: Color(0xFFC45C26),
+                color: Color(0xFFC23B22),
               ),
             ),
             const SizedBox(height: 6),
             const Text(
-              'Bodies on the shelf',
+              'Crates in the bin',
               style: TextStyle(
-                fontFamily: 'Hoefler Text',
-                fontSize: 28,
+                fontFamily: 'Didot',
+                fontSize: 30,
                 fontWeight: FontWeight.w700,
-                color: Color(0xFF2C3338),
+                color: Color(0xFF2F5D3A),
                 height: 1.05,
               ),
             ),
             const SizedBox(height: 6),
             const Text(
-              'Bodies, potters, and returns stay on this device.',
+              'Crates, growers, and returns stay on this device.',
               style: TextStyle(
-                fontFamily: 'Hoefler Text',
+                fontFamily: 'Didot',
                 fontSize: 15,
-                color: Color(0xFF6B5E55),
+                color: Color(0xFF5C5346),
               ),
             ),
             const SizedBox(height: 16),
@@ -92,10 +92,10 @@ class BusinessDashboard extends ConsumerWidget {
                   spacing: 8,
                   runSpacing: 8,
                   children: [
-                    _NestChip(label: 'Bodies', value: '$total'),
-                    _NestChip(label: 'Ready', value: '$ready'),
-                    _NestChip(label: 'On loan', value: '$held'),
-                    _NestChip(label: 'Resting', value: '$rest'),
+                    _GroveChip(label: 'Crates', value: '$total'),
+                    _GroveChip(label: 'Ready', value: '$ready'),
+                    _GroveChip(label: 'On hold', value: '$held'),
+                    _GroveChip(label: 'Resting', value: '$rest'),
                   ],
                 );
               },
@@ -116,8 +116,8 @@ class BusinessDashboard extends ConsumerWidget {
                   spacing: 8,
                   runSpacing: 8,
                   children: [
-                    _NestChip(label: 'Open loans', value: '$active'),
-                    _NestChip(label: 'Overdue', value: '$overdue'),
+                    _GroveChip(label: 'Open holds', value: '$active'),
+                    _GroveChip(label: 'Overdue', value: '$overdue'),
                   ],
                 );
               },
@@ -125,33 +125,33 @@ class BusinessDashboard extends ConsumerWidget {
               error: (error, _) => Text('Error: $error'),
             ),
             const SizedBox(height: 16),
-            _NestAction(
+            _GroveAction(
               key: const ValueKey('add_equipment_button'),
-              label: 'Add Body',
+              label: 'Add Crate',
               onPressed: () => Navigator.push(
                   context,
                   MaterialPageRoute(
                       builder: (_) => const EquipmentFormScreen())),
             ),
-            _NestAction(
+            _GroveAction(
               key: const ValueKey('create_rental_button'),
-              label: 'Open Loan',
+              label: 'Open Hold',
               onPressed: () => Navigator.push(
                   context,
                   MaterialPageRoute(
                       builder: (_) => const CreateRentalScreen())),
             ),
-            _NestAction(
+            _GroveAction(
               key: const ValueKey('add_customer_button'),
-              label: 'Add Potter',
+              label: 'Add Grower',
               onPressed: () => Navigator.push(
                   context,
                   MaterialPageRoute(
                       builder: (_) => const CustomerFormScreen())),
             ),
-            _NestAction(
+            _GroveAction(
               key: const ValueKey('process_return_button'),
-              label: 'Return Body',
+              label: 'Return Crate',
               onPressed: () => Navigator.push(context,
                   MaterialPageRoute(builder: (_) => const RentalListView())),
             ),
@@ -162,10 +162,10 @@ class BusinessDashboard extends ConsumerWidget {
   }
 }
 
-class _NestChip extends StatelessWidget {
+class _GroveChip extends StatelessWidget {
   final String label;
   final String value;
-  const _NestChip({required this.label, required this.value});
+  const _GroveChip({required this.label, required this.value});
 
   @override
   Widget build(BuildContext context) {
@@ -173,23 +173,23 @@ class _NestChip extends StatelessWidget {
       width: 132,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
       decoration: BoxDecoration(
-        color: const Color(0xFFE8D5C4),
-        borderRadius: BorderRadius.circular(4),
-        border: Border.all(color: const Color(0xFFD7C4B4)),
+        color: const Color(0xFFD7E4C8),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: const Color(0xFFC9D4B8)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(label,
               style: const TextStyle(
-                  fontFamily: 'Hoefler Text',
-                  color: Color(0xFF6B5E55),
+                  fontFamily: 'Didot',
+                  color: Color(0xFF5C5346),
                   fontSize: 13)),
           const SizedBox(height: 4),
           Text(value,
               style: const TextStyle(
-                  fontFamily: 'Hoefler Text',
-                  color: Color(0xFFC45C26),
+                  fontFamily: 'Didot',
+                  color: Color(0xFFC23B22),
                   fontSize: 24,
                   fontWeight: FontWeight.w700)),
         ],
@@ -198,10 +198,10 @@ class _NestChip extends StatelessWidget {
   }
 }
 
-class _NestAction extends StatelessWidget {
+class _GroveAction extends StatelessWidget {
   final String label;
   final VoidCallback onPressed;
-  const _NestAction({super.key, required this.label, required this.onPressed});
+  const _GroveAction({super.key, required this.label, required this.onPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -212,17 +212,17 @@ class _NestAction extends StatelessWidget {
         child: ElevatedButton(
           onPressed: onPressed,
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFF2C3338),
-            foregroundColor: const Color(0xFFF7F1EA),
+            backgroundColor: const Color(0xFF2F5D3A),
+            foregroundColor: const Color(0xFFF6EFE4),
             elevation: 0,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(4),
+              borderRadius: BorderRadius.circular(18),
             ),
             padding: const EdgeInsets.symmetric(vertical: 14),
           ),
           child: Text(label,
               style: const TextStyle(
-                  fontFamily: 'Hoefler Text', fontWeight: FontWeight.w700)),
+                  fontFamily: 'Didot', fontWeight: FontWeight.w700)),
         ),
       ),
     );

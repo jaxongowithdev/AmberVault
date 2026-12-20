@@ -1,4 +1,4 @@
-// ClayNest - Rental Constants
+// OrchardBin - Rental Constants
 class RentalConstants {
   static const String statusDraft = 'draft';
   static const String statusConfirmed = 'confirmed';
@@ -35,14 +35,14 @@ class RentalConstants {
   static const String paymentOther = 'other';
 
   static const List<String> defaultCategories = [
-    'Stoneware',
-    'Porcelain',
-    'Earthenware',
-    'Slip',
-    'Grog',
-    'Terracotta',
-    'Raku',
-    'Other Bodies',
+    'Apple',
+    'Pear',
+    'Citrus',
+    'Peach',
+    'Melon',
+    'Berry',
+    'Nut',
+    'Other Fruit',
   ];
 
   static const String dateFormat = 'yyyy-MM-dd';

@@ -1,5 +1,5 @@
 name: user_screen
-description: "ClayNest - Offline clay body book. Track bodies, potters, loans, body fees, and return dates on device. No sign-in and no network."
+description: "OrchardBin - Offline fruit crate book. Track crates, growers, holds, crate fees, and return dates on device. No sign-in and no network."
 version: 1.0.0+1
 
 environment:
