@@ -1,4 +1,4 @@
-// SeamBook - Garment Hem Screen
+// BrassBay - Horn Check-in Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:drift/drift.dart' as drift;
@@ -92,7 +92,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
         );
       }
 
-      // Check if all items returned, update fitting status
+      // Check if all items returned, update ticket status
       final allItems = await database.getRentalItemsByOrderId(widget.rentalOrderId);
       final allReturned = allItems.every((item) => item.returnedQuantity >= item.quantity);
 
@@ -111,7 +111,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Hem saved')),
+          const SnackBar(content: Text('Check-in saved')),
         );
         Navigator.pop(context, true); // Return true to indicate success
       }
@@ -134,7 +134,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Hem Garment'),
+        title: const Text('Check In Horn'),
         actions: [
           if (_isLoading)
             const Center(
@@ -163,7 +163,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
           }
 
           if (!snapshot.hasData || snapshot.data!.isEmpty) {
-            return const Center(child: Text('No garments on this fitting'));
+            return const Center(child: Text('No horns on this ticket'));
           }
 
           final rentalItems = snapshot.data!;
@@ -190,7 +190,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
             child: ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                // Hem Date
+                // Check-in Date
                 Text(
                   'Return Information',
                   style: Theme.of(context).textTheme.titleLarge,
@@ -199,7 +199,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
                 ListTile(
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.calendar_today),
-                  title: const Text('Hem Date'),
+                  title: const Text('Check-in Date'),
                   subtitle: Text(DateFormat('MMM dd, yyyy').format(_returnDate)),
                   trailing: const Icon(Icons.edit),
                   onTap: () async {
@@ -263,7 +263,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
                               const SizedBox(height: 16),
                               Row(
                                 children: [
-                                  const Text('Hem Quantity:'),
+                                  const Text('Check-in Quantity:'),
                                   const Spacer(),
                                   IconButton(
                                     icon: const Icon(Icons.remove),
@@ -281,7 +281,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
                                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                                     decoration: BoxDecoration(
                                       border: Border.all(color: Colors.grey),
-                                      borderRadius: BorderRadius.circular(0),
+                                      borderRadius: BorderRadius.circular(20),
                                     ),
                                     child: Text(
                                       '${returnData.quantity}',
@@ -344,7 +344,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
                   controller: _damageDescriptionController,
                   decoration: const InputDecoration(
                     labelText: 'Damage Description (If any)',
-                    hintText: 'Describe line or hull issues',
+                    hintText: 'Describe dents or valve issues',
                     prefixIcon: Icon(Icons.report_problem),
                   ),
                   maxLines: 2,
@@ -354,7 +354,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
                   controller: _missingAccessoriesController,
                   decoration: const InputDecoration(
                     labelText: 'Missing Accessories (If any)',
-                    hintText: 'List missing fenders or lines',
+                    hintText: 'List missing mutes or slides',
                     prefixIcon: Icon(Icons.inventory),
                   ),
                   maxLines: 2,
@@ -364,7 +364,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
                   controller: _notesController,
                   decoration: const InputDecoration(
                     labelText: 'Additional Notes (Optional)',
-                    hintText: 'Notes about the hem',
+                    hintText: 'Notes about the check-in',
                     prefixIcon: Icon(Icons.note),
                   ),
                   maxLines: 3,
@@ -376,7 +376,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
                   onPressed: _isLoading ? null : _processReturn,
                   child: const Padding(
                     padding: EdgeInsets.all(16),
-                    child: Text('Hem Garment', style: TextStyle(fontSize: 16)),
+                    child: Text('Check In Horn', style: TextStyle(fontSize: 16)),
                   ),
                 ),
                 const SizedBox(height: 16),

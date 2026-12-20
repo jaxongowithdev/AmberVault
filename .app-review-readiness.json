@@ -1,6 +1,6 @@
 {
   "build": "1.0.0 (1)",
-  "checked_on": "2026-12-14",
+  "checked_on": "2026-12-20",
   "enforce": true,
   "checks": {
     "demo_account": "n/a",
@@ -12,10 +12,10 @@
     "iap_reachable_by_reviewer": "n/a"
   },
   "notes": {
-    "demo_account": "No sign-in. First launch loads sample garments, clients, and fittings. Review notes in com.seambook.fittings.json say so.",
+    "demo_account": "No sign-in. First launch loads sample horns, players, and tickets. Review notes in com.brassbay.horns.json say so.",
     "live_backend": "No backend. Records stay in on-device SQLite.",
-    "review_notes": "Review notes name the Shop, Garments, Fittings, and Clients dock and Settings.",
-    "screenshots_match_build": "srcs/SeamBook-shop.png, SeamBook-garments.png, SeamBook-fittings.png, SeamBook-clients.png, and SeamBook-shop.mov were captured from this build on an iPhone simulator with sample garments, fittings, and clients on screen.",
+    "review_notes": "Review notes name the Bench, Horns, Tickets, and Players rail and Settings.",
+    "screenshots_match_build": "srcs/BrassBay-bench.png, BrassBay-horns.png, BrassBay-tickets.png, BrassBay-players.png, and BrassBay-bench.mov were captured from this build on an iPhone simulator with sample horns, tickets, and players on screen.",
     "account_deletion_device_test": "The app does not create a sign-in. Settings includes Clear All Data for records stored on the device.",
     "privacy_labels_match_runtime": "No sign-in, no analytics, no ads, and no network calls. The app uses a system font. The photo library purpose string is absent because the app does not read photos. App privacy nutrition labels must say data is not collected.",
     "iap_reachable_by_reviewer": "The app has no in-app purchases and no subscriptions."

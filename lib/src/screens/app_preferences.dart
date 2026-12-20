@@ -1,4 +1,4 @@
-// SeamBook - Settings Screen
+// BrassBay - Settings Screen
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
@@ -14,7 +14,7 @@ import '../services/demo_data_service.dart';
 import '../services/backup_service.dart';
 
 const String privacyPolicyUrl =
-    'https://freeprivacyone.netdummy.org/SEAMBOOK_privacy.html';
+    'https://freeprivacyone.netdummy.org/BRASSBAY_privacy.html';
 
 class AppPreferences extends ConsumerWidget {
   const AppPreferences({super.key});
@@ -40,12 +40,12 @@ class AppPreferences extends ConsumerWidget {
             ),
             ListTile(
               leading: const Icon(Icons.business),
-              title: const Text('Shop Name'),
+              title: const Text('Bench Name'),
               subtitle: Text(settings.businessName),
               trailing: const Icon(Icons.edit),
               onTap: () => _showEditDialog(
                 context,
-                'Shop Name',
+                'Bench Name',
                 settings.businessName,
                 (value) async {
                   await database.updateSettings(
@@ -61,7 +61,7 @@ class AppPreferences extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.phone),
               title: const Text('Phone'),
-              subtitle: Text(settings.businessPhone ?? 'Not hem'),
+              subtitle: Text(settings.businessPhone ?? 'Not set'),
               trailing: const Icon(Icons.edit),
               onTap: () => _showEditDialog(
                 context,
@@ -81,7 +81,7 @@ class AppPreferences extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.email),
               title: const Text('Email'),
-              subtitle: Text(settings.businessEmail ?? 'Not hem'),
+              subtitle: Text(settings.businessEmail ?? 'Not set'),
               trailing: const Icon(Icons.edit),
               onTap: () => _showEditDialog(
                 context,
@@ -141,7 +141,7 @@ class AppPreferences extends ConsumerWidget {
             ),
             ListTile(
               leading: const Icon(Icons.alarm),
-              title: const Text('Fitting End Reminder'),
+              title: const Text('Ticket End Reminder'),
               subtitle: Text('${settings.defaultReminderDays} day(s) before'),
               trailing: const Icon(Icons.arrow_forward_ios, size: 16),
               onTap: () => _showReminderDialog(context, settings, (days) async {
@@ -266,7 +266,7 @@ class AppPreferences extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.download),
               title: const Text('Export Reports'),
-              subtitle: const Text('Export fitting data as CSV'),
+              subtitle: const Text('Export ticket data as CSV'),
               onTap: () async {
                 try {
                   final rentals = await database.getAllRentalOrders();
@@ -274,7 +274,7 @@ class AppPreferences extends ConsumerWidget {
 
                   // Create CSV content
                   final csv = StringBuffer();
-                  csv.writeln('Fitting Number,Client,Start Date,Hem Date,Status,Amount,Tape');
+                  csv.writeln('Ticket Number,Player,Start Date,Check-in Date,Status,Amount,Valve');
 
                   for (final rental in rentals) {
                     final customer = customers.firstWhere((c) => c.id == rental.customerId);
@@ -296,7 +296,7 @@ class AppPreferences extends ConsumerWidget {
                   final file = File(filePath);
                   await file.writeAsString(csv.toString());
 
-                  await Share.shareXFiles([XFile(filePath)], text: 'Fittings Report');
+                  await Share.shareXFiles([XFile(filePath)], text: 'Tickets Report');
 
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
@@ -323,7 +323,7 @@ class AppPreferences extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.cloud_download),
               title: const Text('Load Demo Data'),
-              subtitle: const Text('Add sample garments, clients, and fittings'),
+              subtitle: const Text('Add sample horns, players, and tickets'),
               onTap: () async {
                 final database = ref.read(databaseProvider);
                 final demoService = DemoDataService(database);
@@ -349,13 +349,13 @@ class AppPreferences extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.delete_sweep, color: Colors.red),
               title: const Text('Clear All Data', style: TextStyle(color: Colors.red)),
-              subtitle: const Text('Delete all garments, clients, and fittings'),
+              subtitle: const Text('Delete all horns, players, and tickets'),
               onTap: () {
                 showDialog(
                   context: context,
                   builder: (context) => AlertDialog(
                     title: const Text('Clear All Data'),
-                    content: const Text('Are you sure? This will delete ALL garments, clients, and fittings. This action cannot be undone.'),
+                    content: const Text('Are you sure? This will delete ALL horns, players, and tickets. This action cannot be undone.'),
                     actions: [
                       TextButton(
                         onPressed: () => Navigator.pop(context),
@@ -407,13 +407,13 @@ class AppPreferences extends ConsumerWidget {
                   title: const Text('Privacy Policy'),
                   content: const SingleChildScrollView(
                     child: Text(
-                      'SeamBook Privacy Policy\n$privacyPolicyUrl\n\n'
+                      'BrassBay Privacy Policy\n$privacyPolicyUrl\n\n'
                       '1. Data Storage:\n'
                       'All your data is stored locally on your device. We do not collect, transmit, or store any data on external servers.\n\n'
                       '2. Offline Operation:\n'
-                      'SeamBook fittings completely offline. No internet connection is required or used.\n\n'
+                      'BrassBay works completely offline. No internet connection is required or used.\n\n'
                       '3. Data Ownership:\n'
-                      'You own all data created in SeamBook. You can export, backup, and delete your data at any time.\n\n'
+                      'You own all data created in BrassBay. You can export, backup, and delete your data at any time.\n\n'
                       '4. No Tracking:\n'
                       'We do not use analytics, tracking, or advertising services.\n\n'
                       '5. Backups:\n'
@@ -423,7 +423,7 @@ class AppPreferences extends ConsumerWidget {
                   actions: [
                     TextButton(
                       onPressed: () => Navigator.pop(context),
-                      child: const Text('Hem'),
+                      child: const Text('Close'),
                     ),
                   ],
                 ),
@@ -442,7 +442,7 @@ class AppPreferences extends ConsumerWidget {
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('SeamBook Support\n', style: TextStyle(fontWeight: FontWeight.bold)),
+                        Text('BrassBay Support\n', style: TextStyle(fontWeight: FontWeight.bold)),
                         Text('Version: 1.0.0\n'),
                         Text('Need help?\n'),
                         Text('• Check the user guide in each section\n'),
@@ -450,21 +450,21 @@ class AppPreferences extends ConsumerWidget {
                         Text('• Backup your data regularly\n'),
                         SizedBox(height: 16),
                         Text('Features:\n', style: TextStyle(fontWeight: FontWeight.bold)),
-                        Text('✓ Garment Management\n'),
-                        Text('✓ Client Management\n'),
-                        Text('✓ Fitting Tracking\n'),
-                        Text('✓ Garment Hem\n'),
-                        Text('✓ Tape Records\n'),
+                        Text('✓ Horn Management\n'),
+                        Text('✓ Player Management\n'),
+                        Text('✓ Ticket Tracking\n'),
+                        Text('✓ Horn Check-in\n'),
+                        Text('✓ Valve Records\n'),
                         Text('✓ Backup & Restore\n'),
                         SizedBox(height: 16),
-                        Text('Thank you for using SeamBook!'),
+                        Text('Thank you for using BrassBay!'),
                       ],
                     ),
                   ),
                   actions: [
                     TextButton(
                       onPressed: () => Navigator.pop(context),
-                      child: const Text('Hem'),
+                      child: const Text('Close'),
                     ),
                   ],
                 ),
@@ -610,7 +610,7 @@ class AppPreferences extends ConsumerWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Fitting Reminder'),
+        title: const Text('Ticket Reminder'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: days.map((day) {

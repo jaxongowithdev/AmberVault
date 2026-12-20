@@ -1,4 +1,4 @@
-// SeamBook - Rental Constants
+// BrassBay - Rental Constants
 class RentalConstants {
   // Rental Status
   static const String statusDraft = 'draft';
@@ -42,14 +42,14 @@ class RentalConstants {
 
   // Default Categories
   static const List<String> defaultCategories = [
-    'Coats',
-    'Trousers',
-    'Shirts',
-    'Jackets',
-    'Vests',
-    'Linens',
-    'Wools',
-    'Other Garments',
+    'Trumpets',
+    'Trombones',
+    'French Horns',
+    'Tubas',
+    'Cornets',
+    'Euphoniums',
+    'Mutes',
+    'Other Horns',
   ];
 
   // Date Formats

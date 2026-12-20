@@ -1,31 +1,31 @@
-// SeamBook - Shop theme
+// BrassBay - Bench theme
 import 'package:flutter/material.dart';
 
 class KitTheme {
-  static const Color moss = Color(0xFF2A2420);
-  static const Color clay = Color(0xFF2F5D8C);
-  static const Color cream = Color(0xFFF4EFE6);
-  static const Color paper = Color(0xFFFFFCF8);
-  static const Color ink = Color(0xFF2A2420);
-  static const Color line = Color(0xFFE4D9CC);
+  static const Color navy = Color(0xFF0B1F3A);
+  static const Color brass = Color(0xFFC9A227);
+  static const Color ivory = Color(0xFFF7F1E3);
+  static const Color paper = Color(0xFFFFFBF2);
+  static const Color ink = Color(0xFF0B1F3A);
+  static const Color line = Color(0xFFD9CBA3);
 
-  static const Color statusAvailable = Color(0xFF3E6B4F);
-  static const Color statusRented = Color(0xFFA15A4A);
+  static const Color statusAvailable = Color(0xFF2F6B4F);
+  static const Color statusRented = Color(0xFFC9A227);
   static const Color statusOverdue = Color(0xFFB42318);
-  static const Color statusMaintenance = Color(0xFF8A8175);
+  static const Color statusMaintenance = Color(0xFF6B7280);
 
   static ThemeData get lightTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
-      scaffoldBackgroundColor: cream,
-      fontFamily: 'Courier',
+      scaffoldBackgroundColor: ivory,
+      fontFamily: 'Georgia',
       colorScheme: const ColorScheme(
         brightness: Brightness.light,
-        primary: moss,
-        onPrimary: Color(0xFFF4EFE6),
-        secondary: clay,
-        onSecondary: Colors.white,
+        primary: navy,
+        onPrimary: ivory,
+        secondary: brass,
+        onSecondary: navy,
         error: Color(0xFFB42318),
         onError: Colors.white,
         surface: paper,
@@ -35,15 +35,14 @@ class KitTheme {
         centerTitle: true,
         elevation: 0,
         scrolledUnderElevation: 0,
-        backgroundColor: paper,
-        foregroundColor: ink,
+        backgroundColor: navy,
+        foregroundColor: ivory,
         surfaceTintColor: Colors.transparent,
         titleTextStyle: TextStyle(
-          fontFamily: 'Courier',
-          fontSize: 16,
+          fontFamily: 'Georgia',
+          fontSize: 20,
           fontWeight: FontWeight.w700,
-          color: ink,
-          letterSpacing: 1.6,
+          color: ivory,
         ),
       ),
       cardTheme: CardThemeData(
@@ -51,25 +50,28 @@ class KitTheme {
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(0)),
+          borderRadius: BorderRadius.all(Radius.circular(4)),
           side: BorderSide(color: line),
         ),
       ),
       dividerTheme: const DividerThemeData(color: line, space: 1),
-      listTileTheme: const ListTileThemeData(iconColor: moss),
+      listTileTheme: const ListTileThemeData(iconColor: navy),
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
-        backgroundColor: clay,
-        foregroundColor: Colors.white,
+        backgroundColor: brass,
+        foregroundColor: navy,
         elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(4)),
+        ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: moss,
-          foregroundColor: const Color(0xFFF4EFE6),
+          backgroundColor: navy,
+          foregroundColor: ivory,
           elevation: 0,
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(0),
+            borderRadius: BorderRadius.circular(4),
           ),
         ),
       ),
@@ -77,11 +79,11 @@ class KitTheme {
         filled: true,
         fillColor: paper,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(0),
+          borderRadius: BorderRadius.circular(4),
           borderSide: const BorderSide(color: line),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(0),
+          borderRadius: BorderRadius.circular(4),
           borderSide: const BorderSide(color: line),
         ),
       ),
@@ -89,36 +91,36 @@ class KitTheme {
   }
 
   static ThemeData get darkTheme {
-    const night = Color(0xFFF4EFE6);
-    const card = Color(0xFF2A3330);
+    const night = Color(0xFF081526);
+    const card = Color(0xFF12243C);
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.dark,
       scaffoldBackgroundColor: night,
-      fontFamily: 'Courier',
+      fontFamily: 'Georgia',
       colorScheme: const ColorScheme(
         brightness: Brightness.dark,
-        primary: Color(0xFF2A2420),
-        onPrimary: Color(0xFF2A2420),
-        secondary: Color(0xFFE4D9CC),
-        onSecondary: Color(0xFF2A2420),
+        primary: Color(0xFFC9A227),
+        onPrimary: Color(0xFF0B1F3A),
+        secondary: Color(0xFFD9CBA3),
+        onSecondary: Color(0xFF0B1F3A),
         error: Color(0xFFFFB4AB),
         onError: Color(0xFF690005),
         surface: card,
-        onSurface: Color(0xFFF4EFE6),
+        onSurface: Color(0xFFF7F1E3),
       ),
       appBarTheme: const AppBarTheme(
-        centerTitle: false,
+        centerTitle: true,
         elevation: 0,
         scrolledUnderElevation: 0,
         backgroundColor: night,
-        foregroundColor: Color(0xFFF4EFE6),
+        foregroundColor: Color(0xFFF7F1E3),
         surfaceTintColor: Colors.transparent,
         titleTextStyle: TextStyle(
-          fontFamily: 'Courier',
-          fontSize: 22,
+          fontFamily: 'Georgia',
+          fontSize: 20,
           fontWeight: FontWeight.w700,
-          color: Color(0xFFF4EFE6),
+          color: Color(0xFFF7F1E3),
         ),
       ),
       cardTheme: const CardThemeData(
@@ -126,24 +128,24 @@ class KitTheme {
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(0)),
+          borderRadius: BorderRadius.all(Radius.circular(4)),
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFF2A2420),
-          foregroundColor: const Color(0xFF2A2420),
+          backgroundColor: const Color(0xFFC9A227),
+          foregroundColor: const Color(0xFF0B1F3A),
           elevation: 0,
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(0),
+            borderRadius: BorderRadius.circular(4),
           ),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(0),
+          borderRadius: BorderRadius.circular(4),
         ),
       ),
     );

@@ -1,4 +1,4 @@
-// SeamBook - Shop dock
+// BrassBay - Bench rail
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -22,20 +22,21 @@ class MainNavigator extends ConsumerWidget {
     ];
 
     return Scaffold(
-      body: Stack(
+      body: Column(
         children: [
-          IndexedStack(
-            index: currentIndex,
-            children: screens,
+          const _BenchRail(),
+          Expanded(
+            child: Stack(
+              children: [
+                IndexedStack(
+                  index: currentIndex,
+                  children: screens,
+                ),
+                const _ShotTour(),
+              ],
+            ),
           ),
-          const _ShotTour(),
         ],
-      ),
-      bottomNavigationBar: _YardDock(
-        currentIndex: currentIndex,
-        onSelected: (index) {
-          ref.read(navigationIndexProvider.notifier).state = index;
-        },
       ),
     );
   }
@@ -69,61 +70,78 @@ class _ShotTourState extends ConsumerState<_ShotTour> {
   Widget build(BuildContext context) => const SizedBox.shrink();
 }
 
-class _YardDock extends StatelessWidget {
-  const _YardDock({
-    required this.currentIndex,
-    required this.onSelected,
-  });
+class _BenchRail extends ConsumerWidget {
+  const _BenchRail();
 
-  final int currentIndex;
-  final ValueChanged<int> onSelected;
-
-  static const _items = <(IconData, IconData, String)>[
-    (Icons.content_cut_outlined, Icons.content_cut, 'Shop'),
-    (Icons.checkroom_outlined, Icons.checkroom, 'Garments'),
-    (Icons.straighten_outlined, Icons.straighten, 'Fittings'),
-    (Icons.person_outline, Icons.person, 'Clients'),
+  static const _items = <(IconData, String)>[
+    (Icons.handyman_outlined, 'Bench'),
+    (Icons.music_note_outlined, 'Horns'),
+    (Icons.confirmation_number_outlined, 'Tickets'),
+    (Icons.groups_outlined, 'Players'),
   ];
 
   @override
-  Widget build(BuildContext context) {
-    return Container(
-      color: const Color(0xFFF4EFE6),
-      padding: const EdgeInsets.fromLTRB(4, 6, 4, 10),
-      child: Row(
-        children: [
-          for (var i = 0; i < _items.length; i++)
-            Expanded(
-              child: InkWell(
-                onTap: () => onSelected(i),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Container(
-                      width: 36,
-                      height: 30,
-                      alignment: Alignment.center,
-                      color: i == currentIndex ? const Color(0xFF2F5D8C) : Colors.transparent,
-                      child: Icon(
-                        i == currentIndex ? _items[i].$2 : _items[i].$1,
-                        size: 18,
-                        color: i == currentIndex ? const Color(0xFFFFFCF8) : const Color(0xFF8A8175),
+  Widget build(BuildContext context, WidgetRef ref) {
+    final currentIndex = ref.watch(navigationIndexProvider);
+    return Material(
+      color: const Color(0xFF0B1F3A),
+      child: SafeArea(
+        bottom: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
+          child: Row(
+            children: [
+              for (var i = 0; i < _items.length; i++)
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 3),
+                    child: InkWell(
+                      onTap: () {
+                        ref.read(navigationIndexProvider.notifier).state = i;
+                      },
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(vertical: 8),
+                        decoration: BoxDecoration(
+                          color: i == currentIndex
+                              ? const Color(0xFFC9A227)
+                              : const Color(0xFF12243C),
+                          border: Border.all(
+                            color: i == currentIndex
+                                ? const Color(0xFFC9A227)
+                                : const Color(0xFF2A4060),
+                          ),
+                        ),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              _items[i].$1,
+                              size: 16,
+                              color: i == currentIndex
+                                  ? const Color(0xFF0B1F3A)
+                                  : const Color(0xFFF7F1E3),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              _items[i].$2,
+                              style: TextStyle(
+                                fontSize: 11,
+                                fontFamily: 'Georgia',
+                                fontWeight: FontWeight.w700,
+                                color: i == currentIndex
+                                    ? const Color(0xFF0B1F3A)
+                                    : const Color(0xFFF7F1E3),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-                    const SizedBox(height: 4),
-                    Text(
-                      _items[i].$3,
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontFamily: 'Courier',
-                        color: i == currentIndex ? const Color(0xFF2F5D8C) : const Color(0xFF8A8175),
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
-              ),
-            ),
-        ],
+            ],
+          ),
+        ),
       ),
     );
   }

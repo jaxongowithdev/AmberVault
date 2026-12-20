@@ -1,4 +1,4 @@
-// SeamBook - Rentals List Screen
+// BrassBay - Rentals List Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -23,7 +23,7 @@ class _RentalListViewState extends ConsumerState<RentalListView> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Fittings'),
+        title: const Text('Tickets'),
         actions: [
           PopupMenuButton<String>(
             icon: const Icon(Icons.filter_list),
@@ -77,7 +77,7 @@ class _RentalListViewState extends ConsumerState<RentalListView> {
             return rental;
           }).toList();
 
-          // Garment by date (newest first)
+          // Horn by date (newest first)
           filtered.sort((a, b) => b.createdAt.compareTo(a.createdAt));
 
           if (filtered.isEmpty) {
@@ -88,11 +88,11 @@ class _RentalListViewState extends ConsumerState<RentalListView> {
                   Icon(Icons.receipt_long_outlined, size: 64, color: Colors.grey[400]),
                   const SizedBox(height: 16),
                   Text(
-                    'No fittings found',
+                    'No tickets found',
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                   const SizedBox(height: 8),
-                  const Text('Open your first fitting'),
+                  const Text('Open your first ticket'),
                 ],
               ),
             );
@@ -200,14 +200,14 @@ class _RentalCard extends ConsumerWidget {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Client: ${customer.name}'),
+                Text('Player: ${customer.name}'),
                 Text('Due: ${dateFormat.format(rental.expectedReturnDate)}'),
-                Text('\$${rental.estimatedRentalCharge.toStringAsFixed(2)} | Tape: \$${rental.totalDeposit.toStringAsFixed(2)}'),
+                Text('\$${rental.estimatedRentalCharge.toStringAsFixed(2)} | Valve: \$${rental.totalDeposit.toStringAsFixed(2)}'),
               ],
             );
           },
           loading: () => const Text('Loading...'),
-          error: (_, __) => const Text('Error loading client'),
+          error: (_, __) => const Text('Error loading player'),
         ),
         trailing: Chip(
           label: Text(

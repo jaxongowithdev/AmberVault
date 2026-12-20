@@ -1,4 +1,4 @@
-// SeamBook - Dashboard Screen
+// BrassBay - Dashboard Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -22,8 +22,8 @@ class BusinessDashboard extends ConsumerWidget {
       appBar: AppBar(
         title: settingsAsync.when(
           data: (settings) => Text(settings.businessName),
-          loading: () => const Text('SeamBook'),
-          error: (_, __) => const Text('SeamBook'),
+          loading: () => const Text('BrassBay'),
+          error: (_, __) => const Text('BrassBay'),
         ),
         actions: [
           IconButton(
@@ -46,40 +46,49 @@ class BusinessDashboard extends ConsumerWidget {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  'ON THE TABLE',
-                  style: TextStyle(
-                    color: Color(0xFF2F5D8C),
-                    fontSize: 12,
-                    letterSpacing: 2.6,
-                    fontFamily: 'Courier',
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: const Color(0xFF0B1F3A),
+                border: Border.all(color: const Color(0xFFC9A227), width: 2),
+              ),
+              child: const Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'ON THE BENCH',
+                    style: TextStyle(
+                      color: Color(0xFFC9A227),
+                      fontSize: 12,
+                      letterSpacing: 2.4,
+                      fontFamily: 'Georgia',
+                    ),
                   ),
-                ),
-                const SizedBox(height: 6),
-                Container(width: 36, height: 2, color: const Color(0xFF2F5D8C)),
-                const SizedBox(height: 8),
-                const Text(
-                  'SeamBook shop',
-                  style: TextStyle(
-                    color: Color(0xFF2A2420),
-                    fontSize: 28,
-                    height: 1.05,
-                    fontWeight: FontWeight.w700,
-                    fontFamily: 'Courier',
+                  SizedBox(height: 8),
+                  Text(
+                    'BrassBay bench',
+                    style: TextStyle(
+                      color: Color(0xFFF7F1E3),
+                      fontSize: 28,
+                      height: 1.05,
+                      fontWeight: FontWeight.w700,
+                      fontFamily: 'Georgia',
+                    ),
                   ),
-                ),
-                const SizedBox(height: 4),
-                const Text(
-                  'Garments, clients, and hems stay on this device.',
-                  style: TextStyle(color: Color(0xFF6E655C), height: 1.3, fontSize: 15, fontFamily: 'Courier'),
-                ),
-              ],
+                  SizedBox(height: 6),
+                  Text(
+                    'Horns, players, and check-ins stay on this device.',
+                    style: TextStyle(
+                      color: Color(0xFFD9CBA3),
+                      height: 1.3,
+                      fontSize: 15,
+                      fontFamily: 'Georgia',
+                    ),
+                  ),
+                ],
+              ),
             ),
-            const SizedBox(height: 12),
-            // Statistics Cards
+            const SizedBox(height: 16),
             equipmentAsync.when(
               data: (equipment) {
                 final totalEquipment = equipment.length;
@@ -90,52 +99,20 @@ class BusinessDashboard extends ConsumerWidget {
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      'Garments on the table',
-                      style: Theme.of(context).textTheme.titleLarge,
-                    ),
+                    Text('Horns on the bench', style: Theme.of(context).textTheme.titleLarge),
                     const SizedBox(height: 8),
-                    Row(
+                    GridView.count(
+                      crossAxisCount: 2,
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      mainAxisSpacing: 8,
+                      crossAxisSpacing: 8,
+                      childAspectRatio: 1.7,
                       children: [
-                        Expanded(
-                          child: _StatCard(
-                            title: 'Total',
-                            value: '$totalEquipment',
-                            icon: Icons.inventory_2,
-                            color: const Color(0xFF2F5D8C),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: _StatCard(
-                            title: 'Available',
-                            value: '$availableCount',
-                            icon: Icons.check_circle,
-                            color: const Color(0xFF3E6B4F),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 8),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: _StatCard(
-                            title: 'Pinned',
-                            value: '$rentedCount',
-                            icon: Icons.shopping_bag,
-                            color: const Color(0xFF2F5D8C),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: _StatCard(
-                            title: 'Alter',
-                            value: '$maintenanceCount',
-                            icon: Icons.build,
-                            color: const Color(0xFF8A8175),
-                          ),
-                        ),
+                        _StatTile(title: 'Total', value: '$totalEquipment', color: const Color(0xFF0B1F3A)),
+                        _StatTile(title: 'Ready', value: '$availableCount', color: const Color(0xFF2F6B4F)),
+                        _StatTile(title: 'Out', value: '$rentedCount', color: const Color(0xFFC9A227)),
+                        _StatTile(title: 'Rest', value: '$maintenanceCount', color: const Color(0xFF6B7280)),
                       ],
                     ),
                   ],
@@ -144,7 +121,7 @@ class BusinessDashboard extends ConsumerWidget {
               loading: () => const Center(child: CircularProgressIndicator()),
               error: (error, _) => Center(child: Text('Error: $error')),
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: 16),
             rentalsAsync.when(
               data: (rentals) {
                 final activeRentals = rentals.where((r) => r.status == RentalConstants.statusActive).length;
@@ -164,107 +141,51 @@ class BusinessDashboard extends ConsumerWidget {
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      'Open fittings',
-                      style: Theme.of(context).textTheme.titleLarge,
-                    ),
+                    Text('Open tickets', style: Theme.of(context).textTheme.titleLarge),
                     const SizedBox(height: 8),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: _StatCard(
-                            title: 'Active',
-                            value: '$activeRentals',
-                            icon: Icons.pending_actions,
-                            color: const Color(0xFF2F5D8C),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: _StatCard(
-                            title: 'Due Today',
-                            value: '$todayReturns',
-                            icon: Icons.today,
-                            color: const Color(0xFF2F5D8C),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 8),
-                    _StatCard(
-                      title: 'Overdue',
-                      value: '$overdueRentals',
-                      icon: Icons.warning,
-                      color: const Color(0xFFA15A4A),
-                    ),
+                    _StatRow(title: 'Active', value: '$activeRentals'),
+                    _StatRow(title: 'Due Today', value: '$todayReturns'),
+                    _StatRow(title: 'Overdue', value: '$overdueRentals'),
                   ],
                 );
               },
               loading: () => const Center(child: CircularProgressIndicator()),
               error: (error, _) => Center(child: Text('Error: $error')),
             ),
-            const SizedBox(height: 14),
-            // Shop tasks
-            Text(
-              'Shop tasks',
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
+            const SizedBox(height: 16),
+            Text('Bench tasks', style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: 8),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                _QuickActionButton(
-                  key: const ValueKey('add_equipment_button'),
-                  label: 'Add Garment',
-                  icon: Icons.add_box,
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => const EquipmentFormScreen(),
-                      ),
-                    );
-                  },
-                ),
-                _QuickActionButton(
-                  key: const ValueKey('create_rental_button'),
-                  label: 'Open Fitting',
-                  icon: Icons.receipt,
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => const CreateRentalScreen(),
-                      ),
-                    );
-                  },
-                ),
-                _QuickActionButton(
-                  key: const ValueKey('add_customer_button'),
-                  label: 'Add Client',
-                  icon: Icons.person_add,
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => const CustomerFormScreen(),
-                      ),
-                    );
-                  },
-                ),
-                _QuickActionButton(
-                  key: const ValueKey('process_return_button'),
-                  label: 'Hem Garment',
-                  icon: Icons.assignment_return,
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (_) => const RentalListView()),
-                    );
-                  },
-                ),
-              ],
+            _TaskButton(
+              key: const ValueKey('add_equipment_button'),
+              label: 'Add Horn',
+              icon: Icons.add,
+              onPressed: () {
+                Navigator.push(context, MaterialPageRoute(builder: (_) => const EquipmentFormScreen()));
+              },
+            ),
+            _TaskButton(
+              key: const ValueKey('create_rental_button'),
+              label: 'Open Ticket',
+              icon: Icons.confirmation_number_outlined,
+              onPressed: () {
+                Navigator.push(context, MaterialPageRoute(builder: (_) => const CreateRentalScreen()));
+              },
+            ),
+            _TaskButton(
+              key: const ValueKey('add_customer_button'),
+              label: 'Add Player',
+              icon: Icons.person_add_alt,
+              onPressed: () {
+                Navigator.push(context, MaterialPageRoute(builder: (_) => const CustomerFormScreen()));
+              },
+            ),
+            _TaskButton(
+              key: const ValueKey('process_return_button'),
+              label: 'Check In Horn',
+              icon: Icons.assignment_turned_in_outlined,
+              onPressed: () {
+                Navigator.push(context, MaterialPageRoute(builder: (_) => const RentalListView()));
+              },
             ),
           ],
         ),
@@ -273,63 +194,68 @@ class BusinessDashboard extends ConsumerWidget {
   }
 }
 
-class _StatCard extends StatelessWidget {
+class _StatTile extends StatelessWidget {
   final String title;
   final String value;
-  final IconData icon;
   final Color color;
 
-  const _StatCard({
+  const _StatTile({
     required this.title,
     required this.value,
-    required this.icon,
     required this.color,
   });
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
+      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        border: Border.all(color: const Color(0xFF2F5D8C)),
+        color: color,
+        border: Border.all(color: const Color(0xFFD9CBA3)),
       ),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, color: color, size: 14),
-          const SizedBox(height: 4),
-          Text(
-            value,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontFamily: 'Courier',
-              fontSize: 26,
-              height: 1,
-              color: Color(0xFF2A2420),
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            title,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontFamily: 'Courier',
-              fontSize: 11,
-              color: Color(0xFF2F5D8C),
-            ),
-          ),
+          Text(title, style: const TextStyle(color: Color(0xFFF7F1E3), fontFamily: 'Georgia', fontSize: 13)),
+          const Spacer(),
+          Text(value, style: const TextStyle(color: Color(0xFFF7F1E3), fontFamily: 'Georgia', fontSize: 28, height: 1)),
         ],
       ),
     );
   }
 }
 
-class _QuickActionButton extends StatelessWidget {
+class _StatRow extends StatelessWidget {
+  final String title;
+  final String value;
+
+  const _StatRow({required this.title, required this.value});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFFFBF2),
+        border: Border.all(color: const Color(0xFFD9CBA3)),
+      ),
+      child: Row(
+        children: [
+          Expanded(child: Text(title, style: const TextStyle(fontFamily: 'Georgia', fontSize: 16))),
+          Text(value, style: const TextStyle(fontFamily: 'Georgia', fontSize: 22, fontWeight: FontWeight.w700)),
+        ],
+      ),
+    );
+  }
+}
+
+class _TaskButton extends StatelessWidget {
   final String label;
   final IconData icon;
   final VoidCallback onPressed;
 
-  const _QuickActionButton({
+  const _TaskButton({
     super.key,
     required this.label,
     required this.icon,
@@ -338,31 +264,19 @@ class _QuickActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: (MediaQuery.of(context).size.width - 52) / 2,
-      child: InkWell(
-        onTap: onPressed,
-        child: Container(
-          padding: const EdgeInsets.fromLTRB(10, 10, 8, 10),
-          decoration: const BoxDecoration(
-            color: Color(0xFFFFFCF8),
-            border: Border(left: BorderSide(color: Color(0xFF2F5D8C), width: 3)),
-          ),
-          child: Row(
-            children: [
-              Icon(icon, size: 16, color: const Color(0xFF2F5D8C)),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  label,
-                  style: const TextStyle(
-                    fontFamily: 'Courier',
-                    fontSize: 13,
-                    color: Color(0xFF2A2420),
-                  ),
-                ),
-              ),
-            ],
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: SizedBox(
+        width: double.infinity,
+        child: OutlinedButton.icon(
+          onPressed: onPressed,
+          icon: Icon(icon, size: 18),
+          label: Align(alignment: Alignment.centerLeft, child: Text(label)),
+          style: OutlinedButton.styleFrom(
+            foregroundColor: const Color(0xFF0B1F3A),
+            side: const BorderSide(color: Color(0xFF0B1F3A)),
+            padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
+            shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
           ),
         ),
       ),

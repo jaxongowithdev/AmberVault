@@ -1,5 +1,5 @@
 name: user_screen
-description: "SeamBook - Offline tailor shop book. Track garments, clients, fittings, tape, and hems on device. No sign-in and no network."
+description: "BrassBay - Offline brass bench book. Track horns, players, tickets, valves, and check-ins on device. No sign-in and no network."
 version: 1.0.0+1
 
 environment:
