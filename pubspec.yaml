@@ -1,5 +1,5 @@
 name: user_screen
-description: "FlintMill - Offline millhouse stone book. Track stones, millers, grinds, stone fees, and return dates on device. No sign-in and no network."
+description: "AmberVault - Offline vault amber book. Track ambers, keepers, loans, amber fees, and return dates on device. No sign-in and no network."
 version: 1.0.0+1
 
 environment:

@@ -1,4 +1,4 @@
-// FlintMill - Rental Constants
+// AmberVault - Rental Constants
 class RentalConstants {
   static const String statusDraft = 'draft';
   static const String statusConfirmed = 'confirmed';
@@ -35,14 +35,14 @@ class RentalConstants {
   static const String paymentOther = 'other';
 
   static const List<String> defaultCategories = [
-    'Flint',
-    'Quartz',
-    'Granite',
-    'Basalt',
-    'Sandstone',
-    'Slate',
-    'Chert',
-    'Other Stones',
+    'Honey',
+    'Cognac',
+    'Cherry',
+    'Lemon',
+    'Moss',
+    'Resin',
+    'Fossil',
+    'Other Ambers',
   ];
 
   static const String dateFormat = 'yyyy-MM-dd';

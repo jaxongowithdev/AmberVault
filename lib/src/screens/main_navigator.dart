@@ -1,4 +1,4 @@
-// FlintMill - Millhouse tabs
+// AmberVault - Vault tabs
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -19,39 +19,63 @@ class MainNavigator extends ConsumerWidget {
       const RentalListView(),
       const CustomerDirectory(),
     ];
+    const labels = ['Vault', 'Ambers', 'Loans', 'Keepers'];
 
     return Scaffold(
-      body: Stack(
+      body: Column(
         children: [
-          IndexedStack(index: currentIndex, children: screens),
-          const _ShotTour(),
-        ],
-      ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: currentIndex,
-        onDestinationSelected: (index) {
-          ref.read(navigationIndexProvider.notifier).state = index;
-        },
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.cottage_outlined),
-            selectedIcon: Icon(Icons.cottage),
-            label: 'Millhouse',
+          SafeArea(
+            bottom: false,
+            child: Container(
+              color: const Color(0xFF143D2C),
+              padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
+              child: Row(
+                children: [
+                  for (var i = 0; i < labels.length; i++)
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 3),
+                        child: Material(
+                          color: currentIndex == i
+                              ? const Color(0xFFE0A106)
+                              : const Color(0xFF1E5340),
+                          borderRadius: BorderRadius.circular(20),
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(20),
+                            onTap: () {
+                              ref.read(navigationIndexProvider.notifier).state =
+                                  i;
+                            },
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 8),
+                              child: Text(
+                                labels[i],
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontFamily: 'Optima',
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
+                                  color: currentIndex == i
+                                      ? const Color(0xFF143D2C)
+                                      : const Color(0xFFF7F1E1),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
           ),
-          NavigationDestination(
-            icon: Icon(Icons.landscape_outlined),
-            selectedIcon: Icon(Icons.landscape),
-            label: 'Stones',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.autorenew),
-            selectedIcon: Icon(Icons.sync),
-            label: 'Grinds',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.groups_outlined),
-            selectedIcon: Icon(Icons.groups),
-            label: 'Millers',
+          Expanded(
+            child: Stack(
+              children: [
+                IndexedStack(index: currentIndex, children: screens),
+                const _ShotTour(),
+              ],
+            ),
           ),
         ],
       ),

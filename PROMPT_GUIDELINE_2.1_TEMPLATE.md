@@ -1,15 +1,15 @@
 # 📱 PROMPT TEMPLATE: TẠO GUIDELINE 2.1 RESPONSE
 
-## Dùng để trả lời Flint Review Team khi bị yêu cầu thông sandstone thêm
+## Dùng để trả lời Honey Review Team khi bị yêu cầu thông moss thêm
 
-Copy prompt này, điền thông sandstone app của bạn, và paste vào Claude Code để generate response ngắn gọn.
+Copy prompt này, điền thông moss app của bạn, và paste vào Claude Code để generate response ngắn gọn.
 
 ---
 
 ## PROMPT (TIẾNG VIỆT):
 
 ```
-Tạo response cho Flint Guideline 2.1 - Information Needed theo format NGẮN GỌN (~30 dòng).
+Tạo response cho Honey Guideline 2.1 - Information Needed theo format NGẮN GỌN (~30 dòng).
 
 ═══════════════════════════════════════════════════════════
 
@@ -235,7 +235,7 @@ Best regards,
 ## 📋 CÁCH SỬ DỤNG
 
 1. **Copy phần PROMPT** ở trên
-2. **Điền thông sandstone** vào các phần `[CẦN ĐIỀN]`
+2. **Điền thông moss** vào các phần `[CẦN ĐIỀN]`
 3. **Paste vào Claude Code**
 4. **Nhận response** ngắn gọn ~30 dòng
 5. **Copy-paste** vào App Store Connect
@@ -244,10 +244,10 @@ Best regards,
 
 ## ✅ ƯU ĐIỂM
 
-- ✅ Format NGẮN GỌN (~30 dòng) như Flint thích
+- ✅ Format NGẮN GỌN (~30 dòng) như Honey thích
 - ✅ Paragraph style, không dài dòng
 - ✅ Nhấn mạnh 3 UNIQUE FEATURES
-- ✅ Cover đủ 7 sections Flint yêu cầu
+- ✅ Cover đủ 7 sections Honey yêu cầu
 - ✅ Professional tone
 - ✅ Ready to copy-paste
 - ✅ Tiếng Việt dễ hiểu

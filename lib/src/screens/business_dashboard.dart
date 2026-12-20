@@ -1,4 +1,4 @@
-// FlintMill - Dashboard Screen
+// AmberVault - Dashboard Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -22,8 +22,8 @@ class BusinessDashboard extends ConsumerWidget {
       appBar: AppBar(
         title: settingsAsync.when(
           data: (settings) => Text(settings.businessName),
-          loading: () => const Text('FlintMill'),
-          error: (_, __) => const Text('FlintMill'),
+          loading: () => const Text('AmberVault'),
+          error: (_, __) => const Text('AmberVault'),
         ),
         actions: [
           IconButton(
@@ -44,45 +44,33 @@ class BusinessDashboard extends ConsumerWidget {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 18, 16, 24),
           children: [
-            Container(
-              padding: const EdgeInsets.all(18),
-              decoration: BoxDecoration(
-                color: const Color(0xFF5C5346),
-                borderRadius: BorderRadius.circular(22),
+            const Text(
+              'AMBER VAULT',
+              style: TextStyle(
+                fontFamily: 'Optima',
+                letterSpacing: 2.2,
+                fontSize: 12,
+                color: Color(0xFFE0A106),
               ),
-              child: const Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'FLINT MILLHOUSE',
-                    style: TextStyle(
-                      fontFamily: 'Gill Sans',
-                      letterSpacing: 1.6,
-                      fontSize: 12,
-                      color: Color(0xFFC4A35A),
-                    ),
-                  ),
-                  SizedBox(height: 8),
-                  Text(
-                    'Stones turning today',
-                    style: TextStyle(
-                      fontFamily: 'Gill Sans',
-                      fontSize: 28,
-                      fontWeight: FontWeight.w700,
-                      color: Color(0xFFF6F3EC),
-                      height: 1.05,
-                    ),
-                  ),
-                  SizedBox(height: 6),
-                  Text(
-                    'Stones, millers, and returns stay on this device.',
-                    style: TextStyle(
-                      fontFamily: 'Gill Sans',
-                      fontSize: 15,
-                      color: Color(0xFFD9D2C5),
-                    ),
-                  ),
-                ],
+            ),
+            const SizedBox(height: 6),
+            const Text(
+              'Pieces in the case',
+              style: TextStyle(
+                fontFamily: 'Optima',
+                fontSize: 30,
+                fontWeight: FontWeight.w700,
+                color: Color(0xFF143D2C),
+                height: 1.05,
+              ),
+            ),
+            const SizedBox(height: 6),
+            const Text(
+              'Ambers, keepers, and returns stay on this device.',
+              style: TextStyle(
+                fontFamily: 'Optima',
+                fontSize: 15,
+                color: Color(0xFF5C6B5E),
               ),
             ),
             const SizedBox(height: 16),
@@ -93,32 +81,25 @@ class BusinessDashboard extends ConsumerWidget {
                     .where(
                         (e) => e.status == RentalConstants.equipmentAvailable)
                     .length;
-                final grinding = equipment
+                final loaned = equipment
                     .where((e) => e.status == RentalConstants.equipmentRented)
                     .length;
                 final rest = equipment
                     .where(
                         (e) => e.status == RentalConstants.equipmentMaintenance)
                     .length;
-                return GridView.count(
-                  crossAxisCount: 2,
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  mainAxisSpacing: 10,
-                  crossAxisSpacing: 10,
-                  childAspectRatio: 1.7,
+                return Column(
                   children: [
-                    _MillTile(label: 'Stones', value: '$total'),
-                    _MillTile(label: 'Ready', value: '$ready'),
-                    _MillTile(label: 'Grinding', value: '$grinding'),
-                    _MillTile(label: 'Resting', value: '$rest'),
+                    _VaultRow(label: 'Ambers', value: '$total'),
+                    _VaultRow(label: 'Ready', value: '$ready'),
+                    _VaultRow(label: 'On loan', value: '$loaned'),
+                    _VaultRow(label: 'Resting', value: '$rest'),
                   ],
                 );
               },
               loading: () => const Center(child: CircularProgressIndicator()),
               error: (error, _) => Center(child: Text('Error: $error')),
             ),
-            const SizedBox(height: 10),
             rentalsAsync.when(
               data: (rentals) {
                 final active = rentals
@@ -128,47 +109,44 @@ class BusinessDashboard extends ConsumerWidget {
                   if (r.status != RentalConstants.statusActive) return false;
                   return r.expectedReturnDate.isBefore(DateTime.now());
                 }).length;
-                return Row(
+                return Column(
                   children: [
-                    Expanded(
-                        child: _MillTile(label: 'Open grinds', value: '$active')),
-                    const SizedBox(width: 10),
-                    Expanded(
-                        child: _MillTile(label: 'Overdue', value: '$overdue')),
+                    _VaultRow(label: 'Open loans', value: '$active'),
+                    _VaultRow(label: 'Overdue', value: '$overdue'),
                   ],
                 );
               },
               loading: () => const SizedBox.shrink(),
               error: (error, _) => Text('Error: $error'),
             ),
-            const SizedBox(height: 18),
-            _MillAction(
+            const SizedBox(height: 16),
+            _VaultAction(
               key: const ValueKey('add_equipment_button'),
-              label: 'Add Stone',
+              label: 'Add Amber',
               onPressed: () => Navigator.push(
                   context,
                   MaterialPageRoute(
                       builder: (_) => const EquipmentFormScreen())),
             ),
-            _MillAction(
+            _VaultAction(
               key: const ValueKey('create_rental_button'),
-              label: 'Open Grind',
+              label: 'Open Loan',
               onPressed: () => Navigator.push(
                   context,
                   MaterialPageRoute(
                       builder: (_) => const CreateRentalScreen())),
             ),
-            _MillAction(
+            _VaultAction(
               key: const ValueKey('add_customer_button'),
-              label: 'Add Miller',
+              label: 'Add Keeper',
               onPressed: () => Navigator.push(
                   context,
                   MaterialPageRoute(
                       builder: (_) => const CustomerFormScreen())),
             ),
-            _MillAction(
+            _VaultAction(
               key: const ValueKey('process_return_button'),
-              label: 'Return Stone',
+              label: 'Return Amber',
               onPressed: () => Navigator.push(context,
                   MaterialPageRoute(builder: (_) => const RentalListView())),
             ),
@@ -179,35 +157,39 @@ class BusinessDashboard extends ConsumerWidget {
   }
 }
 
-class _MillTile extends StatelessWidget {
+class _VaultRow extends StatelessWidget {
   final String label;
   final String value;
-  const _MillTile({required this.label, required this.value});
+  const _VaultRow({required this.label, required this.value});
 
   @override
   Widget build(BuildContext context) {
     return Container(
+      margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-      decoration: BoxDecoration(
-        color: const Color(0xFFE7E1D6),
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFC9C0B2)),
+      decoration: const BoxDecoration(
+        color: Color(0xFFF7F1E1),
+        border: Border(
+          left: BorderSide(color: Color(0xFFE0A106), width: 5),
+          top: BorderSide(color: Color(0xFFD9CBA8)),
+          right: BorderSide(color: Color(0xFFD9CBA8)),
+          bottom: BorderSide(color: Color(0xFFD9CBA8)),
+        ),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.center,
+      child: Row(
         children: [
-          Text(label,
-              style: const TextStyle(
-                  fontFamily: 'Gill Sans',
-                  color: Color(0xFF5C5346),
-                  fontSize: 13)),
-          const SizedBox(height: 4),
+          Expanded(
+            child: Text(label,
+                style: const TextStyle(
+                    fontFamily: 'Optima',
+                    color: Color(0xFF143D2C),
+                    fontSize: 16)),
+          ),
           Text(value,
               style: const TextStyle(
-                  fontFamily: 'Gill Sans',
-                  color: Color(0xFF2A2723),
-                  fontSize: 24,
+                  fontFamily: 'Optima',
+                  color: Color(0xFF143D2C),
+                  fontSize: 22,
                   fontWeight: FontWeight.w700)),
         ],
       ),
@@ -215,10 +197,10 @@ class _MillTile extends StatelessWidget {
   }
 }
 
-class _MillAction extends StatelessWidget {
+class _VaultAction extends StatelessWidget {
   final String label;
   final VoidCallback onPressed;
-  const _MillAction({super.key, required this.label, required this.onPressed});
+  const _VaultAction({super.key, required this.label, required this.onPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -229,17 +211,17 @@ class _MillAction extends StatelessWidget {
         child: ElevatedButton(
           onPressed: onPressed,
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFFC4A35A),
-            foregroundColor: const Color(0xFF2A2723),
+            backgroundColor: const Color(0xFF143D2C),
+            foregroundColor: const Color(0xFFF7F1E1),
             elevation: 0,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(2),
             ),
             padding: const EdgeInsets.symmetric(vertical: 14),
           ),
           child: Text(label,
               style: const TextStyle(
-                  fontFamily: 'Gill Sans', fontWeight: FontWeight.w700)),
+                  fontFamily: 'Optima', fontWeight: FontWeight.w700)),
         ),
       ),
     );
