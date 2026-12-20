@@ -1,4 +1,4 @@
-// ReedHarbor - Rental Constants
+// LoomYard - Rental Constants
 class RentalConstants {
   static const String statusDraft = 'draft';
   static const String statusConfirmed = 'confirmed';
@@ -35,14 +35,14 @@ class RentalConstants {
   static const String paymentOther = 'other';
 
   static const List<String> defaultCategories = [
-    'Dinghies',
-    'Skiffs',
-    'Kayaks',
-    'Pontoons',
-    'Sailboats',
-    'Empty Slips',
-    'Moorings',
-    'Other Slips',
+    'Floor Looms',
+    'Table Looms',
+    'Tapestry',
+    'Rigid Heddle',
+    'Inkle',
+    'Empty Beams',
+    'Warps',
+    'Other Looms',
   ];
 
   static const String dateFormat = 'yyyy-MM-dd';

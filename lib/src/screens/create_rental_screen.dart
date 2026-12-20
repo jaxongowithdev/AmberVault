@@ -1,4 +1,4 @@
-// ReedHarbor - Open Booking Screen
+// LoomYard - Open Loan Screen
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -62,13 +62,13 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
     if (!_formKey.currentState!.validate()) return;
     if (_selectedCustomerId == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please select a skipper')),
+        const SnackBar(content: Text('Please select a weaver')),
       );
       return;
     }
     if (_items.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please add at least one slip')),
+        const SnackBar(content: Text('Please add at least one loom')),
       );
       return;
     }
@@ -138,7 +138,7 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Open Booking'),
+        title: const Text('Open Loan'),
         actions: [
           if (_isLoading)
             const Center(
@@ -166,20 +166,20 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
           children: [
             // Customer Selection
             Text(
-              'Skipper',
+              'Weaver',
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 8),
             customersAsync.when(
               data: (customers) {
                 if (customers.isEmpty) {
-                  return const Text('No skippers found. Add a skipper first.');
+                  return const Text('No weavers found. Add a weaver first.');
                 }
                 return DropdownButtonFormField<int>(
                   key: const ValueKey('customer_dropdown'),
                   value: _selectedCustomerId,
                   decoration: const InputDecoration(
-                    labelText: 'Select Skipper *',
+                    labelText: 'Select Weaver *',
                     prefixIcon: Icon(Icons.person),
                   ),
                   items: customers.map((customer) {
@@ -192,19 +192,19 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
                     setState(() => _selectedCustomerId = value);
                   },
                   validator: (value) {
-                    if (value == null) return 'Please select a skipper';
+                    if (value == null) return 'Please select a weaver';
                     return null;
                   },
                 );
               },
               loading: () => const LinearProgressIndicator(),
-              error: (_, __) => const Text('Error loading skippers'),
+              error: (_, __) => const Text('Error loading weavers'),
             ),
             const SizedBox(height: 24),
 
             // Rental Period
             Text(
-              'Booking Period',
+              'Loan Period',
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 8),
@@ -251,7 +251,7 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'Slips',
+                  'Looms',
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 TextButton.icon(
@@ -271,7 +271,7 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: const Center(
-                  child: Text('No slips added yet'),
+                  child: Text('No looms added yet'),
                 ),
               )
             else
@@ -306,7 +306,7 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
             ),
             const SizedBox(height: 16),
             _SummaryRow(
-              label: 'Booking Fee',
+              label: 'Loan Fee',
               value: '\$${_totalRentalCharge.toStringAsFixed(2)}',
             ),
             const SizedBox(height: 8),
@@ -321,7 +321,7 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
             ),
             const SizedBox(height: 8),
             _SummaryRow(
-              label: 'Moorings',
+              label: 'Warps',
               value: '\$${_totalDeposit.toStringAsFixed(2)}',
               isBold: true,
             ),
@@ -339,7 +339,7 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
               controller: _notesController,
               decoration: const InputDecoration(
                 labelText: 'Notes (Optional)',
-                hintText: 'Notes about this booking',
+                hintText: 'Notes about this loan',
               ),
               maxLines: 3,
             ),
@@ -350,7 +350,7 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
               onPressed: _isLoading ? null : _saveRental,
               child: const Padding(
                 padding: EdgeInsets.all(16),
-                child: Text('Open Booking', style: TextStyle(fontSize: 16)),
+                child: Text('Open Loan', style: TextStyle(fontSize: 16)),
               ),
             ),
           ],
@@ -367,13 +367,13 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setDialogState) => AlertDialog(
-          title: const Text('Add Slip'),
+          title: const Text('Add Loom'),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               DropdownButtonFormField<int>(
                 value: selectedEquipmentId,
-                decoration: const InputDecoration(labelText: 'Slips'),
+                decoration: const InputDecoration(labelText: 'Looms'),
                 items: equipment
                     .where((e) => e.status == RentalConstants.equipmentAvailable)
                     .map((e) {

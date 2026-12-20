@@ -1,4 +1,4 @@
-// ReedHarbor - Dock tabs
+// LoomYard - Floor tabs
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -19,50 +19,68 @@ class MainNavigator extends ConsumerWidget {
       const RentalListView(),
       const CustomerDirectory(),
     ];
+    const labels = ['Floor', 'Looms', 'Loans', 'Weavers'];
 
     return Scaffold(
-      body: Stack(
+      body: Column(
         children: [
-          IndexedStack(index: currentIndex, children: screens),
-          const _ShotTour(),
-        ],
-      ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: currentIndex,
-        backgroundColor: const Color(0xFF0B1F3A),
-        indicatorColor: const Color(0xFF1F6F8B),
-        labelTextStyle: WidgetStateProperty.resolveWith((states) {
-          final selected = states.contains(WidgetState.selected);
-          return TextStyle(
-            fontFamily: 'Gill Sans',
-            fontSize: 12,
-            fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-            color: selected ? const Color(0xFFF3E6C8) : const Color(0xFF7FDBDA),
-          );
-        }),
-        onDestinationSelected: (index) {
-          ref.read(navigationIndexProvider.notifier).state = index;
-        },
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.anchor_outlined, color: Color(0xFF7FDBDA)),
-            selectedIcon: Icon(Icons.anchor, color: Color(0xFFF3E6C8)),
-            label: 'Dock',
+          Material(
+            color: const Color(0xFFF4EFE4),
+            child: SafeArea(
+              bottom: false,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+                child: Row(
+                  children: [
+                    for (var i = 0; i < labels.length; i++)
+                      Expanded(
+                        child: InkWell(
+                          onTap: () {
+                            ref.read(navigationIndexProvider.notifier).state =
+                                i;
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.only(bottom: 8),
+                            child: Column(
+                              children: [
+                                Text(
+                                  labels[i],
+                                  style: TextStyle(
+                                    fontFamily: 'Georgia',
+                                    fontSize: 15,
+                                    fontWeight: i == currentIndex
+                                        ? FontWeight.w700
+                                        : FontWeight.w500,
+                                    color: i == currentIndex
+                                        ? const Color(0xFF2C2150)
+                                        : const Color(0xFF6B3FA0),
+                                  ),
+                                ),
+                                const SizedBox(height: 6),
+                                Container(
+                                  height: 3,
+                                  color: i == currentIndex
+                                      ? const Color(0xFF6B3FA0)
+                                      : Colors.transparent,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
           ),
-          NavigationDestination(
-            icon: Icon(Icons.sailing_outlined, color: Color(0xFF7FDBDA)),
-            selectedIcon: Icon(Icons.sailing, color: Color(0xFFF3E6C8)),
-            label: 'Slips',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.event_note_outlined, color: Color(0xFF7FDBDA)),
-            selectedIcon: Icon(Icons.event_note, color: Color(0xFFF3E6C8)),
-            label: 'Bookings',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.badge_outlined, color: Color(0xFF7FDBDA)),
-            selectedIcon: Icon(Icons.badge, color: Color(0xFFF3E6C8)),
-            label: 'Skippers',
+          const Divider(height: 1, color: Color(0xFFDDD2C0)),
+          Expanded(
+            child: Stack(
+              children: [
+                IndexedStack(index: currentIndex, children: screens),
+                const _ShotTour(),
+              ],
+            ),
           ),
         ],
       ),

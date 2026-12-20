@@ -1,4 +1,4 @@
-package com.reedharbor.slips
+package com.loomyard.looms
 
 import io.flutter.embedding.android.FlutterActivity
 
