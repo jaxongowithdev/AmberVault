@@ -1,4 +1,4 @@
-// FernCrate - Dashboard Screen
+// CaskLane - Dashboard Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -22,8 +22,8 @@ class BusinessDashboard extends ConsumerWidget {
       appBar: AppBar(
         title: settingsAsync.when(
           data: (settings) => Text(settings.businessName),
-          loading: () => const Text('FernCrate'),
-          error: (_, __) => const Text('FernCrate'),
+          loading: () => const Text('CaskLane'),
+          error: (_, __) => const Text('CaskLane'),
         ),
         actions: [
           IconButton(
@@ -45,41 +45,43 @@ class BusinessDashboard extends ConsumerWidget {
           padding: const EdgeInsets.all(16),
           children: [
             Container(
-              padding: const EdgeInsets.all(18),
-              decoration: BoxDecoration(
-                color: const Color(0xFF1B4332),
-                borderRadius: BorderRadius.circular(22),
+              padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
+              decoration: const BoxDecoration(
+                color: Color(0xFF5C3317),
+                border: Border(
+                  left: BorderSide(color: Color(0xFFC47B2B), width: 8),
+                ),
               ),
               child: const Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'FERNCRATE SHED',
+                    'CASKLANE YARD',
                     style: TextStyle(
-                      fontFamily: 'Avenir Next',
-                      letterSpacing: 1.8,
+                      fontFamily: 'Palatino',
+                      letterSpacing: 2.2,
                       fontSize: 12,
-                      color: Color(0xFF95D5B2),
+                      color: Color(0xFFC47B2B),
                     ),
                   ),
                   SizedBox(height: 8),
                   Text(
-                    'Plants in the crates',
+                    'Casks on the racks',
                     style: TextStyle(
-                      fontFamily: 'Avenir Next',
+                      fontFamily: 'Palatino',
                       fontSize: 28,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFFF4F1E8),
+                      color: Color(0xFFF6EBD8),
                       height: 1.05,
                     ),
                   ),
                   SizedBox(height: 6),
                   Text(
-                    'Plants, growers, and returns stay on this device.',
+                    'Casks, cellars, and returns stay on this device.',
                     style: TextStyle(
-                        fontFamily: 'Avenir Next',
+                        fontFamily: 'Palatino',
                         fontSize: 15,
-                        color: Color(0xFFD8E2D0)),
+                        color: Color(0xFFE2D0B4)),
                   ),
                 ],
               ),
@@ -99,21 +101,19 @@ class BusinessDashboard extends ConsumerWidget {
                     .where(
                         (e) => e.status == RentalConstants.equipmentMaintenance)
                     .length;
-                return Wrap(
-                  spacing: 10,
-                  runSpacing: 10,
+                return Column(
                   children: [
-                    _CrateChip(label: 'Plants', value: '$total'),
-                    _CrateChip(label: 'Ready', value: '$ready'),
-                    _CrateChip(label: 'On hold', value: '$held'),
-                    _CrateChip(label: 'Resting', value: '$rest'),
+                    _YardStat(label: 'Casks', value: '$total'),
+                    _YardStat(label: 'Ready', value: '$ready'),
+                    _YardStat(label: 'On loan', value: '$held'),
+                    _YardStat(label: 'Resting', value: '$rest'),
                   ],
                 );
               },
               loading: () => const Center(child: CircularProgressIndicator()),
               error: (error, _) => Center(child: Text('Error: $error')),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 8),
             rentalsAsync.when(
               data: (rentals) {
                 final active = rentals
@@ -125,42 +125,42 @@ class BusinessDashboard extends ConsumerWidget {
                 }).length;
                 return Column(
                   children: [
-                    _CrateRow(label: 'Open holds', value: '$active'),
-                    _CrateRow(label: 'Overdue', value: '$overdue'),
+                    _YardStat(label: 'Open loans', value: '$active'),
+                    _YardStat(label: 'Overdue', value: '$overdue'),
                   ],
                 );
               },
               loading: () => const SizedBox.shrink(),
               error: (error, _) => Text('Error: $error'),
             ),
-            const SizedBox(height: 16),
-            _CrateAction(
+            const SizedBox(height: 12),
+            _YardAction(
               key: const ValueKey('add_equipment_button'),
-              label: 'Add Plant',
+              label: 'Add Cask',
               onPressed: () => Navigator.push(
                   context,
                   MaterialPageRoute(
                       builder: (_) => const EquipmentFormScreen())),
             ),
-            _CrateAction(
+            _YardAction(
               key: const ValueKey('create_rental_button'),
-              label: 'Open Hold',
+              label: 'Open Loan',
               onPressed: () => Navigator.push(
                   context,
                   MaterialPageRoute(
                       builder: (_) => const CreateRentalScreen())),
             ),
-            _CrateAction(
+            _YardAction(
               key: const ValueKey('add_customer_button'),
-              label: 'Add Grower',
+              label: 'Add Cellar',
               onPressed: () => Navigator.push(
                   context,
                   MaterialPageRoute(
                       builder: (_) => const CustomerFormScreen())),
             ),
-            _CrateAction(
+            _YardAction(
               key: const ValueKey('process_return_button'),
-              label: 'Return Plant',
+              label: 'Return Cask',
               onPressed: () => Navigator.push(context,
                   MaterialPageRoute(builder: (_) => const RentalListView())),
             ),
@@ -171,35 +171,36 @@ class BusinessDashboard extends ConsumerWidget {
   }
 }
 
-class _CrateChip extends StatelessWidget {
+class _YardStat extends StatelessWidget {
   final String label;
   final String value;
-  const _CrateChip({required this.label, required this.value});
+  const _YardStat({required this.label, required this.value});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: (MediaQuery.of(context).size.width - 42) / 2,
-      padding: const EdgeInsets.all(14),
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFD8E2D0)),
+        color: const Color(0xFFFFF8EE),
+        border: Border.all(color: const Color(0xFFE2D0B4)),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Row(
         children: [
-          Text(label,
-              style: const TextStyle(
-                  fontFamily: 'Avenir Next',
-                  color: Color(0xFF2D6A4F),
-                  fontSize: 14)),
-          const SizedBox(height: 8),
+          Container(width: 10, height: 28, color: const Color(0xFFC47B2B)),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(label,
+                style: const TextStyle(
+                    fontFamily: 'Palatino',
+                    color: Color(0xFF5C3317),
+                    fontSize: 16)),
+          ),
           Text(value,
               style: const TextStyle(
-                  fontFamily: 'Avenir Next',
-                  color: Color(0xFF1B4332),
-                  fontSize: 28,
+                  fontFamily: 'Palatino',
+                  color: Color(0xFF6B2D3C),
+                  fontSize: 24,
                   fontWeight: FontWeight.w700)),
         ],
       ),
@@ -207,44 +208,10 @@ class _CrateChip extends StatelessWidget {
   }
 }
 
-class _CrateRow extends StatelessWidget {
-  final String label;
-  final String value;
-  const _CrateRow({required this.label, required this.value});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      decoration: BoxDecoration(
-        color: const Color(0xFF95D5B2),
-        borderRadius: BorderRadius.circular(18),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-              child: Text(label,
-                  style: const TextStyle(
-                      fontFamily: 'Avenir Next',
-                      fontSize: 16,
-                      color: Color(0xFF1B4332)))),
-          Text(value,
-              style: const TextStyle(
-                  fontFamily: 'Avenir Next',
-                  fontSize: 22,
-                  fontWeight: FontWeight.w700,
-                  color: Color(0xFF1B4332))),
-        ],
-      ),
-    );
-  }
-}
-
-class _CrateAction extends StatelessWidget {
+class _YardAction extends StatelessWidget {
   final String label;
   final VoidCallback onPressed;
-  const _CrateAction({super.key, required this.label, required this.onPressed});
+  const _YardAction({super.key, required this.label, required this.onPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -252,18 +219,17 @@ class _CrateAction extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 8),
       child: SizedBox(
         width: double.infinity,
-        child: FilledButton(
+        child: OutlinedButton(
           onPressed: onPressed,
-          style: FilledButton.styleFrom(
-            backgroundColor: const Color(0xFF2D6A4F),
-            foregroundColor: Colors.white,
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+          style: OutlinedButton.styleFrom(
+            foregroundColor: const Color(0xFF5C3317),
+            side: const BorderSide(color: Color(0xFF8A4B22), width: 1.4),
+            shape: const RoundedRectangleBorder(),
             padding: const EdgeInsets.symmetric(vertical: 14),
           ),
           child: Text(label,
               style: const TextStyle(
-                  fontFamily: 'Avenir Next', fontWeight: FontWeight.w700)),
+                  fontFamily: 'Palatino', fontWeight: FontWeight.w700)),
         ),
       ),
     );

@@ -1,5 +1,5 @@
 name: rentkit_example
-description: "FernCrate - Nursery crate book"
+description: "CaskLane - Cider cask book"
 publish_to: 'none'
 version: 1.0.0+1
 environment:

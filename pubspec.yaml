@@ -1,5 +1,5 @@
 name: user_screen
-description: "FernCrate - Offline nursery crate book. Track plants, growers, holds, soil, and return dates on device. No sign-in and no network."
+description: "CaskLane - Offline cider cask book. Track casks, cellars, loans, oak, and return dates on device. No sign-in and no network."
 version: 1.0.0+1
 
 environment:

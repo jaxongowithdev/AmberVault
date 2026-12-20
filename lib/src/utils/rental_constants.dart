@@ -1,4 +1,4 @@
-// FernCrate - Rental Constants
+// CaskLane - Rental Constants
 class RentalConstants {
   static const String statusDraft = 'draft';
   static const String statusConfirmed = 'confirmed';
@@ -35,14 +35,14 @@ class RentalConstants {
   static const String paymentOther = 'other';
 
   static const List<String> defaultCategories = [
-    'Ferns',
-    'Herbs',
-    'Succulents',
-    'Tropicals',
-    'Seedlings',
-    'Vines',
-    'Trees',
-    'Other Plants',
+    'Cider',
+    'Perry',
+    'Wine',
+    'Beer',
+    'Spirits',
+    'Empty Casks',
+    'Oak',
+    'Other Casks',
   ];
 
   static const String dateFormat = 'yyyy-MM-dd';
