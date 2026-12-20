@@ -1,4 +1,4 @@
-// EmberKiln - Rental Constants
+// FernCrate - Rental Constants
 class RentalConstants {
   static const String statusDraft = 'draft';
   static const String statusConfirmed = 'confirmed';
@@ -35,14 +35,14 @@ class RentalConstants {
   static const String paymentOther = 'other';
 
   static const List<String> defaultCategories = [
-    'Bowls',
-    'Mugs',
-    'Plates',
-    'Vases',
-    'Tiles',
-    'Lids',
-    'Bisque',
-    'Other Ware',
+    'Ferns',
+    'Herbs',
+    'Succulents',
+    'Tropicals',
+    'Seedlings',
+    'Vines',
+    'Trees',
+    'Other Plants',
   ];
 
   static const String dateFormat = 'yyyy-MM-dd';

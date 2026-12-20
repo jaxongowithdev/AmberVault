@@ -12,10 +12,10 @@
     "iap_reachable_by_reviewer": "n/a"
   },
   "notes": {
-    "demo_account": "No sign-in. First launch loads sample ware, potters, and firings. Review notes in com.emberkiln.ware.json say so.",
+    "demo_account": "No sign-in. First launch loads sample plants, growers, and holds. Review notes in com.ferncrate.plants.json say so.",
     "live_backend": "No backend. Records stay in on-device SQLite.",
-    "review_notes": "Review notes name the Hearth, Ware, Firings, and Potters bar and Settings.",
-    "screenshots_match_build": "srcs/EmberKiln-hearth.png, EmberKiln-ware.png, EmberKiln-firings.png, EmberKiln-potters.png, and EmberKiln-hearth.mov were captured from this build on an iPhone simulator with sample ware, firings, and potters on screen.",
+    "review_notes": "Review notes name the Shed, Plants, Holds, and Growers tabs and Settings.",
+    "screenshots_match_build": "srcs/FernCrate-shed.png, FernCrate-plants.png, FernCrate-holds.png, FernCrate-growers.png, and FernCrate-shed.mov were captured from this build on an iPhone simulator with sample plants, holds, and growers on screen.",
     "account_deletion_device_test": "The app does not create a sign-in. Settings includes Clear All Data for records stored on the device.",
     "privacy_labels_match_runtime": "No sign-in, no analytics, no ads, and no network calls. The app uses a system font. The photo library purpose string is absent because the app does not read photos. App privacy nutrition labels must say data is not collected.",
     "iap_reachable_by_reviewer": "The app has no in-app purchases and no subscriptions."

@@ -1,4 +1,4 @@
-// EmberKiln - Hearth rail
+// FernCrate - Shed tabs
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -21,57 +21,64 @@ class MainNavigator extends ConsumerWidget {
     ];
 
     return Scaffold(
-      body: Stack(
+      body: Column(
         children: [
-          IndexedStack(index: currentIndex, children: screens),
-          const _ShotTour(),
+          Material(
+            color: const Color(0xFF1B4332),
+            child: SafeArea(
+              bottom: false,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
+                child: Row(
+                  children: [
+                    for (var i = 0; i < 4; i++)
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 3),
+                          child: InkWell(
+                            onTap: () {
+                              ref.read(navigationIndexProvider.notifier).state =
+                                  i;
+                            },
+                            borderRadius: BorderRadius.circular(18),
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(vertical: 8),
+                              decoration: BoxDecoration(
+                                color: i == currentIndex
+                                    ? const Color(0xFF95D5B2)
+                                    : const Color(0xFF2D6A4F),
+                                borderRadius: BorderRadius.circular(18),
+                              ),
+                              child: Text(
+                                const ['Shed', 'Plants', 'Holds', 'Growers'][i],
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontFamily: 'Avenir Next',
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
+                                  color: i == currentIndex
+                                      ? const Color(0xFF1B4332)
+                                      : const Color(0xFFF4F1E8),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          Expanded(
+            child: Stack(
+              children: [
+                IndexedStack(index: currentIndex, children: screens),
+                const _ShotTour(),
+              ],
+            ),
+          ),
         ],
-      ),
-      bottomNavigationBar: NavigationBarTheme(
-        data: NavigationBarThemeData(
-          labelTextStyle: WidgetStateProperty.resolveWith((states) {
-            final selected = states.contains(WidgetState.selected);
-            return TextStyle(
-              fontFamily: 'Georgia',
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-              color: selected ? Colors.white : const Color(0xFFF4E4D4),
-            );
-          }),
-        ),
-        child: NavigationBar(
-          selectedIndex: currentIndex,
-          backgroundColor: const Color(0xFF1C1917),
-          indicatorColor: const Color(0xFFC2410C),
-          labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-          onDestinationSelected: (index) {
-            ref.read(navigationIndexProvider.notifier).state = index;
-          },
-          destinations: const [
-            NavigationDestination(
-              icon: Icon(Icons.local_fire_department_outlined,
-                  color: Color(0xFFF4E4D4)),
-              selectedIcon:
-                  Icon(Icons.local_fire_department, color: Colors.white),
-              label: 'Hearth',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.soup_kitchen_outlined, color: Color(0xFFF4E4D4)),
-              selectedIcon: Icon(Icons.soup_kitchen, color: Colors.white),
-              label: 'Ware',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.whatshot_outlined, color: Color(0xFFF4E4D4)),
-              selectedIcon: Icon(Icons.whatshot, color: Colors.white),
-              label: 'Firings',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.groups_outlined, color: Color(0xFFF4E4D4)),
-              selectedIcon: Icon(Icons.groups, color: Colors.white),
-              label: 'Potters',
-            ),
-          ],
-        ),
       ),
     );
   }

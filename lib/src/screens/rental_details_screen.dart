@@ -1,4 +1,4 @@
-// EmberKiln - Firing Details Screen
+// FernCrate - Hold Details Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:drift/drift.dart' as drift;
@@ -52,7 +52,7 @@ class RentalDetailsScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Firing Details'),
+        title: const Text('Hold Details'),
         actions: [
           PopupMenuButton<String>(
             onSelected: (value) {
@@ -78,7 +78,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                   children: [
                     Icon(Icons.check_circle),
                     SizedBox(width: 8),
-                    Text('Confirm Firing'),
+                    Text('Confirm Hold'),
                   ],
                 ),
               ),
@@ -98,7 +98,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                   children: [
                     Icon(Icons.assignment_return),
                     SizedBox(width: 8),
-                    Text('Unload Piece'),
+                    Text('Return Plant'),
                   ],
                 ),
               ),
@@ -109,7 +109,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                   children: [
                     Icon(Icons.cancel, color: Colors.red),
                     SizedBox(width: 8),
-                    Text('Cancel Firing', style: TextStyle(color: Colors.red)),
+                    Text('Cancel Hold', style: TextStyle(color: Colors.red)),
                   ],
                 ),
               ),
@@ -125,7 +125,7 @@ class RentalDetailsScreen extends ConsumerWidget {
           }
 
           if (!snapshot.hasData || snapshot.data == null) {
-            return const Center(child: Text('Firing not found'));
+            return const Center(child: Text('Hold not found'));
           }
 
           final rental = snapshot.data!;
@@ -177,7 +177,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Potter',
+                        'Grower',
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                       const SizedBox(height: 8),
@@ -197,7 +197,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                           );
                         },
                         loading: () => const LinearProgressIndicator(),
-                        error: (_, __) => const Text('Error loading potter'),
+                        error: (_, __) => const Text('Error loading grower'),
                       ),
                     ],
                   ),
@@ -212,7 +212,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Firing Period',
+                        'Hold Period',
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                       const SizedBox(height: 8),
@@ -224,7 +224,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                       const SizedBox(height: 8),
                       _InfoRow(
                         icon: Icons.event,
-                        label: 'Unload Date',
+                        label: 'Return Date',
                         value: DateFormat('MMM dd, yyyy').format(rental.expectedReturnDate),
                       ),
                     ],
@@ -240,7 +240,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Ware',
+                        'Plants',
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                       const SizedBox(height: 8),
@@ -300,7 +300,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                       ),
                       const SizedBox(height: 16),
                       _SummaryRow(
-                        label: 'Firing Fee',
+                        label: 'Hold Fee',
                         value: '\$${rental.estimatedRentalCharge.toStringAsFixed(2)}',
                       ),
                       if (rental.discount > 0) ...[
@@ -312,7 +312,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                       ],
                       const SizedBox(height: 8),
                       _SummaryRow(
-                        label: 'Glaze',
+                        label: 'Soil',
                         value: '\$${rental.totalDeposit.toStringAsFixed(2)}',
                         isBold: true,
                       ),
@@ -358,7 +358,7 @@ class RentalDetailsScreen extends ConsumerWidget {
     );
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Firing confirmed')),
+        const SnackBar(content: Text('Hold confirmed')),
       );
     }
   }
@@ -367,7 +367,7 @@ class RentalDetailsScreen extends ConsumerWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Cancel Firing'),
+        title: const Text('Cancel Hold'),
         content: const Text('Are you sure you want to cancel this order?'),
         actions: [
           TextButton(
@@ -388,7 +388,7 @@ class RentalDetailsScreen extends ConsumerWidget {
               if (context.mounted) {
                 Navigator.pop(context); // Store dialog
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Firing cancelled')),
+                  const SnackBar(content: Text('Hold cancelled')),
                 );
               }
             },
@@ -414,7 +414,7 @@ class RentalDetailsScreen extends ConsumerWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Piece condition at unload:'),
+                const Text('Plant condition at return:'),
                 const SizedBox(height: 8),
                 DropdownButtonFormField<String>(
                   value: selectedCondition,
@@ -444,7 +444,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                   controller: notesController,
                   decoration: const InputDecoration(
                     labelText: 'Notes (Optional)',
-                    hintText: 'Unload notes',
+                    hintText: 'Return notes',
                   ),
                   maxLines: 3,
                 ),
@@ -467,7 +467,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                     Navigator.pop(dialogContext);
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(
-                        content: Text('Unload already recorded for this firing'),
+                        content: Text('Return already recorded for this hold'),
                         backgroundColor: Colors.orange,
                       ),
                     );
@@ -502,7 +502,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                 if (dialogContext.mounted) {
                   Navigator.pop(dialogContext);
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Unload recorded')),
+                    const SnackBar(content: Text('Return recorded')),
                   );
                 }
               },

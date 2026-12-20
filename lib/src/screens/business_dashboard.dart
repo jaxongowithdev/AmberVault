@@ -1,4 +1,4 @@
-// EmberKiln - Dashboard Screen
+// FernCrate - Dashboard Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -22,8 +22,8 @@ class BusinessDashboard extends ConsumerWidget {
       appBar: AppBar(
         title: settingsAsync.when(
           data: (settings) => Text(settings.businessName),
-          loading: () => const Text('EmberKiln'),
-          error: (_, __) => const Text('EmberKiln'),
+          loading: () => const Text('FernCrate'),
+          error: (_, __) => const Text('FernCrate'),
         ),
         actions: [
           IconButton(
@@ -45,42 +45,41 @@ class BusinessDashboard extends ConsumerWidget {
           padding: const EdgeInsets.all(16),
           children: [
             Container(
-              padding: const EdgeInsets.fromLTRB(16, 18, 16, 18),
-              decoration: const BoxDecoration(
-                color: Color(0xFF1C1917),
-                border: Border(
-                    left: BorderSide(color: Color(0xFFC2410C), width: 8)),
+              padding: const EdgeInsets.all(18),
+              decoration: BoxDecoration(
+                color: const Color(0xFF1B4332),
+                borderRadius: BorderRadius.circular(22),
               ),
               child: const Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'EMBERKILN HEARTH',
+                    'FERNCRATE SHED',
                     style: TextStyle(
-                      fontFamily: 'Georgia',
-                      letterSpacing: 1.6,
+                      fontFamily: 'Avenir Next',
+                      letterSpacing: 1.8,
                       fontSize: 12,
-                      color: Color(0xFFEA580C),
+                      color: Color(0xFF95D5B2),
                     ),
                   ),
                   SizedBox(height: 8),
                   Text(
-                    'Ware on the shelf',
+                    'Plants in the crates',
                     style: TextStyle(
-                      fontFamily: 'Georgia',
+                      fontFamily: 'Avenir Next',
                       fontSize: 28,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFFF4E4D4),
+                      color: Color(0xFFF4F1E8),
                       height: 1.05,
                     ),
                   ),
                   SizedBox(height: 6),
                   Text(
-                    'Ware, potters, and unloads stay on this device.',
+                    'Plants, growers, and returns stay on this device.',
                     style: TextStyle(
-                        fontFamily: 'Georgia',
+                        fontFamily: 'Avenir Next',
                         fontSize: 15,
-                        color: Color(0xFFD6D3D1)),
+                        color: Color(0xFFD8E2D0)),
                   ),
                 ],
               ),
@@ -93,26 +92,28 @@ class BusinessDashboard extends ConsumerWidget {
                     .where(
                         (e) => e.status == RentalConstants.equipmentAvailable)
                     .length;
-                final firing = equipment
+                final held = equipment
                     .where((e) => e.status == RentalConstants.equipmentRented)
                     .length;
                 final rest = equipment
                     .where(
                         (e) => e.status == RentalConstants.equipmentMaintenance)
                     .length;
-                return Column(
+                return Wrap(
+                  spacing: 10,
+                  runSpacing: 10,
                   children: [
-                    _KilnStat(label: 'Ware on file', value: '$total'),
-                    _KilnStat(label: 'Ready', value: '$ready'),
-                    _KilnStat(label: 'In the kiln', value: '$firing'),
-                    _KilnStat(label: 'Cooling', value: '$rest'),
+                    _CrateChip(label: 'Plants', value: '$total'),
+                    _CrateChip(label: 'Ready', value: '$ready'),
+                    _CrateChip(label: 'On hold', value: '$held'),
+                    _CrateChip(label: 'Resting', value: '$rest'),
                   ],
                 );
               },
               loading: () => const Center(child: CircularProgressIndicator()),
               error: (error, _) => Center(child: Text('Error: $error')),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 12),
             rentalsAsync.when(
               data: (rentals) {
                 final active = rentals
@@ -124,8 +125,8 @@ class BusinessDashboard extends ConsumerWidget {
                 }).length;
                 return Column(
                   children: [
-                    _KilnStat(label: 'Open firings', value: '$active'),
-                    _KilnStat(label: 'Overdue', value: '$overdue'),
+                    _CrateRow(label: 'Open holds', value: '$active'),
+                    _CrateRow(label: 'Overdue', value: '$overdue'),
                   ],
                 );
               },
@@ -133,33 +134,33 @@ class BusinessDashboard extends ConsumerWidget {
               error: (error, _) => Text('Error: $error'),
             ),
             const SizedBox(height: 16),
-            _KilnAction(
+            _CrateAction(
               key: const ValueKey('add_equipment_button'),
-              label: 'Add Piece',
+              label: 'Add Plant',
               onPressed: () => Navigator.push(
                   context,
                   MaterialPageRoute(
                       builder: (_) => const EquipmentFormScreen())),
             ),
-            _KilnAction(
+            _CrateAction(
               key: const ValueKey('create_rental_button'),
-              label: 'Open Firing',
+              label: 'Open Hold',
               onPressed: () => Navigator.push(
                   context,
                   MaterialPageRoute(
                       builder: (_) => const CreateRentalScreen())),
             ),
-            _KilnAction(
+            _CrateAction(
               key: const ValueKey('add_customer_button'),
-              label: 'Add Potter',
+              label: 'Add Grower',
               onPressed: () => Navigator.push(
                   context,
                   MaterialPageRoute(
                       builder: (_) => const CustomerFormScreen())),
             ),
-            _KilnAction(
+            _CrateAction(
               key: const ValueKey('process_return_button'),
-              label: 'Unload Piece',
+              label: 'Return Plant',
               onPressed: () => Navigator.push(context,
                   MaterialPageRoute(builder: (_) => const RentalListView())),
             ),
@@ -170,31 +171,35 @@ class BusinessDashboard extends ConsumerWidget {
   }
 }
 
-class _KilnStat extends StatelessWidget {
+class _CrateChip extends StatelessWidget {
   final String label;
   final String value;
-  const _KilnStat({required this.label, required this.value});
+  const _CrateChip({required this.label, required this.value});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      width: (MediaQuery.of(context).size.width - 42) / 2,
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFF7ED),
-        border: Border.all(color: const Color(0xFFD6D3D1)),
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: const Color(0xFFD8E2D0)),
       ),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(width: 6, height: 28, color: const Color(0xFFC2410C)),
-          const SizedBox(width: 12),
-          Expanded(
-              child: Text(label,
-                  style: const TextStyle(fontFamily: 'Georgia', fontSize: 16))),
+          Text(label,
+              style: const TextStyle(
+                  fontFamily: 'Avenir Next',
+                  color: Color(0xFF2D6A4F),
+                  fontSize: 14)),
+          const SizedBox(height: 8),
           Text(value,
               style: const TextStyle(
-                  fontFamily: 'Georgia',
-                  fontSize: 22,
+                  fontFamily: 'Avenir Next',
+                  color: Color(0xFF1B4332),
+                  fontSize: 28,
                   fontWeight: FontWeight.w700)),
         ],
       ),
@@ -202,10 +207,44 @@ class _KilnStat extends StatelessWidget {
   }
 }
 
-class _KilnAction extends StatelessWidget {
+class _CrateRow extends StatelessWidget {
+  final String label;
+  final String value;
+  const _CrateRow({required this.label, required this.value});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      decoration: BoxDecoration(
+        color: const Color(0xFF95D5B2),
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+              child: Text(label,
+                  style: const TextStyle(
+                      fontFamily: 'Avenir Next',
+                      fontSize: 16,
+                      color: Color(0xFF1B4332)))),
+          Text(value,
+              style: const TextStyle(
+                  fontFamily: 'Avenir Next',
+                  fontSize: 22,
+                  fontWeight: FontWeight.w700,
+                  color: Color(0xFF1B4332))),
+        ],
+      ),
+    );
+  }
+}
+
+class _CrateAction extends StatelessWidget {
   final String label;
   final VoidCallback onPressed;
-  const _KilnAction({super.key, required this.label, required this.onPressed});
+  const _CrateAction({super.key, required this.label, required this.onPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -213,18 +252,18 @@ class _KilnAction extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 8),
       child: SizedBox(
         width: double.infinity,
-        child: OutlinedButton(
+        child: FilledButton(
           onPressed: onPressed,
-          style: OutlinedButton.styleFrom(
-            foregroundColor: const Color(0xFF1C1917),
-            side: const BorderSide(color: Color(0xFFC2410C), width: 2),
+          style: FilledButton.styleFrom(
+            backgroundColor: const Color(0xFF2D6A4F),
+            foregroundColor: Colors.white,
             shape:
-                const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
             padding: const EdgeInsets.symmetric(vertical: 14),
           ),
           child: Text(label,
               style: const TextStyle(
-                  fontFamily: 'Georgia', fontWeight: FontWeight.w700)),
+                  fontFamily: 'Avenir Next', fontWeight: FontWeight.w700)),
         ),
       ),
     );

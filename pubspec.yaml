@@ -1,5 +1,5 @@
 name: user_screen
-description: "EmberKiln - Offline pottery kiln book. Track ware, potters, firings, glaze, and unload dates on device. No sign-in and no network."
+description: "FernCrate - Offline nursery crate book. Track plants, growers, holds, soil, and return dates on device. No sign-in and no network."
 version: 1.0.0+1
 
 environment:

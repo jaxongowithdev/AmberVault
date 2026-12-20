@@ -1,4 +1,4 @@
-// EmberKiln - Database Layer using Drift
+// FernCrate - Database Layer using Drift
 import 'dart:io';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
@@ -123,7 +123,7 @@ class FinancialTransactions extends Table {
 // App Settings Table
 class AppSettings extends Table {
   IntColumn get id => integer().autoIncrement()();
-  TextColumn get businessName => text().withDefault(const Constant('EmberKiln Hearth'))();
+  TextColumn get businessName => text().withDefault(const Constant('FernCrate Shed'))();
   TextColumn get businessPhone => text().nullable()();
   TextColumn get businessEmail => text().nullable()();
   TextColumn get currencyCode => text().withDefault(const Constant('USD'))();
@@ -166,14 +166,14 @@ class RentalDatabase extends _$RentalDatabase {
   Future<void> _seedDefaultData() async {
     // Insert default categories
     const defaultCategories = [
-      'Bowls',
-      'Mugs',
-      'Plates',
-      'Vases',
-      'Tiles',
-      'Lids',
-      'Bisque',
-      'Other Ware',
+      'Ferns',
+      'Herbs',
+      'Succulents',
+      'Tropicals',
+      'Seedlings',
+      'Vines',
+      'Trees',
+      'Other Plants',
     ];
 
     for (final categoryName in defaultCategories) {
@@ -326,7 +326,7 @@ class RentalDatabase extends _$RentalDatabase {
 LazyDatabase _openConnection() {
   return LazyDatabase(() async {
     final dbFolder = await getApplicationDocumentsDirectory();
-    final file = File(p.join(dbFolder.path, 'emberkiln.db'));
+    final file = File(p.join(dbFolder.path, 'ferncrate.db'));
     return NativeDatabase(file);
   });
 }

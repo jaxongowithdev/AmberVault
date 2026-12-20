@@ -1,4 +1,4 @@
-package com.emberkiln.ware
+package com.ferncrate.plants
 
 import io.flutter.embedding.android.FlutterActivity
 
