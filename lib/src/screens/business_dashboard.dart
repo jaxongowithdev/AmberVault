@@ -1,4 +1,4 @@
-// LinenPress - Dashboard Screen
+// TideBin - Dashboard Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -22,8 +22,8 @@ class BusinessDashboard extends ConsumerWidget {
       appBar: AppBar(
         title: settingsAsync.when(
           data: (settings) => Text(settings.businessName),
-          loading: () => const Text('LinenPress'),
-          error: (_, __) => const Text('LinenPress'),
+          loading: () => const Text('TideBin'),
+          error: (_, __) => const Text('TideBin'),
         ),
         actions: [
           IconButton(
@@ -45,32 +45,32 @@ class BusinessDashboard extends ConsumerWidget {
           padding: const EdgeInsets.all(16),
           children: [
             const Text(
-              'LINEN PRESS ROOM',
+              'TIDE POOL BIN',
               style: TextStyle(
-                fontFamily: 'American Typewriter',
-                letterSpacing: 1.4,
+                fontFamily: 'Trebuchet MS',
+                letterSpacing: 1.8,
                 fontSize: 12,
-                color: Color(0xFF1F3A5F),
+                color: Color(0xFF0E5C6B),
               ),
             ),
             const SizedBox(height: 6),
             const Text(
-              'Bolts on the press',
+              'Specimens in the bin',
               style: TextStyle(
-                fontFamily: 'American Typewriter',
-                fontSize: 26,
+                fontFamily: 'Trebuchet MS',
+                fontSize: 28,
                 fontWeight: FontWeight.w700,
-                color: Color(0xFF2C2C2C),
-                height: 1.1,
+                color: Color(0xFF16343A),
+                height: 1.05,
               ),
             ),
             const SizedBox(height: 6),
             const Text(
-              'Bolts, tailors, and returns stay on this device.',
+              'Specimens, collectors, and returns stay on this device.',
               style: TextStyle(
-                fontFamily: 'American Typewriter',
-                fontSize: 14,
-                color: Color(0xFF5C5346),
+                fontFamily: 'Trebuchet MS',
+                fontSize: 15,
+                color: Color(0xFF4A6468),
               ),
             ),
             const SizedBox(height: 16),
@@ -92,10 +92,10 @@ class BusinessDashboard extends ConsumerWidget {
                   spacing: 8,
                   runSpacing: 8,
                   children: [
-                    _PressChip(label: 'Bolts', value: '$total'),
-                    _PressChip(label: 'Ready', value: '$ready'),
-                    _PressChip(label: 'On loan', value: '$held'),
-                    _PressChip(label: 'Resting', value: '$rest'),
+                    _TideChip(label: 'Specimens', value: '$total'),
+                    _TideChip(label: 'Ready', value: '$ready'),
+                    _TideChip(label: 'On hold', value: '$held'),
+                    _TideChip(label: 'Resting', value: '$rest'),
                   ],
                 );
               },
@@ -116,8 +116,8 @@ class BusinessDashboard extends ConsumerWidget {
                   spacing: 8,
                   runSpacing: 8,
                   children: [
-                    _PressChip(label: 'Open loans', value: '$active'),
-                    _PressChip(label: 'Overdue', value: '$overdue'),
+                    _TideChip(label: 'Open holds', value: '$active'),
+                    _TideChip(label: 'Overdue', value: '$overdue'),
                   ],
                 );
               },
@@ -125,33 +125,33 @@ class BusinessDashboard extends ConsumerWidget {
               error: (error, _) => Text('Error: $error'),
             ),
             const SizedBox(height: 16),
-            _PressAction(
+            _TideAction(
               key: const ValueKey('add_equipment_button'),
-              label: 'Add Bolt',
+              label: 'Add Specimen',
               onPressed: () => Navigator.push(
                   context,
                   MaterialPageRoute(
                       builder: (_) => const EquipmentFormScreen())),
             ),
-            _PressAction(
+            _TideAction(
               key: const ValueKey('create_rental_button'),
-              label: 'Open Loan',
+              label: 'Open Hold',
               onPressed: () => Navigator.push(
                   context,
                   MaterialPageRoute(
                       builder: (_) => const CreateRentalScreen())),
             ),
-            _PressAction(
+            _TideAction(
               key: const ValueKey('add_customer_button'),
-              label: 'Add Tailor',
+              label: 'Add Collector',
               onPressed: () => Navigator.push(
                   context,
                   MaterialPageRoute(
                       builder: (_) => const CustomerFormScreen())),
             ),
-            _PressAction(
+            _TideAction(
               key: const ValueKey('process_return_button'),
-              label: 'Return Bolt',
+              label: 'Return Specimen',
               onPressed: () => Navigator.push(context,
                   MaterialPageRoute(builder: (_) => const RentalListView())),
             ),
@@ -162,35 +162,35 @@ class BusinessDashboard extends ConsumerWidget {
   }
 }
 
-class _PressChip extends StatelessWidget {
+class _TideChip extends StatelessWidget {
   final String label;
   final String value;
-  const _PressChip({required this.label, required this.value});
+  const _TideChip({required this.label, required this.value});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 118,
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+      width: 132,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
       decoration: BoxDecoration(
-        color: const Color(0xFFEFE6D6),
-        borderRadius: BorderRadius.circular(2),
-        border: Border.all(color: const Color(0xFFD5CBB8)),
+        color: const Color(0xFFE8D7B8),
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: const Color(0xFFC5D5D2)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(label,
               style: const TextStyle(
-                  fontFamily: 'American Typewriter',
-                  color: Color(0xFF5C5346),
-                  fontSize: 12)),
+                  fontFamily: 'Trebuchet MS',
+                  color: Color(0xFF4A6468),
+                  fontSize: 13)),
           const SizedBox(height: 4),
           Text(value,
               style: const TextStyle(
-                  fontFamily: 'American Typewriter',
-                  color: Color(0xFF1F3A5F),
-                  fontSize: 22,
+                  fontFamily: 'Trebuchet MS',
+                  color: Color(0xFF0E5C6B),
+                  fontSize: 24,
                   fontWeight: FontWeight.w700)),
         ],
       ),
@@ -198,10 +198,10 @@ class _PressChip extends StatelessWidget {
   }
 }
 
-class _PressAction extends StatelessWidget {
+class _TideAction extends StatelessWidget {
   final String label;
   final VoidCallback onPressed;
-  const _PressAction({super.key, required this.label, required this.onPressed});
+  const _TideAction({super.key, required this.label, required this.onPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -212,18 +212,17 @@ class _PressAction extends StatelessWidget {
         child: ElevatedButton(
           onPressed: onPressed,
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFF1F3A5F),
-            foregroundColor: const Color(0xFFF7F3EA),
+            backgroundColor: const Color(0xFF0E5C6B),
+            foregroundColor: const Color(0xFFF4F7F6),
             elevation: 0,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(2),
+              borderRadius: BorderRadius.circular(22),
             ),
             padding: const EdgeInsets.symmetric(vertical: 14),
           ),
           child: Text(label,
               style: const TextStyle(
-                  fontFamily: 'American Typewriter',
-                  fontWeight: FontWeight.w700)),
+                  fontFamily: 'Trebuchet MS', fontWeight: FontWeight.w700)),
         ),
       ),
     );

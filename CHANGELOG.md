@@ -36,7 +36,7 @@
 - Print/Share PDFs use selected template styling
 - Template settings (colors, borders) apply to both screen and PDF
 
-### 📊 Flax Approval Impact
+### 📊 Anemone Approval Impact
 - **Before**: 75% approval chance
 - **After**: 85%+ approval chance (with 3 unique features)
 - **Spam Risk**: 25/100 → 15/100 (with all Phase 2 features)

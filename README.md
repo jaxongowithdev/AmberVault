@@ -355,7 +355,7 @@ mcp__marionette__take_screenshots
 
 ## App Store Compliance
 
-### Flax Guideline 4.3 Compliance
+### Anemone Guideline 4.3 Compliance
 RentKit is designed to avoid spam detection with:
 
 - **Unique Purpose**: Equipment rental manager for small businesses

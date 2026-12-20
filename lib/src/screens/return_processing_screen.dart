@@ -1,4 +1,4 @@
-// LinenPress - Bolt Return Screen
+// TideBin - Specimen Return Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:drift/drift.dart' as drift;
@@ -134,7 +134,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Return Bolt'),
+        title: const Text('Return Specimen'),
         actions: [
           if (_isLoading)
             const Center(
@@ -163,7 +163,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
           }
 
           if (!snapshot.hasData || snapshot.data!.isEmpty) {
-            return const Center(child: Text('No bolts on this loan'));
+            return const Center(child: Text('No specimens on this hold'));
           }
 
           final rentalItems = snapshot.data!;
@@ -344,7 +344,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
                   controller: _damageDescriptionController,
                   decoration: const InputDecoration(
                     labelText: 'Damage Description (If any)',
-                    hintText: 'Describe bolt condition issues',
+                    hintText: 'Describe specimen condition issues',
                     prefixIcon: Icon(Icons.report_problem),
                   ),
                   maxLines: 2,
@@ -376,7 +376,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
                   onPressed: _isLoading ? null : _processReturn,
                   child: const Padding(
                     padding: EdgeInsets.all(16),
-                    child: Text('Return Bolt', style: TextStyle(fontSize: 16)),
+                    child: Text('Return Specimen', style: TextStyle(fontSize: 16)),
                   ),
                 ),
                 const SizedBox(height: 16),

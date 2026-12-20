@@ -1,4 +1,4 @@
-// LinenPress - Press tabs
+// TideBin - Tide tabs
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -19,51 +19,62 @@ class MainNavigator extends ConsumerWidget {
       const RentalListView(),
       const CustomerDirectory(),
     ];
+    const labels = ['Tide', 'Specimens', 'Holds', 'Collectors'];
 
     return Scaffold(
-      body: Stack(
+      body: Column(
         children: [
-          IndexedStack(index: currentIndex, children: screens),
-          const _ShotTour(),
-        ],
-      ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: currentIndex,
-        backgroundColor: const Color(0xFF1F3A5F),
-        indicatorColor: const Color(0xFFC4A574),
-        surfaceTintColor: Colors.transparent,
-        labelTextStyle: WidgetStateProperty.resolveWith((states) {
-          final selected = states.contains(WidgetState.selected);
-          return TextStyle(
-            fontFamily: 'American Typewriter',
-            fontSize: 12,
-            fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-            color: selected ? const Color(0xFFF7F3EA) : const Color(0xFFEFE6D6),
-          );
-        }),
-        onDestinationSelected: (index) {
-          ref.read(navigationIndexProvider.notifier).state = index;
-        },
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.inventory_2_outlined, color: Color(0xFFEFE6D6)),
-            selectedIcon: Icon(Icons.inventory_2, color: Color(0xFF1F3A5F)),
-            label: 'Press',
+          SafeArea(
+            bottom: false,
+            child: Container(
+              color: const Color(0xFFF4F7F6),
+              padding: const EdgeInsets.fromLTRB(10, 10, 10, 6),
+              child: Row(
+                children: [
+                  for (var i = 0; i < labels.length; i++)
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 3),
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(20),
+                          onTap: () {
+                            ref.read(navigationIndexProvider.notifier).state = i;
+                          },
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(vertical: 8),
+                            decoration: BoxDecoration(
+                              color: currentIndex == i
+                                  ? const Color(0xFF0E5C6B)
+                                  : const Color(0xFFE8D7B8),
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: Text(
+                              labels[i],
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontFamily: 'Trebuchet MS',
+                                fontSize: 12,
+                                fontWeight: FontWeight.w700,
+                                color: currentIndex == i
+                                    ? const Color(0xFFF4F7F6)
+                                    : const Color(0xFF16343A),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
           ),
-          NavigationDestination(
-            icon: Icon(Icons.view_agenda_outlined, color: Color(0xFFEFE6D6)),
-            selectedIcon: Icon(Icons.view_agenda, color: Color(0xFF1F3A5F)),
-            label: 'Bolts',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.assignment_outlined, color: Color(0xFFEFE6D6)),
-            selectedIcon: Icon(Icons.assignment, color: Color(0xFF1F3A5F)),
-            label: 'Loans',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.content_cut_outlined, color: Color(0xFFEFE6D6)),
-            selectedIcon: Icon(Icons.content_cut, color: Color(0xFF1F3A5F)),
-            label: 'Tailors',
+          Expanded(
+            child: Stack(
+              children: [
+                IndexedStack(index: currentIndex, children: screens),
+                const _ShotTour(),
+              ],
+            ),
           ),
         ],
       ),

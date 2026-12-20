@@ -1,4 +1,4 @@
-// LinenPress - Customer Order (Add/Edit)
+// TideBin - Customer Order (Add/Edit)
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:drift/drift.dart' as drift;
@@ -103,8 +103,8 @@ class _CustomerFormScreenState extends ConsumerState<CustomerFormScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(widget.customerId != null
-                ? 'Tailor updated'
-                : 'Tailor added'),
+                ? 'Collector updated'
+                : 'Collector added'),
           ),
         );
         Navigator.pop(context);
@@ -126,7 +126,7 @@ class _CustomerFormScreenState extends ConsumerState<CustomerFormScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.customerId != null ? 'Edit Tailor' : 'Add Tailor'),
+        title: Text(widget.customerId != null ? 'Edit Collector' : 'Add Collector'),
         actions: [
           if (_isLoading)
             const Center(
@@ -156,7 +156,7 @@ class _CustomerFormScreenState extends ConsumerState<CustomerFormScreen> {
                 children: [
                   // Required Information
                   Text(
-                    'Tailor Information',
+                    'Collector Information',
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                   const SizedBox(height: 16),
@@ -171,7 +171,7 @@ class _CustomerFormScreenState extends ConsumerState<CustomerFormScreen> {
                     textCapitalization: TextCapitalization.words,
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
-                        return 'Please enter a tailor name';
+                        return 'Please enter a collector name';
                       }
                       return null;
                     },
@@ -244,7 +244,7 @@ class _CustomerFormScreenState extends ConsumerState<CustomerFormScreen> {
                     controller: _notesController,
                     decoration: const InputDecoration(
                       labelText: 'Notes',
-                      hintText: 'Notes about this tailor',
+                      hintText: 'Notes about this collector',
                       prefixIcon: Icon(Icons.note),
                     ),
                     maxLines: 3,
@@ -256,7 +256,7 @@ class _CustomerFormScreenState extends ConsumerState<CustomerFormScreen> {
                     child: Padding(
                       padding: const EdgeInsets.all(16),
                       child: Text(
-                        widget.customerId != null ? 'Update Tailor' : 'Add Tailor',
+                        widget.customerId != null ? 'Update Collector' : 'Add Collector',
                         style: const TextStyle(fontSize: 16),
                       ),
                     ),

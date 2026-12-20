@@ -1,4 +1,4 @@
-package com.linenpress.bolts
+package com.tidebin.specimens
 
 import io.flutter.embedding.android.FlutterActivity
 

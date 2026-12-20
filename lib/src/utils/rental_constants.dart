@@ -1,4 +1,4 @@
-// LinenPress - Rental Constants
+// TideBin - Rental Constants
 class RentalConstants {
   static const String statusDraft = 'draft';
   static const String statusConfirmed = 'confirmed';
@@ -35,14 +35,14 @@ class RentalConstants {
   static const String paymentOther = 'other';
 
   static const List<String> defaultCategories = [
-    'Flax',
-    'Cotton',
-    'Hemp',
-    'Silk',
-    'Cambric',
-    'Damask',
-    'Twill',
-    'Other Bolts',
+    'Anemone',
+    'Urchin',
+    'Starfish',
+    'Kelp',
+    'Snail',
+    'Crab',
+    'Limpet',
+    'Other Specimens',
   ];
 
   static const String dateFormat = 'yyyy-MM-dd';

@@ -5,10 +5,10 @@
 // 'flutter create' template.
 
 // The application's name. By default this is also the title of the Flutter window.
-PRODUCT_NAME = LinenPress
+PRODUCT_NAME = TideBin
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.linenpress.bolts
+PRODUCT_BUNDLE_IDENTIFIER = com.tidebin.specimens
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2026 LinenPress Studio. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2026 TideBin Studio. All rights reserved.

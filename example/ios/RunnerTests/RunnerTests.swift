@@ -6,7 +6,7 @@ class RunnerTests: XCTestCase {
 
   func testExample() {
     // If you add code to the Runner application, consider adding tests here.
-    // See https://developer.flax.com/documentation/xctest for more information about using XCTest.
+    // See https://developer.anemone.com/documentation/xctest for more information about using XCTest.
   }
 
 }
