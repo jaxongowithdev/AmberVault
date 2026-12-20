@@ -1,4 +1,4 @@
-package com.tidebin.specimens
+package com.maplecask.barrels
 
 import io.flutter.embedding.android.FlutterActivity
 

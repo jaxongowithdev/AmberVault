@@ -1,114 +1,127 @@
-// TideBin - Tide theme
+// MapleCask - Sugarhouse theme
 import 'package:flutter/material.dart';
 
 class KitTheme {
-  static const Color tide = Color(0xFF0E5C6B);
-  static const Color foam = Color(0xFF7EC8C3);
-  static const Color sand = Color(0xFFE8D7B8);
-  static const Color paper = Color(0xFFF4F7F6);
-  static const Color ink = Color(0xFF16343A);
-  static const Color line = Color(0xFFC5D5D2);
+  static const Color maple = Color(0xFFB45309);
+  static const Color amber = Color(0xFFD97706);
+  static const Color cream = Color(0xFFF6E7C1);
+  static const Color paper = Color(0xFFFFF8EC);
+  static const Color bark = Color(0xFF3F2A14);
+  static const Color line = Color(0xFFE4C99A);
 
   static ThemeData get lightTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
       scaffoldBackgroundColor: paper,
-      fontFamily: 'Trebuchet MS',
+      fontFamily: 'Avenir Next',
       colorScheme: const ColorScheme(
         brightness: Brightness.light,
-        primary: tide,
+        primary: maple,
         onPrimary: paper,
-        secondary: foam,
-        onSecondary: ink,
+        secondary: amber,
+        onSecondary: bark,
         error: Color(0xFF9B2226),
         onError: Colors.white,
-        surface: sand,
-        onSurface: ink,
+        surface: cream,
+        onSurface: bark,
       ),
       appBarTheme: const AppBarTheme(
-        centerTitle: true,
+        centerTitle: false,
         elevation: 0,
         scrolledUnderElevation: 0,
-        backgroundColor: paper,
-        foregroundColor: tide,
+        backgroundColor: maple,
+        foregroundColor: paper,
         surfaceTintColor: Colors.transparent,
         titleTextStyle: TextStyle(
-          fontFamily: 'Trebuchet MS',
+          fontFamily: 'Avenir Next',
           fontSize: 22,
           fontWeight: FontWeight.w700,
-          color: tide,
+          color: paper,
         ),
-        iconTheme: IconThemeData(color: tide),
+        iconTheme: IconThemeData(color: paper),
       ),
       cardTheme: CardThemeData(
-        color: sand,
+        color: cream,
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(22)),
+          borderRadius: BorderRadius.all(Radius.circular(8)),
           side: BorderSide(color: line),
         ),
       ),
       dividerTheme: const DividerThemeData(color: line, space: 1),
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
-        backgroundColor: tide,
+        backgroundColor: maple,
         foregroundColor: paper,
         elevation: 0,
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: tide,
+          backgroundColor: maple,
           foregroundColor: paper,
           elevation: 0,
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: sand,
+        fillColor: cream,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(8),
           borderSide: const BorderSide(color: line),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(8),
           borderSide: const BorderSide(color: line),
         ),
+      ),
+      navigationBarTheme: const NavigationBarThemeData(
+        backgroundColor: maple,
+        indicatorColor: Color(0xFFD97706),
+        labelTextStyle: WidgetStatePropertyAll(
+          TextStyle(
+            fontFamily: 'Avenir Next',
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+            color: paper,
+          ),
+        ),
+        iconTheme: WidgetStatePropertyAll(IconThemeData(color: paper)),
       ),
     );
   }
 
   static ThemeData get darkTheme {
-    const night = Color(0xFF0B2429);
-    const card = Color(0xFF0E5C6B);
+    const night = Color(0xFF2A1A0C);
+    const card = Color(0xFF5C3410);
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.dark,
       scaffoldBackgroundColor: night,
-      fontFamily: 'Trebuchet MS',
+      fontFamily: 'Avenir Next',
       colorScheme: const ColorScheme(
         brightness: Brightness.dark,
-        primary: Color(0xFF7EC8C3),
-        onPrimary: Color(0xFF0B2429),
-        secondary: Color(0xFFE8D7B8),
-        onSecondary: Color(0xFF0B2429),
+        primary: Color(0xFFF6E7C1),
+        onPrimary: Color(0xFF2A1A0C),
+        secondary: Color(0xFFD97706),
+        onSecondary: Color(0xFF2A1A0C),
         error: Color(0xFFFFB4AB),
         onError: Color(0xFF690005),
         surface: card,
-        onSurface: Color(0xFFF4F7F6),
+        onSurface: Color(0xFFFFF8EC),
       ),
       appBarTheme: const AppBarTheme(
-        centerTitle: true,
+        centerTitle: false,
         elevation: 0,
         backgroundColor: night,
-        foregroundColor: Color(0xFFF4F7F6),
+        foregroundColor: Color(0xFFFFF8EC),
         titleTextStyle: TextStyle(
-          fontFamily: 'Trebuchet MS',
+          fontFamily: 'Avenir Next',
           fontSize: 22,
           fontWeight: FontWeight.w700,
-          color: Color(0xFFF4F7F6),
+          color: Color(0xFFFFF8EC),
         ),
       ),
     );

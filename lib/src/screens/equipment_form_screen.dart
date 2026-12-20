@@ -1,4 +1,4 @@
-// TideBin - Equipment Order (Add/Edit)
+// MapleCask - Equipment Order (Add/Edit)
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -152,8 +152,8 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(widget.equipmentId != null
-                ? 'Specimen updated'
-                : 'Specimen added'),
+                ? 'Barrel updated'
+                : 'Barrel added'),
           ),
         );
         Navigator.pop(context);
@@ -177,7 +177,7 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.equipmentId != null ? 'Edit Specimen' : 'Add Specimen'),
+        title: Text(widget.equipmentId != null ? 'Edit Barrel' : 'Add Barrel'),
         actions: [
           if (_isLoading)
             const Center(
@@ -215,12 +215,12 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                     key: const ValueKey('equipment_name_field'),
                     controller: _nameController,
                     decoration: const InputDecoration(
-                      labelText: 'Specimen Name *',
-                      hintText: 'e.g., Oak Anemone Specimen',
+                      labelText: 'Barrel Name *',
+                      hintText: 'e.g., Oak Amber Barrel',
                     ),
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
-                        return 'Please enter a specimen name';
+                        return 'Please enter a barrel name';
                       }
                       return null;
                     },
@@ -231,7 +231,7 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                     controller: _assetCodeController,
                     decoration: const InputDecoration(
                       labelText: 'Asset Code *',
-                      hintText: 'e.g., TDB-BEA-12',
+                      hintText: 'e.g., MCS-BEA-12',
                     ),
                     textCapitalization: TextCapitalization.characters,
                     validator: (value) {
@@ -305,7 +305,7 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                     controller: _descriptionController,
                     decoration: const InputDecoration(
                       labelText: 'Description (Optional)',
-                      hintText: 'What this specimen is for',
+                      hintText: 'What this barrel is for',
                     ),
                     maxLines: 3,
                   ),
@@ -346,7 +346,7 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                           key: const ValueKey('rental_price_field'),
                           controller: _rentalPriceController,
                           decoration: const InputDecoration(
-                            labelText: 'Hold Rate *',
+                            labelText: 'Loan Rate *',
                             hintText: '0.00',
                             prefixText: '\$ ',
                           ),
@@ -392,18 +392,18 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                     key: const ValueKey('deposit_field'),
                     controller: _depositController,
                     decoration: const InputDecoration(
-                      labelText: 'Specimen fee *',
+                      labelText: 'Barrel fee *',
                       hintText: '0.00',
                       prefixText: '\$ ',
                     ),
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Please enter a specimen fee amount';
+                        return 'Please enter a barrel fee amount';
                       }
                       final deposit = double.tryParse(value);
                       if (deposit == null || deposit < 0) {
-                        return 'Specimen fee must be 0 or greater';
+                        return 'Barrel fee must be 0 or greater';
                       }
                       return null;
                     },
@@ -439,8 +439,8 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                   TextFormField(
                     controller: _locationController,
                     decoration: const InputDecoration(
-                      labelText: 'Tide Location (Optional)',
-                      hintText: 'e.g., Tide B, bin 2',
+                      labelText: 'Sugarhouse Location (Optional)',
+                      hintText: 'e.g., Sugarhouse B, bin 2',
                     ),
                   ),
                   const SizedBox(height: 16),
@@ -496,7 +496,7 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                     child: Padding(
                       padding: const EdgeInsets.all(16),
                       child: Text(
-                        widget.equipmentId != null ? 'Update Specimen' : 'Add Specimen',
+                        widget.equipmentId != null ? 'Update Barrel' : 'Add Barrel',
                         style: const TextStyle(fontSize: 16),
                       ),
                     ),

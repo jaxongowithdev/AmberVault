@@ -1,4 +1,4 @@
-// TideBin - Backup & Restore Rest
+// MapleCask - Backup & Restore Rest
 import 'dart:convert';
 import 'dart:io';
 import 'package:path_provider/path_provider.dart';
@@ -74,13 +74,13 @@ class BackupService {
 
     final directory = await getApplicationDocumentsDirectory();
     final timestamp = DateTime.now().toIso8601String().replaceAll(':', '-').split('.')[0];
-    final filePath = '${directory.path}/tidebin_backup_$timestamp.json';
+    final filePath = '${directory.path}/maplecask_backup_$timestamp.json';
 
     final file = File(filePath);
     await file.writeAsString(jsonString);
 
     // Share the file
-    await Share.shareXFiles([XFile(filePath)], text: 'TideBin Backup');
+    await Share.shareXFiles([XFile(filePath)], text: 'MapleCask Backup');
   }
 
   /// Restore data from backup

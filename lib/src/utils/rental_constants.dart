@@ -1,4 +1,4 @@
-// TideBin - Rental Constants
+// MapleCask - Rental Constants
 class RentalConstants {
   static const String statusDraft = 'draft';
   static const String statusConfirmed = 'confirmed';
@@ -35,14 +35,14 @@ class RentalConstants {
   static const String paymentOther = 'other';
 
   static const List<String> defaultCategories = [
-    'Anemone',
-    'Urchin',
-    'Starfish',
-    'Kelp',
-    'Snail',
-    'Crab',
-    'Limpet',
-    'Other Specimens',
+    'Amber',
+    'Golden',
+    'Dark',
+    'Organic',
+    'Cream',
+    'Birch',
+    'Walnut',
+    'Other Barrels',
   ];
 
   static const String dateFormat = 'yyyy-MM-dd';

@@ -1,6 +1,6 @@
-# 📱 RentKit - Anemone App Store Submission Guide
+# 📱 RentKit - Amber App Store Submission Guide
 
-## 🎯 Complete Submission Package for Anemone Review
+## 🎯 Complete Submission Package for Amber Review
 
 **App Name:** RentKit
 **Bundle ID:** com.yourcompany.rentkit (⚠️ UPDATE from com.example.user_screen)
@@ -11,7 +11,7 @@
 
 ## 📋 GUIDELINE 2.1 - INFORMATION NEEDED RESPONSE
 
-### Template Reply for Anemone Review Team
+### Template Reply for Amber Review Team
 
 **Copy and paste this into App Store Connect "Reply to App Review" field:**
 
@@ -46,7 +46,7 @@ None. App functions identically worldwide with no geo-blocking, regional restric
 
 7. REGULATORY & AUTHORIZATION
 
-Not applicable. This is a business productivity tool for managing equipment rental operations, similar to inventory management apps, point-of-sale systems, and hold software, requiring no special licenses, certifications, medical device registration, or regulatory compliance. App provides local database management and business record-keeping for rental transactions but does not facilitate actual financial transactions, process payments, provide financial services, or require payment processor integration. No third-party content or services. No FDA, FCC, PCI DSS, or financial regulations apply. No age restrictions beyond general app store guidelines (rated 4+). Not a payment processor, financial institution, gambling, dating, or restricted-content app. Business owners are responsible for their own business licenses and regulatory compliance per their jurisdiction.
+Not applicable. This is a business productivity tool for managing equipment rental operations, similar to inventory management apps, point-of-sale systems, and loan software, requiring no special licenses, certifications, medical device registration, or regulatory compliance. App provides local database management and business record-keeping for rental transactions but does not facilitate actual financial transactions, process payments, provide financial services, or require payment processor integration. No third-party content or services. No FDA, FCC, PCI DSS, or financial regulations apply. No age restrictions beyond general app store guidelines (rated 4+). Not a payment processor, financial institution, gambling, dating, or restricted-content app. Business owners are responsible for their own business licenses and regulatory compliance per their jurisdiction.
 
 UNIQUE VALUE
 

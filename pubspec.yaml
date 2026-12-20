@@ -1,5 +1,5 @@
 name: user_screen
-description: "TideBin - Offline tide specimen book. Track specimens, collectors, holds, specimen fees, and return dates on device. No sign-in and no network."
+description: "MapleCask - Offline sugarhouse barrel book. Track barrels, sugarmakers, loans, barrel fees, and return dates on device. No sign-in and no network."
 version: 1.0.0+1
 
 environment:
