@@ -1,4 +1,4 @@
-// QuiltBay - Dashboard Screen
+// EmberKiln - Dashboard Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -22,15 +22,16 @@ class BusinessDashboard extends ConsumerWidget {
       appBar: AppBar(
         title: settingsAsync.when(
           data: (settings) => Text(settings.businessName),
-          loading: () => const Text('QuiltBay'),
-          error: (_, __) => const Text('QuiltBay'),
+          loading: () => const Text('EmberKiln'),
+          error: (_, __) => const Text('EmberKiln'),
         ),
         actions: [
           IconButton(
             key: const ValueKey('settings_button'),
             icon: const Icon(Icons.settings),
             onPressed: () {
-              Navigator.push(context, MaterialPageRoute(builder: (_) => const AppPreferences()));
+              Navigator.push(context,
+                  MaterialPageRoute(builder: (_) => const AppPreferences()));
             },
           ),
         ],
@@ -44,38 +45,42 @@ class BusinessDashboard extends ConsumerWidget {
           padding: const EdgeInsets.all(16),
           children: [
             Container(
-              padding: const EdgeInsets.all(18),
-              decoration: BoxDecoration(
-                color: const Color(0xFF6B1D3A),
-                borderRadius: BorderRadius.circular(28),
+              padding: const EdgeInsets.fromLTRB(16, 18, 16, 18),
+              decoration: const BoxDecoration(
+                color: Color(0xFF1C1917),
+                border: Border(
+                    left: BorderSide(color: Color(0xFFC2410C), width: 8)),
               ),
               child: const Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'QUILTBAY LOFT',
+                    'EMBERKILN HEARTH',
                     style: TextStyle(
-                      fontFamily: 'Palatino',
-                      letterSpacing: 2.4,
+                      fontFamily: 'Georgia',
+                      letterSpacing: 1.6,
                       fontSize: 12,
-                      color: Color(0xFFD4A017),
+                      color: Color(0xFFEA580C),
                     ),
                   ),
                   SizedBox(height: 8),
                   Text(
-                    'Blocks on the frame',
+                    'Ware on the shelf',
                     style: TextStyle(
-                      fontFamily: 'Palatino',
+                      fontFamily: 'Georgia',
                       fontSize: 28,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFFF6EFE4),
+                      color: Color(0xFFF4E4D4),
                       height: 1.05,
                     ),
                   ),
                   SizedBox(height: 6),
                   Text(
-                    'Blocks, quilters, and binds stay on this device.',
-                    style: TextStyle(fontFamily: 'Palatino', fontSize: 15, color: Color(0xFFE2D3C0)),
+                    'Ware, potters, and unloads stay on this device.',
+                    style: TextStyle(
+                        fontFamily: 'Georgia',
+                        fontSize: 15,
+                        color: Color(0xFFD6D3D1)),
                   ),
                 ],
               ),
@@ -84,39 +89,43 @@ class BusinessDashboard extends ConsumerWidget {
             equipmentAsync.when(
               data: (equipment) {
                 final total = equipment.length;
-                final ready = equipment.where((e) => e.status == RentalConstants.equipmentAvailable).length;
-                final stitching = equipment.where((e) => e.status == RentalConstants.equipmentRented).length;
-                final rest = equipment.where((e) => e.status == RentalConstants.equipmentMaintenance).length;
-                return GridView.count(
-                  crossAxisCount: 2,
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  mainAxisSpacing: 10,
-                  crossAxisSpacing: 10,
-                  childAspectRatio: 1.55,
+                final ready = equipment
+                    .where(
+                        (e) => e.status == RentalConstants.equipmentAvailable)
+                    .length;
+                final firing = equipment
+                    .where((e) => e.status == RentalConstants.equipmentRented)
+                    .length;
+                final rest = equipment
+                    .where(
+                        (e) => e.status == RentalConstants.equipmentMaintenance)
+                    .length;
+                return Column(
                   children: [
-                    _QuiltTile(label: 'Blocks', value: '$total', color: const Color(0xFF6B1D3A)),
-                    _QuiltTile(label: 'Ready', value: '$ready', color: const Color(0xFF1F7A6B)),
-                    _QuiltTile(label: 'Stitching', value: '$stitching', color: const Color(0xFFD4A017)),
-                    _QuiltTile(label: 'Rest', value: '$rest', color: const Color(0xFF8A6A58)),
+                    _KilnStat(label: 'Ware on file', value: '$total'),
+                    _KilnStat(label: 'Ready', value: '$ready'),
+                    _KilnStat(label: 'In the kiln', value: '$firing'),
+                    _KilnStat(label: 'Cooling', value: '$rest'),
                   ],
                 );
               },
               loading: () => const Center(child: CircularProgressIndicator()),
               error: (error, _) => Center(child: Text('Error: $error')),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 8),
             rentalsAsync.when(
               data: (rentals) {
-                final active = rentals.where((r) => r.status == RentalConstants.statusActive).length;
+                final active = rentals
+                    .where((r) => r.status == RentalConstants.statusActive)
+                    .length;
                 final overdue = rentals.where((r) {
                   if (r.status != RentalConstants.statusActive) return false;
                   return r.expectedReturnDate.isBefore(DateTime.now());
                 }).length;
                 return Column(
                   children: [
-                    _QuiltRow(label: 'Open orders', value: '$active'),
-                    _QuiltRow(label: 'Overdue', value: '$overdue'),
+                    _KilnStat(label: 'Open firings', value: '$active'),
+                    _KilnStat(label: 'Overdue', value: '$overdue'),
                   ],
                 );
               },
@@ -124,25 +133,35 @@ class BusinessDashboard extends ConsumerWidget {
               error: (error, _) => Text('Error: $error'),
             ),
             const SizedBox(height: 16),
-            _QuiltAction(
+            _KilnAction(
               key: const ValueKey('add_equipment_button'),
-              label: 'Add Block',
-              onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const EquipmentFormScreen())),
+              label: 'Add Piece',
+              onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (_) => const EquipmentFormScreen())),
             ),
-            _QuiltAction(
+            _KilnAction(
               key: const ValueKey('create_rental_button'),
-              label: 'Open Order',
-              onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CreateRentalScreen())),
+              label: 'Open Firing',
+              onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (_) => const CreateRentalScreen())),
             ),
-            _QuiltAction(
+            _KilnAction(
               key: const ValueKey('add_customer_button'),
-              label: 'Add Quilter',
-              onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CustomerFormScreen())),
+              label: 'Add Potter',
+              onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (_) => const CustomerFormScreen())),
             ),
-            _QuiltAction(
+            _KilnAction(
               key: const ValueKey('process_return_button'),
-              label: 'Bind Block',
-              onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const RentalListView())),
+              label: 'Unload Piece',
+              onPressed: () => Navigator.push(context,
+                  MaterialPageRoute(builder: (_) => const RentalListView())),
             ),
           ],
         ),
@@ -151,58 +170,42 @@ class BusinessDashboard extends ConsumerWidget {
   }
 }
 
-class _QuiltTile extends StatelessWidget {
+class _KilnStat extends StatelessWidget {
   final String label;
   final String value;
-  final Color color;
-  const _QuiltTile({required this.label, required this.value, required this.color});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(24)),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(label, style: const TextStyle(fontFamily: 'Palatino', color: Color(0xFFF6EFE4), fontSize: 14)),
-          const Spacer(),
-          Text(value, style: const TextStyle(fontFamily: 'Palatino', color: Color(0xFFF6EFE4), fontSize: 28, fontWeight: FontWeight.w700)),
-        ],
-      ),
-    );
-  }
-}
-
-class _QuiltRow extends StatelessWidget {
-  final String label;
-  final String value;
-  const _QuiltRow({required this.label, required this.value});
+  const _KilnStat({required this.label, required this.value});
 
   @override
   Widget build(BuildContext context) {
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFFBF6),
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: const Color(0xFFE2D3C0)),
+        color: const Color(0xFFFFF7ED),
+        border: Border.all(color: const Color(0xFFD6D3D1)),
       ),
       child: Row(
         children: [
-          Expanded(child: Text(label, style: const TextStyle(fontFamily: 'Palatino', fontSize: 16))),
-          Text(value, style: const TextStyle(fontFamily: 'Palatino', fontSize: 22, fontWeight: FontWeight.w700)),
+          Container(width: 6, height: 28, color: const Color(0xFFC2410C)),
+          const SizedBox(width: 12),
+          Expanded(
+              child: Text(label,
+                  style: const TextStyle(fontFamily: 'Georgia', fontSize: 16))),
+          Text(value,
+              style: const TextStyle(
+                  fontFamily: 'Georgia',
+                  fontSize: 22,
+                  fontWeight: FontWeight.w700)),
         ],
       ),
     );
   }
 }
 
-class _QuiltAction extends StatelessWidget {
+class _KilnAction extends StatelessWidget {
   final String label;
   final VoidCallback onPressed;
-  const _QuiltAction({super.key, required this.label, required this.onPressed});
+  const _KilnAction({super.key, required this.label, required this.onPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -210,15 +213,18 @@ class _QuiltAction extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 8),
       child: SizedBox(
         width: double.infinity,
-        child: FilledButton(
+        child: OutlinedButton(
           onPressed: onPressed,
-          style: FilledButton.styleFrom(
-            backgroundColor: const Color(0xFF1F7A6B),
-            foregroundColor: Colors.white,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+          style: OutlinedButton.styleFrom(
+            foregroundColor: const Color(0xFF1C1917),
+            side: const BorderSide(color: Color(0xFFC2410C), width: 2),
+            shape:
+                const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
             padding: const EdgeInsets.symmetric(vertical: 14),
           ),
-          child: Text(label),
+          child: Text(label,
+              style: const TextStyle(
+                  fontFamily: 'Georgia', fontWeight: FontWeight.w700)),
         ),
       ),
     );

@@ -1,4 +1,4 @@
-// QuiltBay - Loft chips
+// EmberKiln - Hearth rail
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -27,11 +27,51 @@ class MainNavigator extends ConsumerWidget {
           const _ShotTour(),
         ],
       ),
-      bottomNavigationBar: _LoftChips(
-        currentIndex: currentIndex,
-        onSelected: (index) {
-          ref.read(navigationIndexProvider.notifier).state = index;
-        },
+      bottomNavigationBar: NavigationBarTheme(
+        data: NavigationBarThemeData(
+          labelTextStyle: WidgetStateProperty.resolveWith((states) {
+            final selected = states.contains(WidgetState.selected);
+            return TextStyle(
+              fontFamily: 'Georgia',
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+              color: selected ? Colors.white : const Color(0xFFF4E4D4),
+            );
+          }),
+        ),
+        child: NavigationBar(
+          selectedIndex: currentIndex,
+          backgroundColor: const Color(0xFF1C1917),
+          indicatorColor: const Color(0xFFC2410C),
+          labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+          onDestinationSelected: (index) {
+            ref.read(navigationIndexProvider.notifier).state = index;
+          },
+          destinations: const [
+            NavigationDestination(
+              icon: Icon(Icons.local_fire_department_outlined,
+                  color: Color(0xFFF4E4D4)),
+              selectedIcon:
+                  Icon(Icons.local_fire_department, color: Colors.white),
+              label: 'Hearth',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.soup_kitchen_outlined, color: Color(0xFFF4E4D4)),
+              selectedIcon: Icon(Icons.soup_kitchen, color: Colors.white),
+              label: 'Ware',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.whatshot_outlined, color: Color(0xFFF4E4D4)),
+              selectedIcon: Icon(Icons.whatshot, color: Colors.white),
+              label: 'Firings',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.groups_outlined, color: Color(0xFFF4E4D4)),
+              selectedIcon: Icon(Icons.groups, color: Colors.white),
+              label: 'Potters',
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -63,68 +103,4 @@ class _ShotTourState extends ConsumerState<_ShotTour> {
 
   @override
   Widget build(BuildContext context) => const SizedBox.shrink();
-}
-
-class _LoftChips extends StatelessWidget {
-  const _LoftChips({required this.currentIndex, required this.onSelected});
-
-  final int currentIndex;
-  final ValueChanged<int> onSelected;
-
-  static const _items = <(IconData, String)>[
-    (Icons.cottage_outlined, 'Loft'),
-    (Icons.grid_view_rounded, 'Blocks'),
-    (Icons.assignment_outlined, 'Orders'),
-    (Icons.diversity_3_outlined, 'Quilters'),
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      color: const Color(0xFFF6EFE4),
-      padding: const EdgeInsets.fromLTRB(12, 8, 12, 16),
-      child: Row(
-        children: [
-          for (var i = 0; i < _items.length; i++)
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 4),
-                child: InkWell(
-                  onTap: () => onSelected(i),
-                  borderRadius: BorderRadius.circular(28),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(vertical: 10),
-                    decoration: BoxDecoration(
-                      color: i == currentIndex ? const Color(0xFF6B1D3A) : const Color(0xFFFFFBF6),
-                      borderRadius: BorderRadius.circular(28),
-                      border: Border.all(color: const Color(0xFFE2D3C0)),
-                    ),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          _items[i].$1,
-                          size: 18,
-                          color: i == currentIndex ? const Color(0xFFF6EFE4) : const Color(0xFF1F7A6B),
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          _items[i].$2,
-                          style: TextStyle(
-                            fontSize: 11,
-                            fontFamily: 'Palatino',
-                            fontWeight: FontWeight.w700,
-                            color: i == currentIndex ? const Color(0xFFF6EFE4) : const Color(0xFF6B1D3A),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
 }

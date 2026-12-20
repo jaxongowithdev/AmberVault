@@ -12,10 +12,10 @@
     "iap_reachable_by_reviewer": "n/a"
   },
   "notes": {
-    "demo_account": "No sign-in. First launch loads sample blocks, quilters, and orders. Review notes in com.quiltbay.blocks.json say so.",
+    "demo_account": "No sign-in. First launch loads sample ware, potters, and firings. Review notes in com.emberkiln.ware.json say so.",
     "live_backend": "No backend. Records stay in on-device SQLite.",
-    "review_notes": "Review notes name the Loft, Blocks, Orders, and Quilters chips and Settings.",
-    "screenshots_match_build": "srcs/QuiltBay-loft.png, QuiltBay-blocks.png, QuiltBay-orders.png, QuiltBay-quilters.png, and QuiltBay-loft.mov were captured from this build on an iPhone simulator with sample blocks, orders, and quilters on screen.",
+    "review_notes": "Review notes name the Hearth, Ware, Firings, and Potters bar and Settings.",
+    "screenshots_match_build": "srcs/EmberKiln-hearth.png, EmberKiln-ware.png, EmberKiln-firings.png, EmberKiln-potters.png, and EmberKiln-hearth.mov were captured from this build on an iPhone simulator with sample ware, firings, and potters on screen.",
     "account_deletion_device_test": "The app does not create a sign-in. Settings includes Clear All Data for records stored on the device.",
     "privacy_labels_match_runtime": "No sign-in, no analytics, no ads, and no network calls. The app uses a system font. The photo library purpose string is absent because the app does not read photos. App privacy nutrition labels must say data is not collected.",
     "iap_reachable_by_reviewer": "The app has no in-app purchases and no subscriptions."

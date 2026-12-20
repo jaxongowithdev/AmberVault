@@ -1,4 +1,4 @@
-// QuiltBay - Quilter Details Screen
+// EmberKiln - Potter Details Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../database/rental_database.dart';
@@ -19,7 +19,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Quilter Details'),
+        title: const Text('Potter Details'),
         actions: [
           IconButton(
             key: const ValueKey('edit_customer_button'),
@@ -62,7 +62,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
           }
 
           if (!snapshot.hasData || snapshot.data == null) {
-            return const Center(child: Text('Quilter not found'));
+            return const Center(child: Text('Potter not found'));
           }
 
           final customer = snapshot.data!;
@@ -148,7 +148,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
 
                 const Divider(),
 
-                // Order Statistics
+                // Firing Statistics
                 rentalsAsync.when(
                   data: (rentals) {
                     final customerRentals = rentals.where((r) => r.customerId == customerId).toList();
@@ -169,7 +169,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Order Statistics',
+                            'Firing Statistics',
                             style: Theme.of(context).textTheme.titleLarge,
                           ),
                           const SizedBox(height: 16),
@@ -211,7 +211,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
 
                 const Divider(),
 
-                // Active Orders
+                // Active Firings
                 rentalsAsync.when(
                   data: (rentals) {
                     final activeRentals = rentals
@@ -231,7 +231,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Active Orders',
+                            'Active Firings',
                             style: Theme.of(context).textTheme.titleLarge,
                           ),
                           const SizedBox(height: 8),
@@ -243,7 +243,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
                                 ),
                                 title: Text(rental.orderNumber),
                                 subtitle: Text(
-                                    '\$${rental.estimatedRentalCharge.toStringAsFixed(2)} | Batting: \$${rental.totalDeposit.toStringAsFixed(2)}'),
+                                    '\$${rental.estimatedRentalCharge.toStringAsFixed(2)} | Glaze: \$${rental.totalDeposit.toStringAsFixed(2)}'),
                                 trailing: Chip(
                                   label: Text(
                                     rental.status[0].toUpperCase() +
@@ -299,7 +299,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
           );
         },
         icon: const Icon(Icons.add),
-        label: const Text('Open Order'),
+        label: const Text('Open Firing'),
       ),
     );
   }
@@ -308,9 +308,9 @@ class CustomerDetailsScreen extends ConsumerWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete Quilter'),
+        title: const Text('Delete Potter'),
         content: const Text(
-          'Are you sure you want to delete this quilter? This action cannot be undone.',
+          'Are you sure you want to delete this potter? This action cannot be undone.',
         ),
         actions: [
           TextButton(
@@ -333,7 +333,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
                   Navigator.pop(context); // Store delete dialog
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text('Cannot delete: Quilter has ${activeRentals.length} active order(s)'),
+                      content: Text('Cannot delete: Potter has ${activeRentals.length} active firing(s)'),
                       backgroundColor: Colors.orange,
                     ),
                   );
@@ -347,7 +347,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
                 Navigator.pop(context); // Store dialog
                 Navigator.pop(context); // Store details screen
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Quilter deleted')),
+                  const SnackBar(content: Text('Potter deleted')),
                 );
               }
             },

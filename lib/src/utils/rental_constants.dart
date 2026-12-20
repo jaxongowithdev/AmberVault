@@ -1,4 +1,4 @@
-// QuiltBay - Rental Constants
+// EmberKiln - Rental Constants
 class RentalConstants {
   static const String statusDraft = 'draft';
   static const String statusConfirmed = 'confirmed';
@@ -35,14 +35,14 @@ class RentalConstants {
   static const String paymentOther = 'other';
 
   static const List<String> defaultCategories = [
-    'Stars',
-    'Logs',
-    'Nine Patch',
-    'Flying Geese',
-    'Borders',
-    'Sashing',
-    'Backing',
-    'Other Blocks',
+    'Bowls',
+    'Mugs',
+    'Plates',
+    'Vases',
+    'Tiles',
+    'Lids',
+    'Bisque',
+    'Other Ware',
   ];
 
   static const String dateFormat = 'yyyy-MM-dd';

@@ -1,4 +1,4 @@
-// QuiltBay - Block Details Screen
+// EmberKiln - Piece Details Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:drift/drift.dart' as drift;
@@ -44,7 +44,7 @@ class EquipmentDetailsScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Block Details'),
+        title: const Text('Piece Details'),
         actions: [
           IconButton(
             key: const ValueKey('edit_equipment_button'),
@@ -85,7 +85,7 @@ class EquipmentDetailsScreen extends ConsumerWidget {
                   children: [
                     Icon(Icons.archive),
                     SizedBox(width: 8),
-                    Text('Archive Block'),
+                    Text('Archive Piece'),
                   ],
                 ),
               ),
@@ -112,7 +112,7 @@ class EquipmentDetailsScreen extends ConsumerWidget {
           }
 
           if (!snapshot.hasData || snapshot.data == null) {
-            return const Center(child: Text('Block not found'));
+            return const Center(child: Text('Piece not found'));
           }
 
           final equipment = snapshot.data!;
@@ -298,13 +298,13 @@ class EquipmentDetailsScreen extends ConsumerWidget {
                       const SizedBox(height: 16),
                       _InfoRow(
                         icon: Icons.attach_money,
-                        label: 'Order Rate',
+                        label: 'Firing Rate',
                         value: '\$${equipment.rentalPrice.toStringAsFixed(2)} / ${equipment.pricingUnit}',
                       ),
                       const SizedBox(height: 12),
                       _InfoRow(
                         icon: Icons.account_balance_wallet,
-                        label: 'Batting',
+                        label: 'Glaze',
                         value: '\$${equipment.depositAmount.toStringAsFixed(2)}',
                       ),
                     ],
@@ -363,7 +363,7 @@ class EquipmentDetailsScreen extends ConsumerWidget {
           );
         },
         icon: const Icon(Icons.add),
-        label: const Text('Open Order'),
+        label: const Text('Open Firing'),
       ),
     );
   }
@@ -396,9 +396,9 @@ class EquipmentDetailsScreen extends ConsumerWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete Block'),
+        title: const Text('Delete Piece'),
         content: const Text(
-          'Are you sure you want to delete this block? This action cannot be undone.',
+          'Are you sure you want to delete this piece? This action cannot be undone.',
         ),
         actions: [
           TextButton(
@@ -414,7 +414,7 @@ class EquipmentDetailsScreen extends ConsumerWidget {
                 Navigator.pop(context); // Store dialog
                 Navigator.pop(context); // Store details screen
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Block deleted')),
+                  const SnackBar(content: Text('Piece deleted')),
                 );
               }
             },
@@ -474,8 +474,8 @@ class EquipmentDetailsScreen extends ConsumerWidget {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(newStatus == RentalConstants.equipmentArchived
-              ? 'Blocks archived'
-              : 'Blocks unarchived'),
+              ? 'Ware archived'
+              : 'Ware unarchived'),
         ),
       );
     }

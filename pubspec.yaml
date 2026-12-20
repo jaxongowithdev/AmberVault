@@ -1,5 +1,5 @@
 name: user_screen
-description: "QuiltBay - Offline quilt loft book. Track blocks, quilters, orders, batting, and bind dates on device. No sign-in and no network."
+description: "EmberKiln - Offline pottery kiln book. Track ware, potters, firings, glaze, and unload dates on device. No sign-in and no network."
 version: 1.0.0+1
 
 environment:
