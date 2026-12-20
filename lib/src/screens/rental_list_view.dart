@@ -1,4 +1,4 @@
-// LoomYard - Rentals List Screen
+// PollenDesk - Rentals List Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -200,14 +200,14 @@ class _RentalCard extends ConsumerWidget {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Weaver: ${customer.name}'),
+                Text('Keeper: ${customer.name}'),
                 Text('Due: ${dateFormat.format(rental.expectedReturnDate)}'),
-                Text('\$${rental.estimatedRentalCharge.toStringAsFixed(2)} | Warp: \$${rental.totalDeposit.toStringAsFixed(2)}'),
+                Text('\$${rental.estimatedRentalCharge.toStringAsFixed(2)} | Comb: \$${rental.totalDeposit.toStringAsFixed(2)}'),
               ],
             );
           },
           loading: () => const Text('Loading...'),
-          error: (_, __) => const Text('Error loading weaver'),
+          error: (_, __) => const Text('Error loading keeper'),
         ),
         trailing: Chip(
           label: Text(

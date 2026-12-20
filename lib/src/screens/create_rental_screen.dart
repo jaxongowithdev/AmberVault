@@ -1,4 +1,4 @@
-// LoomYard - Open Loan Screen
+// PollenDesk - Open Loan Screen
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -62,13 +62,13 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
     if (!_formKey.currentState!.validate()) return;
     if (_selectedCustomerId == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please select a weaver')),
+        const SnackBar(content: Text('Please select a keeper')),
       );
       return;
     }
     if (_items.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please add at least one loom')),
+        const SnackBar(content: Text('Please add at least one hive')),
       );
       return;
     }
@@ -166,20 +166,20 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
           children: [
             // Customer Selection
             Text(
-              'Weaver',
+              'Keeper',
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 8),
             customersAsync.when(
               data: (customers) {
                 if (customers.isEmpty) {
-                  return const Text('No weavers found. Add a weaver first.');
+                  return const Text('No keepers found. Add a keeper first.');
                 }
                 return DropdownButtonFormField<int>(
                   key: const ValueKey('customer_dropdown'),
                   value: _selectedCustomerId,
                   decoration: const InputDecoration(
-                    labelText: 'Select Weaver *',
+                    labelText: 'Select Keeper *',
                     prefixIcon: Icon(Icons.person),
                   ),
                   items: customers.map((customer) {
@@ -192,13 +192,13 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
                     setState(() => _selectedCustomerId = value);
                   },
                   validator: (value) {
-                    if (value == null) return 'Please select a weaver';
+                    if (value == null) return 'Please select a keeper';
                     return null;
                   },
                 );
               },
               loading: () => const LinearProgressIndicator(),
-              error: (_, __) => const Text('Error loading weavers'),
+              error: (_, __) => const Text('Error loading keepers'),
             ),
             const SizedBox(height: 24),
 
@@ -251,7 +251,7 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'Looms',
+                  'Hives',
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 TextButton.icon(
@@ -271,7 +271,7 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: const Center(
-                  child: Text('No looms added yet'),
+                  child: Text('No hives added yet'),
                 ),
               )
             else
@@ -321,7 +321,7 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
             ),
             const SizedBox(height: 8),
             _SummaryRow(
-              label: 'Warps',
+              label: 'Smokers',
               value: '\$${_totalDeposit.toStringAsFixed(2)}',
               isBold: true,
             ),
@@ -367,13 +367,13 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setDialogState) => AlertDialog(
-          title: const Text('Add Loom'),
+          title: const Text('Add Hive'),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               DropdownButtonFormField<int>(
                 value: selectedEquipmentId,
-                decoration: const InputDecoration(labelText: 'Looms'),
+                decoration: const InputDecoration(labelText: 'Hives'),
                 items: equipment
                     .where((e) => e.status == RentalConstants.equipmentAvailable)
                     .map((e) {

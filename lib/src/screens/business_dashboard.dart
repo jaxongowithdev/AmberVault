@@ -1,4 +1,4 @@
-// LoomYard - Dashboard Screen
+// PollenDesk - Dashboard Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -22,8 +22,8 @@ class BusinessDashboard extends ConsumerWidget {
       appBar: AppBar(
         title: settingsAsync.when(
           data: (settings) => Text(settings.businessName),
-          loading: () => const Text('LoomYard'),
-          error: (_, __) => const Text('LoomYard'),
+          loading: () => const Text('PollenDesk'),
+          error: (_, __) => const Text('PollenDesk'),
         ),
         actions: [
           IconButton(
@@ -44,33 +44,45 @@ class BusinessDashboard extends ConsumerWidget {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            const Text(
-              'LOOMYARD FLOOR',
-              style: TextStyle(
-                fontFamily: 'Georgia',
-                letterSpacing: 1.8,
-                fontSize: 12,
-                color: Color(0xFF6B3FA0),
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: const Color(0xFF1C1914),
+                borderRadius: BorderRadius.circular(20),
               ),
-            ),
-            const SizedBox(height: 6),
-            const Text(
-              'Looms on the floor',
-              style: TextStyle(
-                fontFamily: 'Georgia',
-                fontSize: 30,
-                fontWeight: FontWeight.w700,
-                color: Color(0xFF2C2150),
-                height: 1.05,
-              ),
-            ),
-            const SizedBox(height: 6),
-            const Text(
-              'Looms, weavers, and returns stay on this device.',
-              style: TextStyle(
-                fontFamily: 'Georgia',
-                fontSize: 15,
-                color: Color(0xFF5A4632),
+              child: const Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'POLLEN DESK',
+                    style: TextStyle(
+                      fontFamily: 'Futura',
+                      letterSpacing: 1.6,
+                      fontSize: 12,
+                      color: Color(0xFFF2C14E),
+                    ),
+                  ),
+                  SizedBox(height: 8),
+                  Text(
+                    'Hives on the yard',
+                    style: TextStyle(
+                      fontFamily: 'Futura',
+                      fontSize: 26,
+                      fontWeight: FontWeight.w700,
+                      color: Color(0xFFFFF6E4),
+                      height: 1.05,
+                    ),
+                  ),
+                  SizedBox(height: 6),
+                  Text(
+                    'Hives, keepers, and returns stay on this device.',
+                    style: TextStyle(
+                      fontFamily: 'Futura',
+                      fontSize: 14,
+                      color: Color(0xFFE6D3A8),
+                    ),
+                  ),
+                ],
               ),
             ),
             const SizedBox(height: 16),
@@ -88,18 +100,21 @@ class BusinessDashboard extends ConsumerWidget {
                     .where(
                         (e) => e.status == RentalConstants.equipmentMaintenance)
                     .length;
-                return Column(
+                return Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
                   children: [
-                    _FloorRow(label: 'Looms', value: '$total'),
-                    _FloorRow(label: 'Ready', value: '$ready'),
-                    _FloorRow(label: 'On loan', value: '$held'),
-                    _FloorRow(label: 'Resting', value: '$rest'),
+                    _YardChip(label: 'Hives', value: '$total'),
+                    _YardChip(label: 'Ready', value: '$ready'),
+                    _YardChip(label: 'On loan', value: '$held'),
+                    _YardChip(label: 'Resting', value: '$rest'),
                   ],
                 );
               },
               loading: () => const Center(child: CircularProgressIndicator()),
               error: (error, _) => Center(child: Text('Error: $error')),
             ),
+            const SizedBox(height: 8),
             rentalsAsync.when(
               data: (rentals) {
                 final active = rentals
@@ -109,26 +124,28 @@ class BusinessDashboard extends ConsumerWidget {
                   if (r.status != RentalConstants.statusActive) return false;
                   return r.expectedReturnDate.isBefore(DateTime.now());
                 }).length;
-                return Column(
+                return Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
                   children: [
-                    _FloorRow(label: 'Open loans', value: '$active'),
-                    _FloorRow(label: 'Overdue', value: '$overdue'),
+                    _YardChip(label: 'Open loans', value: '$active'),
+                    _YardChip(label: 'Overdue', value: '$overdue'),
                   ],
                 );
               },
               loading: () => const SizedBox.shrink(),
               error: (error, _) => Text('Error: $error'),
             ),
-            const SizedBox(height: 12),
-            _FloorAction(
+            const SizedBox(height: 16),
+            _YardAction(
               key: const ValueKey('add_equipment_button'),
-              label: 'Add Loom',
+              label: 'Add Hive',
               onPressed: () => Navigator.push(
                   context,
                   MaterialPageRoute(
                       builder: (_) => const EquipmentFormScreen())),
             ),
-            _FloorAction(
+            _YardAction(
               key: const ValueKey('create_rental_button'),
               label: 'Open Loan',
               onPressed: () => Navigator.push(
@@ -136,17 +153,17 @@ class BusinessDashboard extends ConsumerWidget {
                   MaterialPageRoute(
                       builder: (_) => const CreateRentalScreen())),
             ),
-            _FloorAction(
+            _YardAction(
               key: const ValueKey('add_customer_button'),
-              label: 'Add Weaver',
+              label: 'Add Keeper',
               onPressed: () => Navigator.push(
                   context,
                   MaterialPageRoute(
                       builder: (_) => const CustomerFormScreen())),
             ),
-            _FloorAction(
+            _YardAction(
               key: const ValueKey('process_return_button'),
-              label: 'Return Loom',
+              label: 'Return Hive',
               onPressed: () => Navigator.push(context,
                   MaterialPageRoute(builder: (_) => const RentalListView())),
             ),
@@ -157,33 +174,35 @@ class BusinessDashboard extends ConsumerWidget {
   }
 }
 
-class _FloorRow extends StatelessWidget {
+class _YardChip extends StatelessWidget {
   final String label;
   final String value;
-  const _FloorRow({required this.label, required this.value});
+  const _YardChip({required this.label, required this.value});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
-      decoration: const BoxDecoration(
-        border: Border(bottom: BorderSide(color: Color(0xFFDDD2C0))),
+      width: 132,
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFFFBF2),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0xFFE6D3A8)),
       ),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(
-            child: Text(label,
-                style: const TextStyle(
-                    fontFamily: 'Georgia',
-                    color: Color(0xFF2C2150),
-                    fontSize: 16)),
-          ),
+          Text(label,
+              style: const TextStyle(
+                  fontFamily: 'Futura',
+                  color: Color(0xFF5C4A32),
+                  fontSize: 13)),
+          const SizedBox(height: 4),
           Text(value,
               style: const TextStyle(
-                  fontFamily: 'Georgia',
-                  color: Color(0xFF6B3FA0),
-                  fontSize: 22,
+                  fontFamily: 'Futura',
+                  color: Color(0xFF1C1914),
+                  fontSize: 24,
                   fontWeight: FontWeight.w700)),
         ],
       ),
@@ -191,10 +210,10 @@ class _FloorRow extends StatelessWidget {
   }
 }
 
-class _FloorAction extends StatelessWidget {
+class _YardAction extends StatelessWidget {
   final String label;
   final VoidCallback onPressed;
-  const _FloorAction({super.key, required this.label, required this.onPressed});
+  const _YardAction({super.key, required this.label, required this.onPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -202,17 +221,20 @@ class _FloorAction extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 8),
       child: SizedBox(
         width: double.infinity,
-        child: TextButton(
+        child: ElevatedButton(
           onPressed: onPressed,
-          style: TextButton.styleFrom(
-            foregroundColor: const Color(0xFF2C2150),
-            backgroundColor: const Color(0xFFC9B6E4),
-            shape: const RoundedRectangleBorder(),
+          style: ElevatedButton.styleFrom(
+            backgroundColor: const Color(0xFFE0A100),
+            foregroundColor: const Color(0xFF1C1914),
+            elevation: 0,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(18),
+            ),
             padding: const EdgeInsets.symmetric(vertical: 14),
           ),
           child: Text(label,
               style: const TextStyle(
-                  fontFamily: 'Georgia', fontWeight: FontWeight.w700)),
+                  fontFamily: 'Futura', fontWeight: FontWeight.w700)),
         ),
       ),
     );

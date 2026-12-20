@@ -1,4 +1,4 @@
-// LoomYard - Weaver Details Screen
+// PollenDesk - Keeper Details Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../database/rental_database.dart';
@@ -19,7 +19,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Weaver Details'),
+        title: const Text('Keeper Details'),
         actions: [
           IconButton(
             key: const ValueKey('edit_customer_button'),
@@ -62,7 +62,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
           }
 
           if (!snapshot.hasData || snapshot.data == null) {
-            return const Center(child: Text('Weaver not found'));
+            return const Center(child: Text('Keeper not found'));
           }
 
           final customer = snapshot.data!;
@@ -243,7 +243,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
                                 ),
                                 title: Text(rental.orderNumber),
                                 subtitle: Text(
-                                    '\$${rental.estimatedRentalCharge.toStringAsFixed(2)} | Warp: \$${rental.totalDeposit.toStringAsFixed(2)}'),
+                                    '\$${rental.estimatedRentalCharge.toStringAsFixed(2)} | Comb: \$${rental.totalDeposit.toStringAsFixed(2)}'),
                                 trailing: Chip(
                                   label: Text(
                                     rental.status[0].toUpperCase() +
@@ -308,9 +308,9 @@ class CustomerDetailsScreen extends ConsumerWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete Weaver'),
+        title: const Text('Delete Keeper'),
         content: const Text(
-          'Are you sure you want to delete this weaver? This action cannot be undone.',
+          'Are you sure you want to delete this keeper? This action cannot be undone.',
         ),
         actions: [
           TextButton(
@@ -333,7 +333,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
                   Navigator.pop(context); // Store delete dialog
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text('Cannot delete: Weaver has ${activeRentals.length} active loan(s)'),
+                      content: Text('Cannot delete: Keeper has ${activeRentals.length} active loan(s)'),
                       backgroundColor: Colors.orange,
                     ),
                   );
@@ -347,7 +347,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
                 Navigator.pop(context); // Store dialog
                 Navigator.pop(context); // Store details screen
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Weaver deleted')),
+                  const SnackBar(content: Text('Keeper deleted')),
                 );
               }
             },

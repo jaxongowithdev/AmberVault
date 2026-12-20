@@ -5,10 +5,10 @@
 // 'flutter create' template.
 
 // The application's name. By default this is also the title of the Flutter window.
-PRODUCT_NAME = LoomYard
+PRODUCT_NAME = PollenDesk
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.loomyard.looms
+PRODUCT_BUNDLE_IDENTIFIER = com.pollendesk.hives
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2026 LoomYard Floor. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2026 PollenDesk Yard. All rights reserved.

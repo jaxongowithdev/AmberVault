@@ -1,4 +1,4 @@
-// LoomYard - Rental Constants
+// PollenDesk - Rental Constants
 class RentalConstants {
   static const String statusDraft = 'draft';
   static const String statusConfirmed = 'confirmed';
@@ -35,14 +35,14 @@ class RentalConstants {
   static const String paymentOther = 'other';
 
   static const List<String> defaultCategories = [
-    'Floor Looms',
-    'Table Looms',
-    'Tapestry',
-    'Rigid Heddle',
-    'Inkle',
-    'Empty Beams',
-    'Warps',
-    'Other Looms',
+    'Langstroth',
+    'Top Bar',
+    'Warre',
+    'Nucleus',
+    'Frames',
+    'Supers',
+    'Smokers',
+    'Other Hives',
   ];
 
   static const String dateFormat = 'yyyy-MM-dd';

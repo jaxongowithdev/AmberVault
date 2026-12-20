@@ -1,4 +1,4 @@
-// LoomYard - Floor tabs
+// PollenDesk - Yard rail
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -19,49 +19,65 @@ class MainNavigator extends ConsumerWidget {
       const RentalListView(),
       const CustomerDirectory(),
     ];
-    const labels = ['Floor', 'Looms', 'Loans', 'Weavers'];
+    const labels = ['Yard', 'Hives', 'Loans', 'Keepers'];
+    const icons = [
+      Icons.yard_outlined,
+      Icons.hive_outlined,
+      Icons.assignment_outlined,
+      Icons.groups_outlined,
+    ];
 
     return Scaffold(
-      body: Column(
+      body: Row(
         children: [
           Material(
-            color: const Color(0xFFF4EFE4),
+            color: const Color(0xFF1C1914),
             child: SafeArea(
-              bottom: false,
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
-                child: Row(
+              right: false,
+              child: SizedBox(
+                width: 68,
+                child: Column(
                   children: [
+                    const SizedBox(height: 12),
                     for (var i = 0; i < labels.length; i++)
-                      Expanded(
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 4, vertical: 6),
                         child: InkWell(
                           onTap: () {
                             ref.read(navigationIndexProvider.notifier).state =
                                 i;
                           },
-                          child: Padding(
-                            padding: const EdgeInsets.only(bottom: 8),
+                          borderRadius: BorderRadius.circular(16),
+                          child: Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            decoration: BoxDecoration(
+                              color: i == currentIndex
+                                  ? const Color(0xFFE0A100)
+                                  : Colors.transparent,
+                              borderRadius: BorderRadius.circular(16),
+                            ),
                             child: Column(
                               children: [
+                                Icon(
+                                  icons[i],
+                                  size: 22,
+                                  color: i == currentIndex
+                                      ? const Color(0xFF1C1914)
+                                      : const Color(0xFFF2C14E),
+                                ),
+                                const SizedBox(height: 4),
                                 Text(
                                   labels[i],
                                   style: TextStyle(
-                                    fontFamily: 'Georgia',
-                                    fontSize: 15,
-                                    fontWeight: i == currentIndex
-                                        ? FontWeight.w700
-                                        : FontWeight.w500,
+                                    fontFamily: 'Futura',
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w700,
                                     color: i == currentIndex
-                                        ? const Color(0xFF2C2150)
-                                        : const Color(0xFF6B3FA0),
+                                        ? const Color(0xFF1C1914)
+                                        : const Color(0xFFFFF6E4),
                                   ),
-                                ),
-                                const SizedBox(height: 6),
-                                Container(
-                                  height: 3,
-                                  color: i == currentIndex
-                                      ? const Color(0xFF6B3FA0)
-                                      : Colors.transparent,
                                 ),
                               ],
                             ),
@@ -73,7 +89,6 @@ class MainNavigator extends ConsumerWidget {
               ),
             ),
           ),
-          const Divider(height: 1, color: Color(0xFFDDD2C0)),
           Expanded(
             child: Stack(
               children: [
