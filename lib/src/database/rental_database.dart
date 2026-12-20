@@ -1,4 +1,4 @@
-// PollenDesk - Database Layer using Drift
+// WoolBin - Database Layer using Drift
 import 'dart:io';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
@@ -123,7 +123,7 @@ class FinancialTransactions extends Table {
 // App Settings Table
 class AppSettings extends Table {
   IntColumn get id => integer().autoIncrement()();
-  TextColumn get businessName => text().withDefault(const Constant('PollenDesk Yard'))();
+  TextColumn get businessName => text().withDefault(const Constant('WoolBin Shed'))();
   TextColumn get businessPhone => text().nullable()();
   TextColumn get businessEmail => text().nullable()();
   TextColumn get currencyCode => text().withDefault(const Constant('USD'))();
@@ -166,14 +166,14 @@ class RentalDatabase extends _$RentalDatabase {
   Future<void> _seedDefaultData() async {
     // Insert default categories
     const defaultCategories = [
-      'Langstroth',
-      'Top Bar',
-      'Warre',
-      'Nucleus',
-      'Frames',
-      'Supers',
-      'Smokers',
-      'Other Hives',
+      'Merino',
+      'Shetland',
+      'Alpaca',
+      'Roving',
+      'Batts',
+      'Locks',
+      'Clips',
+      'Other Fleeces',
     ];
 
     for (final categoryName in defaultCategories) {
@@ -326,7 +326,7 @@ class RentalDatabase extends _$RentalDatabase {
 LazyDatabase _openConnection() {
   return LazyDatabase(() async {
     final dbFolder = await getApplicationDocumentsDirectory();
-    final file = File(p.join(dbFolder.path, 'pollendesk.db'));
+    final file = File(p.join(dbFolder.path, 'woolbin.db'));
     return NativeDatabase(file);
   });
 }

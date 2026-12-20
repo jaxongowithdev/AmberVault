@@ -1,4 +1,4 @@
-// PollenDesk - Loan Details Screen
+// WoolBin - Loan Details Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:drift/drift.dart' as drift;
@@ -98,7 +98,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                   children: [
                     Icon(Icons.assignment_return),
                     SizedBox(width: 8),
-                    Text('Return Hive'),
+                    Text('Return Fleece'),
                   ],
                 ),
               ),
@@ -177,7 +177,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Keeper',
+                        'Spinner',
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                       const SizedBox(height: 8),
@@ -197,7 +197,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                           );
                         },
                         loading: () => const LinearProgressIndicator(),
-                        error: (_, __) => const Text('Error loading keeper'),
+                        error: (_, __) => const Text('Error loading spinner'),
                       ),
                     ],
                   ),
@@ -240,7 +240,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Hives',
+                        'Fleeces',
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                       const SizedBox(height: 8),
@@ -312,7 +312,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                       ],
                       const SizedBox(height: 8),
                       _SummaryRow(
-                        label: 'Smokers',
+                        label: 'Clips',
                         value: '\$${rental.totalDeposit.toStringAsFixed(2)}',
                         isBold: true,
                       ),
@@ -414,7 +414,7 @@ class RentalDetailsScreen extends ConsumerWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Hive condition at return:'),
+                const Text('Fleece condition at return:'),
                 const SizedBox(height: 8),
                 DropdownButtonFormField<String>(
                   value: selectedCondition,

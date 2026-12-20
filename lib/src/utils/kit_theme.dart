@@ -1,79 +1,79 @@
-// PollenDesk - Yard theme
+// WoolBin - Shed theme
 import 'package:flutter/material.dart';
 
 class KitTheme {
-  static const Color charcoal = Color(0xFF1C1914);
-  static const Color honey = Color(0xFFE0A100);
-  static const Color comb = Color(0xFFF2C14E);
-  static const Color cream = Color(0xFFFFF6E4);
-  static const Color bark = Color(0xFF5C4A32);
-  static const Color line = Color(0xFFE6D3A8);
+  static const Color moss = Color(0xFF2F4A3A);
+  static const Color rust = Color(0xFFB85C38);
+  static const Color fleece = Color(0xFFF6F0E4);
+  static const Color cream = Color(0xFFFBF7EF);
+  static const Color bark = Color(0xFF5A4636);
+  static const Color line = Color(0xFFD9CBB4);
 
   static ThemeData get lightTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
       scaffoldBackgroundColor: cream,
-      fontFamily: 'Futura',
+      fontFamily: 'Baskerville',
       colorScheme: const ColorScheme(
         brightness: Brightness.light,
-        primary: charcoal,
+        primary: moss,
         onPrimary: cream,
-        secondary: honey,
-        onSecondary: charcoal,
+        secondary: rust,
+        onSecondary: Colors.white,
         error: Color(0xFF9B2226),
         onError: Colors.white,
-        surface: Color(0xFFFFFBF2),
-        onSurface: charcoal,
+        surface: fleece,
+        onSurface: moss,
       ),
       appBarTheme: const AppBarTheme(
-        centerTitle: false,
+        centerTitle: true,
         elevation: 0,
         scrolledUnderElevation: 0,
-        backgroundColor: cream,
-        foregroundColor: charcoal,
+        backgroundColor: moss,
+        foregroundColor: cream,
         surfaceTintColor: Colors.transparent,
         titleTextStyle: TextStyle(
-          fontFamily: 'Futura',
+          fontFamily: 'Baskerville',
           fontSize: 22,
           fontWeight: FontWeight.w700,
-          color: charcoal,
+          color: cream,
         ),
-        iconTheme: IconThemeData(color: charcoal),
+        iconTheme: IconThemeData(color: cream),
       ),
       cardTheme: CardThemeData(
-        color: const Color(0xFFFFFBF2),
+        color: fleece,
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(16)),
+          borderRadius: BorderRadius.all(Radius.circular(8)),
           side: BorderSide(color: line),
         ),
       ),
       dividerTheme: const DividerThemeData(color: line, space: 1),
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
-        backgroundColor: honey,
-        foregroundColor: charcoal,
+        backgroundColor: rust,
+        foregroundColor: Colors.white,
         elevation: 0,
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: charcoal,
+          backgroundColor: moss,
           foregroundColor: cream,
           elevation: 0,
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: const Color(0xFFFFFBF2),
+        fillColor: fleece,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(8),
           borderSide: const BorderSide(color: line),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(8),
           borderSide: const BorderSide(color: line),
         ),
       ),
@@ -81,34 +81,34 @@ class KitTheme {
   }
 
   static ThemeData get darkTheme {
-    const night = Color(0xFF12100C);
-    const card = Color(0xFF2A241C);
+    const night = Color(0xFF17241C);
+    const card = Color(0xFF2F4A3A);
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.dark,
       scaffoldBackgroundColor: night,
-      fontFamily: 'Futura',
+      fontFamily: 'Baskerville',
       colorScheme: const ColorScheme(
         brightness: Brightness.dark,
-        primary: Color(0xFFF2C14E),
-        onPrimary: Color(0xFF12100C),
-        secondary: Color(0xFFE0A100),
-        onSecondary: Color(0xFF12100C),
+        primary: Color(0xFFF6F0E4),
+        onPrimary: Color(0xFF17241C),
+        secondary: Color(0xFFB85C38),
+        onSecondary: Colors.white,
         error: Color(0xFFFFB4AB),
         onError: Color(0xFF690005),
         surface: card,
-        onSurface: Color(0xFFFFF6E4),
+        onSurface: Color(0xFFFBF7EF),
       ),
       appBarTheme: const AppBarTheme(
-        centerTitle: false,
+        centerTitle: true,
         elevation: 0,
         backgroundColor: night,
-        foregroundColor: Color(0xFFFFF6E4),
+        foregroundColor: Color(0xFFFBF7EF),
         titleTextStyle: TextStyle(
-          fontFamily: 'Futura',
+          fontFamily: 'Baskerville',
           fontSize: 22,
           fontWeight: FontWeight.w700,
-          color: Color(0xFFFFF6E4),
+          color: Color(0xFFFBF7EF),
         ),
       ),
     );

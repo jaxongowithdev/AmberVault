@@ -1,4 +1,4 @@
-// PollenDesk - Yard rail
+// WoolBin - Shed tabs
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -19,83 +19,41 @@ class MainNavigator extends ConsumerWidget {
       const RentalListView(),
       const CustomerDirectory(),
     ];
-    const labels = ['Yard', 'Hives', 'Loans', 'Keepers'];
-    const icons = [
-      Icons.yard_outlined,
-      Icons.hive_outlined,
-      Icons.assignment_outlined,
-      Icons.groups_outlined,
-    ];
 
     return Scaffold(
-      body: Row(
+      body: Stack(
         children: [
-          Material(
-            color: const Color(0xFF1C1914),
-            child: SafeArea(
-              right: false,
-              child: SizedBox(
-                width: 68,
-                child: Column(
-                  children: [
-                    const SizedBox(height: 12),
-                    for (var i = 0; i < labels.length; i++)
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 4, vertical: 6),
-                        child: InkWell(
-                          onTap: () {
-                            ref.read(navigationIndexProvider.notifier).state =
-                                i;
-                          },
-                          borderRadius: BorderRadius.circular(16),
-                          child: Container(
-                            width: double.infinity,
-                            padding: const EdgeInsets.symmetric(vertical: 10),
-                            decoration: BoxDecoration(
-                              color: i == currentIndex
-                                  ? const Color(0xFFE0A100)
-                                  : Colors.transparent,
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                            child: Column(
-                              children: [
-                                Icon(
-                                  icons[i],
-                                  size: 22,
-                                  color: i == currentIndex
-                                      ? const Color(0xFF1C1914)
-                                      : const Color(0xFFF2C14E),
-                                ),
-                                const SizedBox(height: 4),
-                                Text(
-                                  labels[i],
-                                  style: TextStyle(
-                                    fontFamily: 'Futura',
-                                    fontSize: 10,
-                                    fontWeight: FontWeight.w700,
-                                    color: i == currentIndex
-                                        ? const Color(0xFF1C1914)
-                                        : const Color(0xFFFFF6E4),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-            ),
+          IndexedStack(index: currentIndex, children: screens),
+          const _ShotTour(),
+        ],
+      ),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: currentIndex,
+        backgroundColor: const Color(0xFFF6F0E4),
+        indicatorColor: const Color(0xFFB85C38),
+        onDestinationSelected: (index) {
+          ref.read(navigationIndexProvider.notifier).state = index;
+        },
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.warehouse_outlined),
+            selectedIcon: Icon(Icons.warehouse, color: Colors.white),
+            label: 'Shed',
           ),
-          Expanded(
-            child: Stack(
-              children: [
-                IndexedStack(index: currentIndex, children: screens),
-                const _ShotTour(),
-              ],
-            ),
+          NavigationDestination(
+            icon: Icon(Icons.inventory_2_outlined),
+            selectedIcon: Icon(Icons.inventory_2, color: Colors.white),
+            label: 'Fleeces',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.assignment_outlined),
+            selectedIcon: Icon(Icons.assignment, color: Colors.white),
+            label: 'Loans',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.groups_outlined),
+            selectedIcon: Icon(Icons.groups, color: Colors.white),
+            label: 'Spinners',
           ),
         ],
       ),

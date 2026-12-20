@@ -1,4 +1,4 @@
-// PollenDesk - Hive Details Screen
+// WoolBin - Fleece Details Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:drift/drift.dart' as drift;
@@ -44,7 +44,7 @@ class EquipmentDetailsScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Hive Details'),
+        title: const Text('Fleece Details'),
         actions: [
           IconButton(
             key: const ValueKey('edit_equipment_button'),
@@ -85,7 +85,7 @@ class EquipmentDetailsScreen extends ConsumerWidget {
                   children: [
                     Icon(Icons.archive),
                     SizedBox(width: 8),
-                    Text('Archive Hive'),
+                    Text('Archive Fleece'),
                   ],
                 ),
               ),
@@ -112,7 +112,7 @@ class EquipmentDetailsScreen extends ConsumerWidget {
           }
 
           if (!snapshot.hasData || snapshot.data == null) {
-            return const Center(child: Text('Hive not found'));
+            return const Center(child: Text('Fleece not found'));
           }
 
           final equipment = snapshot.data!;
@@ -304,7 +304,7 @@ class EquipmentDetailsScreen extends ConsumerWidget {
                       const SizedBox(height: 12),
                       _InfoRow(
                         icon: Icons.account_balance_wallet,
-                        label: 'Smokers',
+                        label: 'Clips',
                         value: '\$${equipment.depositAmount.toStringAsFixed(2)}',
                       ),
                     ],
@@ -396,9 +396,9 @@ class EquipmentDetailsScreen extends ConsumerWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete Hive'),
+        title: const Text('Delete Fleece'),
         content: const Text(
-          'Are you sure you want to delete this hive? This action cannot be undone.',
+          'Are you sure you want to delete this fleece? This action cannot be undone.',
         ),
         actions: [
           TextButton(
@@ -414,7 +414,7 @@ class EquipmentDetailsScreen extends ConsumerWidget {
                 Navigator.pop(context); // Store dialog
                 Navigator.pop(context); // Store details screen
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Hive deleted')),
+                  const SnackBar(content: Text('Fleece deleted')),
                 );
               }
             },
@@ -474,8 +474,8 @@ class EquipmentDetailsScreen extends ConsumerWidget {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(newStatus == RentalConstants.equipmentArchived
-              ? 'Hives archived'
-              : 'Hives unarchived'),
+              ? 'Fleeces archived'
+              : 'Fleeces unarchived'),
         ),
       );
     }

@@ -1,5 +1,5 @@
 name: user_screen
-description: "PollenDesk - Offline beekeeping hive book. Track hives, keepers, loans, combs, and return dates on device. No sign-in and no network."
+description: "WoolBin - Offline wool fleece book. Track fleeces, spinners, loans, clips, and return dates on device. No sign-in and no network."
 version: 1.0.0+1
 
 environment:
