@@ -1,4 +1,4 @@
-// CaskLane - Yard rail
+// ReedHarbor - Dock tabs
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -21,67 +21,48 @@ class MainNavigator extends ConsumerWidget {
     ];
 
     return Scaffold(
-      body: Row(
+      body: Stack(
         children: [
-          Material(
-            color: const Color(0xFF5C3317),
-            child: SafeArea(
-              right: false,
-              child: NavigationRail(
-                backgroundColor: const Color(0xFF5C3317),
-                selectedIndex: currentIndex,
-                onDestinationSelected: (index) {
-                  ref.read(navigationIndexProvider.notifier).state = index;
-                },
-                labelType: NavigationRailLabelType.all,
-                selectedIconTheme: const IconThemeData(color: Color(0xFFF6EBD8)),
-                unselectedIconTheme:
-                    const IconThemeData(color: Color(0xFFC47B2B)),
-                selectedLabelTextStyle: const TextStyle(
-                  fontFamily: 'Palatino',
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  color: Color(0xFFF6EBD8),
-                ),
-                unselectedLabelTextStyle: const TextStyle(
-                  fontFamily: 'Palatino',
-                  fontSize: 12,
-                  color: Color(0xFFC47B2B),
-                ),
-                indicatorColor: const Color(0xFF6B2D3C),
-                destinations: const [
-                  NavigationRailDestination(
-                    icon: Icon(Icons.warehouse_outlined),
-                    selectedIcon: Icon(Icons.warehouse),
-                    label: Text('Yard'),
-                  ),
-                  NavigationRailDestination(
-                    icon: Icon(Icons.inventory_2_outlined),
-                    selectedIcon: Icon(Icons.inventory_2),
-                    label: Text('Casks'),
-                  ),
-                  NavigationRailDestination(
-                    icon: Icon(Icons.assignment_outlined),
-                    selectedIcon: Icon(Icons.assignment),
-                    label: Text('Loans'),
-                  ),
-                  NavigationRailDestination(
-                    icon: Icon(Icons.storefront_outlined),
-                    selectedIcon: Icon(Icons.storefront),
-                    label: Text('Cellars'),
-                  ),
-                ],
-              ),
-            ),
+          IndexedStack(index: currentIndex, children: screens),
+          const _ShotTour(),
+        ],
+      ),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: currentIndex,
+        backgroundColor: const Color(0xFF0B1F3A),
+        indicatorColor: const Color(0xFF1F6F8B),
+        labelTextStyle: WidgetStateProperty.resolveWith((states) {
+          final selected = states.contains(WidgetState.selected);
+          return TextStyle(
+            fontFamily: 'Gill Sans',
+            fontSize: 12,
+            fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+            color: selected ? const Color(0xFFF3E6C8) : const Color(0xFF7FDBDA),
+          );
+        }),
+        onDestinationSelected: (index) {
+          ref.read(navigationIndexProvider.notifier).state = index;
+        },
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.anchor_outlined, color: Color(0xFF7FDBDA)),
+            selectedIcon: Icon(Icons.anchor, color: Color(0xFFF3E6C8)),
+            label: 'Dock',
           ),
-          const VerticalDivider(width: 1, color: Color(0xFF8A4B22)),
-          Expanded(
-            child: Stack(
-              children: [
-                IndexedStack(index: currentIndex, children: screens),
-                const _ShotTour(),
-              ],
-            ),
+          NavigationDestination(
+            icon: Icon(Icons.sailing_outlined, color: Color(0xFF7FDBDA)),
+            selectedIcon: Icon(Icons.sailing, color: Color(0xFFF3E6C8)),
+            label: 'Slips',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.event_note_outlined, color: Color(0xFF7FDBDA)),
+            selectedIcon: Icon(Icons.event_note, color: Color(0xFFF3E6C8)),
+            label: 'Bookings',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.badge_outlined, color: Color(0xFF7FDBDA)),
+            selectedIcon: Icon(Icons.badge, color: Color(0xFFF3E6C8)),
+            label: 'Skippers',
           ),
         ],
       ),

@@ -1,4 +1,4 @@
-// CaskLane - Rental Constants
+// ReedHarbor - Rental Constants
 class RentalConstants {
   static const String statusDraft = 'draft';
   static const String statusConfirmed = 'confirmed';
@@ -35,14 +35,14 @@ class RentalConstants {
   static const String paymentOther = 'other';
 
   static const List<String> defaultCategories = [
-    'Cider',
-    'Perry',
-    'Wine',
-    'Beer',
-    'Spirits',
-    'Empty Casks',
-    'Oak',
-    'Other Casks',
+    'Dinghies',
+    'Skiffs',
+    'Kayaks',
+    'Pontoons',
+    'Sailboats',
+    'Empty Slips',
+    'Moorings',
+    'Other Slips',
   ];
 
   static const String dateFormat = 'yyyy-MM-dd';

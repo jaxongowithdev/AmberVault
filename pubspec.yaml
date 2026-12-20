@@ -1,5 +1,5 @@
 name: user_screen
-description: "CaskLane - Offline cider cask book. Track casks, cellars, loans, oak, and return dates on device. No sign-in and no network."
+description: "ReedHarbor - Offline harbor slip book. Track slips, skippers, bookings, moorings, and return dates on device. No sign-in and no network."
 version: 1.0.0+1
 
 environment:

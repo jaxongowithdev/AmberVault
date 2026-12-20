@@ -1,4 +1,4 @@
-// CaskLane - Dashboard Screen
+// ReedHarbor - Dashboard Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -22,8 +22,8 @@ class BusinessDashboard extends ConsumerWidget {
       appBar: AppBar(
         title: settingsAsync.when(
           data: (settings) => Text(settings.businessName),
-          loading: () => const Text('CaskLane'),
-          error: (_, __) => const Text('CaskLane'),
+          loading: () => const Text('ReedHarbor'),
+          error: (_, __) => const Text('ReedHarbor'),
         ),
         actions: [
           IconButton(
@@ -45,43 +45,41 @@ class BusinessDashboard extends ConsumerWidget {
           padding: const EdgeInsets.all(16),
           children: [
             Container(
-              padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
-              decoration: const BoxDecoration(
-                color: Color(0xFF5C3317),
-                border: Border(
-                  left: BorderSide(color: Color(0xFFC47B2B), width: 8),
-                ),
+              padding: const EdgeInsets.all(18),
+              decoration: BoxDecoration(
+                color: const Color(0xFF0B1F3A),
+                borderRadius: BorderRadius.circular(16),
               ),
               child: const Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'CASKLANE YARD',
+                    'REEDHARBOR DOCK',
                     style: TextStyle(
-                      fontFamily: 'Palatino',
-                      letterSpacing: 2.2,
+                      fontFamily: 'Gill Sans',
+                      letterSpacing: 1.6,
                       fontSize: 12,
-                      color: Color(0xFFC47B2B),
+                      color: Color(0xFF7FDBDA),
                     ),
                   ),
                   SizedBox(height: 8),
                   Text(
-                    'Casks on the racks',
+                    'Slips along the pier',
                     style: TextStyle(
-                      fontFamily: 'Palatino',
+                      fontFamily: 'Gill Sans',
                       fontSize: 28,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFFF6EBD8),
+                      color: Color(0xFFF3E6C8),
                       height: 1.05,
                     ),
                   ),
                   SizedBox(height: 6),
                   Text(
-                    'Casks, cellars, and returns stay on this device.',
+                    'Slips, skippers, and returns stay on this device.',
                     style: TextStyle(
-                        fontFamily: 'Palatino',
+                        fontFamily: 'Gill Sans',
                         fontSize: 15,
-                        color: Color(0xFFE2D0B4)),
+                        color: Color(0xFFD5C7A3)),
                   ),
                 ],
               ),
@@ -101,19 +99,21 @@ class BusinessDashboard extends ConsumerWidget {
                     .where(
                         (e) => e.status == RentalConstants.equipmentMaintenance)
                     .length;
-                return Column(
+                return Wrap(
+                  spacing: 10,
+                  runSpacing: 10,
                   children: [
-                    _YardStat(label: 'Casks', value: '$total'),
-                    _YardStat(label: 'Ready', value: '$ready'),
-                    _YardStat(label: 'On loan', value: '$held'),
-                    _YardStat(label: 'Resting', value: '$rest'),
+                    _DockTile(label: 'Slips', value: '$total'),
+                    _DockTile(label: 'Ready', value: '$ready'),
+                    _DockTile(label: 'Booked', value: '$held'),
+                    _DockTile(label: 'Resting', value: '$rest'),
                   ],
                 );
               },
               loading: () => const Center(child: CircularProgressIndicator()),
               error: (error, _) => Center(child: Text('Error: $error')),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 12),
             rentalsAsync.when(
               data: (rentals) {
                 final active = rentals
@@ -123,44 +123,46 @@ class BusinessDashboard extends ConsumerWidget {
                   if (r.status != RentalConstants.statusActive) return false;
                   return r.expectedReturnDate.isBefore(DateTime.now());
                 }).length;
-                return Column(
+                return Row(
                   children: [
-                    _YardStat(label: 'Open loans', value: '$active'),
-                    _YardStat(label: 'Overdue', value: '$overdue'),
+                    Expanded(
+                        child: _DockTile(label: 'Open bookings', value: '$active')),
+                    const SizedBox(width: 10),
+                    Expanded(child: _DockTile(label: 'Overdue', value: '$overdue')),
                   ],
                 );
               },
               loading: () => const SizedBox.shrink(),
               error: (error, _) => Text('Error: $error'),
             ),
-            const SizedBox(height: 12),
-            _YardAction(
+            const SizedBox(height: 16),
+            _DockAction(
               key: const ValueKey('add_equipment_button'),
-              label: 'Add Cask',
+              label: 'Add Slip',
               onPressed: () => Navigator.push(
                   context,
                   MaterialPageRoute(
                       builder: (_) => const EquipmentFormScreen())),
             ),
-            _YardAction(
+            _DockAction(
               key: const ValueKey('create_rental_button'),
-              label: 'Open Loan',
+              label: 'Open Booking',
               onPressed: () => Navigator.push(
                   context,
                   MaterialPageRoute(
                       builder: (_) => const CreateRentalScreen())),
             ),
-            _YardAction(
+            _DockAction(
               key: const ValueKey('add_customer_button'),
-              label: 'Add Cellar',
+              label: 'Add Skipper',
               onPressed: () => Navigator.push(
                   context,
                   MaterialPageRoute(
                       builder: (_) => const CustomerFormScreen())),
             ),
-            _YardAction(
+            _DockAction(
               key: const ValueKey('process_return_button'),
-              label: 'Return Cask',
+              label: 'Return Slip',
               onPressed: () => Navigator.push(context,
                   MaterialPageRoute(builder: (_) => const RentalListView())),
             ),
@@ -171,36 +173,35 @@ class BusinessDashboard extends ConsumerWidget {
   }
 }
 
-class _YardStat extends StatelessWidget {
+class _DockTile extends StatelessWidget {
   final String label;
   final String value;
-  const _YardStat({required this.label, required this.value});
+  const _DockTile({required this.label, required this.value});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      width: (MediaQuery.of(context).size.width - 42) / 2,
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFF8EE),
-        border: Border.all(color: const Color(0xFFE2D0B4)),
+        color: const Color(0xFFFFF8EA),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: const Color(0xFFD5C7A3)),
       ),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(width: 10, height: 28, color: const Color(0xFFC47B2B)),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Text(label,
-                style: const TextStyle(
-                    fontFamily: 'Palatino',
-                    color: Color(0xFF5C3317),
-                    fontSize: 16)),
-          ),
+          Text(label,
+              style: const TextStyle(
+                  fontFamily: 'Gill Sans',
+                  color: Color(0xFF1F6F8B),
+                  fontSize: 14)),
+          const SizedBox(height: 8),
           Text(value,
               style: const TextStyle(
-                  fontFamily: 'Palatino',
-                  color: Color(0xFF6B2D3C),
-                  fontSize: 24,
+                  fontFamily: 'Gill Sans',
+                  color: Color(0xFF0B1F3A),
+                  fontSize: 28,
                   fontWeight: FontWeight.w700)),
         ],
       ),
@@ -208,10 +209,10 @@ class _YardStat extends StatelessWidget {
   }
 }
 
-class _YardAction extends StatelessWidget {
+class _DockAction extends StatelessWidget {
   final String label;
   final VoidCallback onPressed;
-  const _YardAction({super.key, required this.label, required this.onPressed});
+  const _DockAction({super.key, required this.label, required this.onPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -219,17 +220,18 @@ class _YardAction extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 8),
       child: SizedBox(
         width: double.infinity,
-        child: OutlinedButton(
+        child: FilledButton(
           onPressed: onPressed,
-          style: OutlinedButton.styleFrom(
-            foregroundColor: const Color(0xFF5C3317),
-            side: const BorderSide(color: Color(0xFF8A4B22), width: 1.4),
-            shape: const RoundedRectangleBorder(),
+          style: FilledButton.styleFrom(
+            backgroundColor: const Color(0xFF1F6F8B),
+            foregroundColor: Colors.white,
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             padding: const EdgeInsets.symmetric(vertical: 14),
           ),
           child: Text(label,
               style: const TextStyle(
-                  fontFamily: 'Palatino', fontWeight: FontWeight.w700)),
+                  fontFamily: 'Gill Sans', fontWeight: FontWeight.w700)),
         ),
       ),
     );

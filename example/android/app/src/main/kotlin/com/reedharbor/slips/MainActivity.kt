@@ -1,4 +1,4 @@
-package com.casklane.casks
+package com.reedharbor.slips
 
 import io.flutter.embedding.android.FlutterActivity
 
