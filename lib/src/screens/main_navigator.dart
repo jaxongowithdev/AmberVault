@@ -1,4 +1,4 @@
-// InkHarbor - Floor tabs
+// QuiltBay - Loft chips
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -27,43 +27,11 @@ class MainNavigator extends ConsumerWidget {
           const _ShotTour(),
         ],
       ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: currentIndex,
-        backgroundColor: const Color(0xFF1A1A1A),
-        indicatorColor: const Color(0xFFC23B22),
-        labelTextStyle: WidgetStateProperty.resolveWith((states) {
-          final selected = states.contains(WidgetState.selected);
-          return TextStyle(
-            fontFamily: 'American Typewriter',
-            fontSize: 12,
-            color: selected ? Colors.white : const Color(0xFFD8CBB4),
-          );
-        }),
-        onDestinationSelected: (index) {
+      bottomNavigationBar: _LoftChips(
+        currentIndex: currentIndex,
+        onSelected: (index) {
           ref.read(navigationIndexProvider.notifier).state = index;
         },
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.print_outlined, color: Color(0xFFD8CBB4)),
-            selectedIcon: Icon(Icons.print, color: Colors.white),
-            label: 'Floor',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.grid_on_outlined, color: Color(0xFFD8CBB4)),
-            selectedIcon: Icon(Icons.grid_on, color: Colors.white),
-            label: 'Plates',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.article_outlined, color: Color(0xFFD8CBB4)),
-            selectedIcon: Icon(Icons.article, color: Colors.white),
-            label: 'Jobs',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.people_outline, color: Color(0xFFD8CBB4)),
-            selectedIcon: Icon(Icons.people, color: Colors.white),
-            label: 'Clients',
-          ),
-        ],
       ),
     );
   }
@@ -95,4 +63,68 @@ class _ShotTourState extends ConsumerState<_ShotTour> {
 
   @override
   Widget build(BuildContext context) => const SizedBox.shrink();
+}
+
+class _LoftChips extends StatelessWidget {
+  const _LoftChips({required this.currentIndex, required this.onSelected});
+
+  final int currentIndex;
+  final ValueChanged<int> onSelected;
+
+  static const _items = <(IconData, String)>[
+    (Icons.cottage_outlined, 'Loft'),
+    (Icons.grid_view_rounded, 'Blocks'),
+    (Icons.assignment_outlined, 'Orders'),
+    (Icons.diversity_3_outlined, 'Quilters'),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      color: const Color(0xFFF6EFE4),
+      padding: const EdgeInsets.fromLTRB(12, 8, 12, 16),
+      child: Row(
+        children: [
+          for (var i = 0; i < _items.length; i++)
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                child: InkWell(
+                  onTap: () => onSelected(i),
+                  borderRadius: BorderRadius.circular(28),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    decoration: BoxDecoration(
+                      color: i == currentIndex ? const Color(0xFF6B1D3A) : const Color(0xFFFFFBF6),
+                      borderRadius: BorderRadius.circular(28),
+                      border: Border.all(color: const Color(0xFFE2D3C0)),
+                    ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          _items[i].$1,
+                          size: 18,
+                          color: i == currentIndex ? const Color(0xFFF6EFE4) : const Color(0xFF1F7A6B),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          _items[i].$2,
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontFamily: 'Palatino',
+                            fontWeight: FontWeight.w700,
+                            color: i == currentIndex ? const Color(0xFFF6EFE4) : const Color(0xFF6B1D3A),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
 }

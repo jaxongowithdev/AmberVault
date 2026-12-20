@@ -1,4 +1,4 @@
-// InkHarbor - Rental Constants
+// QuiltBay - Rental Constants
 class RentalConstants {
   static const String statusDraft = 'draft';
   static const String statusConfirmed = 'confirmed';
@@ -35,14 +35,14 @@ class RentalConstants {
   static const String paymentOther = 'other';
 
   static const List<String> defaultCategories = [
-    'Wood Type',
-    'Metal Type',
-    'Cuts',
+    'Stars',
+    'Logs',
+    'Nine Patch',
+    'Flying Geese',
     'Borders',
-    'Ornaments',
-    'Inks',
-    'Paper',
-    'Other Plates',
+    'Sashing',
+    'Backing',
+    'Other Blocks',
   ];
 
   static const String dateFormat = 'yyyy-MM-dd';

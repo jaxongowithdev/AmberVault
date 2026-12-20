@@ -1,4 +1,4 @@
-// InkHarbor - Database Layer using Drift
+// QuiltBay - Database Layer using Drift
 import 'dart:io';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
@@ -52,7 +52,7 @@ class Customers extends Table {
   DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
 }
 
-// Rental Jobs Table
+// Rental Orders Table
 class RentalOrders extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get orderNumber => text().unique().withLength(min: 1, max: 50)();
@@ -123,7 +123,7 @@ class FinancialTransactions extends Table {
 // App Settings Table
 class AppSettings extends Table {
   IntColumn get id => integer().autoIncrement()();
-  TextColumn get businessName => text().withDefault(const Constant('InkHarbor Floor'))();
+  TextColumn get businessName => text().withDefault(const Constant('QuiltBay Loft'))();
   TextColumn get businessPhone => text().nullable()();
   TextColumn get businessEmail => text().nullable()();
   TextColumn get currencyCode => text().withDefault(const Constant('USD'))();
@@ -166,14 +166,14 @@ class RentalDatabase extends _$RentalDatabase {
   Future<void> _seedDefaultData() async {
     // Insert default categories
     const defaultCategories = [
-      'Wood Type',
-      'Metal Type',
-      'Cuts',
+      'Stars',
+      'Logs',
+      'Nine Patch',
+      'Flying Geese',
       'Borders',
-      'Ornaments',
-      'Inks',
-      'Paper',
-      'Other Plates',
+      'Sashing',
+      'Backing',
+      'Other Blocks',
     ];
 
     for (final categoryName in defaultCategories) {
@@ -247,7 +247,7 @@ class RentalDatabase extends _$RentalDatabase {
     return (delete(customers)..where((c) => c.id.equals(id))).go();
   }
 
-  // Rental Job Queries
+  // Rental Order Queries
   Future<List<RentalOrder>> getAllRentalOrders() {
     return select(rentalOrders).get();
   }
@@ -326,7 +326,7 @@ class RentalDatabase extends _$RentalDatabase {
 LazyDatabase _openConnection() {
   return LazyDatabase(() async {
     final dbFolder = await getApplicationDocumentsDirectory();
-    final file = File(p.join(dbFolder.path, 'inkharbor.db'));
+    final file = File(p.join(dbFolder.path, 'quiltbay.db'));
     return NativeDatabase(file);
   });
 }

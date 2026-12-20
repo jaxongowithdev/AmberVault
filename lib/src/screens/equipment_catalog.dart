@@ -1,4 +1,4 @@
-// InkHarbor - Equipment List Screen
+// QuiltBay - Equipment List Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -25,7 +25,7 @@ class _EquipmentCatalogState extends ConsumerState<EquipmentCatalog> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Plates'),
+        title: const Text('Blocks'),
         actions: [
           PopupMenuButton<String>(
             icon: const Icon(Icons.filter_list),
@@ -46,11 +46,11 @@ class _EquipmentCatalogState extends ConsumerState<EquipmentCatalog> {
               ),
               const PopupMenuItem(
                 value: RentalConstants.equipmentRented,
-                child: Text('Printing'),
+                child: Text('Stitching'),
               ),
               const PopupMenuItem(
                 value: RentalConstants.equipmentMaintenance,
-                child: Text('Idle'),
+                child: Text('Rest'),
               ),
             ],
           ),
@@ -64,7 +64,7 @@ class _EquipmentCatalogState extends ConsumerState<EquipmentCatalog> {
             child: TextField(
               key: const ValueKey('equipment_search_field'),
               decoration: const InputDecoration(
-                hintText: 'Search plates...',
+                hintText: 'Search blocks...',
                 prefixIcon: Icon(Icons.search),
               ),
               onChanged: (value) {
@@ -146,7 +146,7 @@ class _EquipmentCatalogState extends ConsumerState<EquipmentCatalog> {
                         Icon(Icons.inventory_2_outlined, size: 64, color: Colors.grey[400]),
                         const SizedBox(height: 16),
                         Text(
-                          'No plates found',
+                          'No blocks found',
                           style: Theme.of(context).textTheme.titleMedium,
                         ),
                         const SizedBox(height: 8),

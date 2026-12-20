@@ -1,4 +1,4 @@
-// InkHarbor - Plate Details Screen
+// QuiltBay - Block Details Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:drift/drift.dart' as drift;
@@ -44,7 +44,7 @@ class EquipmentDetailsScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Plate Details'),
+        title: const Text('Block Details'),
         actions: [
           IconButton(
             key: const ValueKey('edit_equipment_button'),
@@ -75,7 +75,7 @@ class EquipmentDetailsScreen extends ConsumerWidget {
                   children: [
                     Icon(Icons.build),
                     SizedBox(width: 8),
-                    Text('Mark Idle'),
+                    Text('Mark Rest'),
                   ],
                 ),
               ),
@@ -85,7 +85,7 @@ class EquipmentDetailsScreen extends ConsumerWidget {
                   children: [
                     Icon(Icons.archive),
                     SizedBox(width: 8),
-                    Text('Archive Plate'),
+                    Text('Archive Block'),
                   ],
                 ),
               ),
@@ -112,7 +112,7 @@ class EquipmentDetailsScreen extends ConsumerWidget {
           }
 
           if (!snapshot.hasData || snapshot.data == null) {
-            return const Center(child: Text('Plate not found'));
+            return const Center(child: Text('Block not found'));
           }
 
           final equipment = snapshot.data!;
@@ -298,13 +298,13 @@ class EquipmentDetailsScreen extends ConsumerWidget {
                       const SizedBox(height: 16),
                       _InfoRow(
                         icon: Icons.attach_money,
-                        label: 'Job Rate',
+                        label: 'Order Rate',
                         value: '\$${equipment.rentalPrice.toStringAsFixed(2)} / ${equipment.pricingUnit}',
                       ),
                       const SizedBox(height: 12),
                       _InfoRow(
                         icon: Icons.account_balance_wallet,
-                        label: 'Ink Charge',
+                        label: 'Batting',
                         value: '\$${equipment.depositAmount.toStringAsFixed(2)}',
                       ),
                     ],
@@ -363,7 +363,7 @@ class EquipmentDetailsScreen extends ConsumerWidget {
           );
         },
         icon: const Icon(Icons.add),
-        label: const Text('Open Job'),
+        label: const Text('Open Order'),
       ),
     );
   }
@@ -396,9 +396,9 @@ class EquipmentDetailsScreen extends ConsumerWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete Plate'),
+        title: const Text('Delete Block'),
         content: const Text(
-          'Are you sure you want to delete this plate? This action cannot be undone.',
+          'Are you sure you want to delete this block? This action cannot be undone.',
         ),
         actions: [
           TextButton(
@@ -414,7 +414,7 @@ class EquipmentDetailsScreen extends ConsumerWidget {
                 Navigator.pop(context); // Store dialog
                 Navigator.pop(context); // Store details screen
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Plate deleted')),
+                  const SnackBar(content: Text('Block deleted')),
                 );
               }
             },
@@ -474,8 +474,8 @@ class EquipmentDetailsScreen extends ConsumerWidget {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(newStatus == RentalConstants.equipmentArchived
-              ? 'Plates archived'
-              : 'Plates unarchived'),
+              ? 'Blocks archived'
+              : 'Blocks unarchived'),
         ),
       );
     }

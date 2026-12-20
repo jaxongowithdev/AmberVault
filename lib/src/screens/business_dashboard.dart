@@ -1,4 +1,4 @@
-// InkHarbor - Dashboard Screen
+// QuiltBay - Dashboard Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -22,8 +22,8 @@ class BusinessDashboard extends ConsumerWidget {
       appBar: AppBar(
         title: settingsAsync.when(
           data: (settings) => Text(settings.businessName),
-          loading: () => const Text('InkHarbor'),
-          error: (_, __) => const Text('InkHarbor'),
+          loading: () => const Text('QuiltBay'),
+          error: (_, __) => const Text('QuiltBay'),
         ),
         actions: [
           IconButton(
@@ -43,44 +43,62 @@ class BusinessDashboard extends ConsumerWidget {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            const Text(
-              'INKHARBOR',
-              style: TextStyle(
-                fontFamily: 'American Typewriter',
-                letterSpacing: 4,
-                fontSize: 13,
-                color: Color(0xFFC23B22),
+            Container(
+              padding: const EdgeInsets.all(18),
+              decoration: BoxDecoration(
+                color: const Color(0xFF6B1D3A),
+                borderRadius: BorderRadius.circular(28),
               ),
-            ),
-            const SizedBox(height: 4),
-            const Text(
-              'Press floor',
-              style: TextStyle(
-                fontFamily: 'American Typewriter',
-                fontSize: 34,
-                fontWeight: FontWeight.w700,
-                height: 1,
+              child: const Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'QUILTBAY LOFT',
+                    style: TextStyle(
+                      fontFamily: 'Palatino',
+                      letterSpacing: 2.4,
+                      fontSize: 12,
+                      color: Color(0xFFD4A017),
+                    ),
+                  ),
+                  SizedBox(height: 8),
+                  Text(
+                    'Blocks on the frame',
+                    style: TextStyle(
+                      fontFamily: 'Palatino',
+                      fontSize: 28,
+                      fontWeight: FontWeight.w700,
+                      color: Color(0xFFF6EFE4),
+                      height: 1.05,
+                    ),
+                  ),
+                  SizedBox(height: 6),
+                  Text(
+                    'Blocks, quilters, and binds stay on this device.',
+                    style: TextStyle(fontFamily: 'Palatino', fontSize: 15, color: Color(0xFFE2D3C0)),
+                  ),
+                ],
               ),
-            ),
-            const SizedBox(height: 6),
-            const Divider(thickness: 2, color: Color(0xFF1A1A1A)),
-            const Text(
-              'Plates, clients, and filed jobs stay on this device.',
-              style: TextStyle(fontFamily: 'American Typewriter', fontSize: 15),
             ),
             const SizedBox(height: 16),
             equipmentAsync.when(
               data: (equipment) {
                 final total = equipment.length;
                 final ready = equipment.where((e) => e.status == RentalConstants.equipmentAvailable).length;
-                final printing = equipment.where((e) => e.status == RentalConstants.equipmentRented).length;
-                final idle = equipment.where((e) => e.status == RentalConstants.equipmentMaintenance).length;
-                return Column(
+                final stitching = equipment.where((e) => e.status == RentalConstants.equipmentRented).length;
+                final rest = equipment.where((e) => e.status == RentalConstants.equipmentMaintenance).length;
+                return GridView.count(
+                  crossAxisCount: 2,
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  mainAxisSpacing: 10,
+                  crossAxisSpacing: 10,
+                  childAspectRatio: 1.55,
                   children: [
-                    _InkRow(label: 'Plates on the floor', value: '$total'),
-                    _InkRow(label: 'Ready', value: '$ready'),
-                    _InkRow(label: 'Printing', value: '$printing'),
-                    _InkRow(label: 'Idle', value: '$idle'),
+                    _QuiltTile(label: 'Blocks', value: '$total', color: const Color(0xFF6B1D3A)),
+                    _QuiltTile(label: 'Ready', value: '$ready', color: const Color(0xFF1F7A6B)),
+                    _QuiltTile(label: 'Stitching', value: '$stitching', color: const Color(0xFFD4A017)),
+                    _QuiltTile(label: 'Rest', value: '$rest', color: const Color(0xFF8A6A58)),
                   ],
                 );
               },
@@ -97,8 +115,8 @@ class BusinessDashboard extends ConsumerWidget {
                 }).length;
                 return Column(
                   children: [
-                    _InkRow(label: 'Open jobs', value: '$active'),
-                    _InkRow(label: 'Overdue', value: '$overdue'),
+                    _QuiltRow(label: 'Open orders', value: '$active'),
+                    _QuiltRow(label: 'Overdue', value: '$overdue'),
                   ],
                 );
               },
@@ -106,31 +124,25 @@ class BusinessDashboard extends ConsumerWidget {
               error: (error, _) => Text('Error: $error'),
             ),
             const SizedBox(height: 16),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                _InkAction(
-                  key: const ValueKey('add_equipment_button'),
-                  label: 'Add Plate',
-                  onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const EquipmentFormScreen())),
-                ),
-                _InkAction(
-                  key: const ValueKey('create_rental_button'),
-                  label: 'Open Job',
-                  onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CreateRentalScreen())),
-                ),
-                _InkAction(
-                  key: const ValueKey('add_customer_button'),
-                  label: 'Add Client',
-                  onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CustomerFormScreen())),
-                ),
-                _InkAction(
-                  key: const ValueKey('process_return_button'),
-                  label: 'File Plate',
-                  onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const RentalListView())),
-                ),
-              ],
+            _QuiltAction(
+              key: const ValueKey('add_equipment_button'),
+              label: 'Add Block',
+              onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const EquipmentFormScreen())),
+            ),
+            _QuiltAction(
+              key: const ValueKey('create_rental_button'),
+              label: 'Open Order',
+              onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CreateRentalScreen())),
+            ),
+            _QuiltAction(
+              key: const ValueKey('add_customer_button'),
+              label: 'Add Quilter',
+              onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CustomerFormScreen())),
+            ),
+            _QuiltAction(
+              key: const ValueKey('process_return_button'),
+              label: 'Bind Block',
+              onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const RentalListView())),
             ),
           ],
         ),
@@ -139,43 +151,75 @@ class BusinessDashboard extends ConsumerWidget {
   }
 }
 
-class _InkRow extends StatelessWidget {
+class _QuiltTile extends StatelessWidget {
   final String label;
   final String value;
-  const _InkRow({required this.label, required this.value});
+  final Color color;
+  const _QuiltTile({required this.label, required this.value, required this.color});
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
-      child: Row(
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(24)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(child: Text(label, style: const TextStyle(fontFamily: 'American Typewriter', fontSize: 18))),
-          Text(value, style: const TextStyle(fontFamily: 'American Typewriter', fontSize: 24, fontWeight: FontWeight.w700)),
+          Text(label, style: const TextStyle(fontFamily: 'Palatino', color: Color(0xFFF6EFE4), fontSize: 14)),
+          const Spacer(),
+          Text(value, style: const TextStyle(fontFamily: 'Palatino', color: Color(0xFFF6EFE4), fontSize: 28, fontWeight: FontWeight.w700)),
         ],
       ),
     );
   }
 }
 
-class _InkAction extends StatelessWidget {
+class _QuiltRow extends StatelessWidget {
   final String label;
-  final VoidCallback onPressed;
-  const _InkAction({super.key, required this.label, required this.onPressed});
+  final String value;
+  const _QuiltRow({required this.label, required this.value});
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: (MediaQuery.of(context).size.width - 40) / 2,
-      child: FilledButton(
-        onPressed: onPressed,
-        style: FilledButton.styleFrom(
-          backgroundColor: const Color(0xFF1A1A1A),
-          foregroundColor: const Color(0xFFF4EFE4),
-          shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
-          padding: const EdgeInsets.symmetric(vertical: 14),
+    return Container(
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFFFBF6),
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: const Color(0xFFE2D3C0)),
+      ),
+      child: Row(
+        children: [
+          Expanded(child: Text(label, style: const TextStyle(fontFamily: 'Palatino', fontSize: 16))),
+          Text(value, style: const TextStyle(fontFamily: 'Palatino', fontSize: 22, fontWeight: FontWeight.w700)),
+        ],
+      ),
+    );
+  }
+}
+
+class _QuiltAction extends StatelessWidget {
+  final String label;
+  final VoidCallback onPressed;
+  const _QuiltAction({super.key, required this.label, required this.onPressed});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: SizedBox(
+        width: double.infinity,
+        child: FilledButton(
+          onPressed: onPressed,
+          style: FilledButton.styleFrom(
+            backgroundColor: const Color(0xFF1F7A6B),
+            foregroundColor: Colors.white,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+            padding: const EdgeInsets.symmetric(vertical: 14),
+          ),
+          child: Text(label),
         ),
-        child: Text(label),
       ),
     );
   }

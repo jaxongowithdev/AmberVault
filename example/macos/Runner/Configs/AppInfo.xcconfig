@@ -5,10 +5,10 @@
 // 'flutter create' template.
 
 // The application's name. By default this is also the title of the Flutter window.
-PRODUCT_NAME = InkHarbor
+PRODUCT_NAME = QuiltBay
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.inkharbor.plates
+PRODUCT_BUNDLE_IDENTIFIER = com.quiltbay.blocks
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2026 InkHarbor Floor. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2026 QuiltBay Floor. All rights reserved.

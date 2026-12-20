@@ -1,4 +1,4 @@
-package com.inkharbor.plates
+package com.quiltbay.blocks
 
 import io.flutter.embedding.android.FlutterActivity
 
