@@ -1,4 +1,4 @@
-package com.maplecask.barrels
+package com.copperstill.stills
 
 import io.flutter.embedding.android.FlutterActivity
 

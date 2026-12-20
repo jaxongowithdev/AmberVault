@@ -1,4 +1,4 @@
-// MapleCask - Sugarhouse tabs
+// CopperStill - Stillhouse tabs
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -19,39 +19,64 @@ class MainNavigator extends ConsumerWidget {
       const RentalListView(),
       const CustomerDirectory(),
     ];
+    const labels = ['Stillhouse', 'Stills', 'Batches', 'Distillers'];
 
     return Scaffold(
-      body: Stack(
+      body: Column(
         children: [
-          IndexedStack(index: currentIndex, children: screens),
-          const _ShotTour(),
-        ],
-      ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: currentIndex,
-        onDestinationSelected: (index) {
-          ref.read(navigationIndexProvider.notifier).state = index;
-        },
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.cabin_outlined),
-            selectedIcon: Icon(Icons.cabin),
-            label: 'Sugarhouse',
+          SafeArea(
+            bottom: false,
+            child: Container(
+              color: const Color(0xFFFBF6EE),
+              padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
+              child: Row(
+                children: [
+                  for (var i = 0; i < labels.length; i++)
+                    Expanded(
+                      child: InkWell(
+                        onTap: () {
+                          ref.read(navigationIndexProvider.notifier).state = i;
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.only(bottom: 8, top: 6),
+                          decoration: BoxDecoration(
+                            border: Border(
+                              bottom: BorderSide(
+                                color: currentIndex == i
+                                    ? const Color(0xFFB87333)
+                                    : Colors.transparent,
+                                width: 3,
+                              ),
+                            ),
+                          ),
+                          child: Text(
+                            labels[i],
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontFamily: 'Palatino',
+                              fontSize: 13,
+                              fontWeight: currentIndex == i
+                                  ? FontWeight.w700
+                                  : FontWeight.w500,
+                              color: currentIndex == i
+                                  ? const Color(0xFFB87333)
+                                  : const Color(0xFF78716C),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
           ),
-          NavigationDestination(
-            icon: Icon(Icons.inventory_2_outlined),
-            selectedIcon: Icon(Icons.inventory_2),
-            label: 'Barrels',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.assignment_outlined),
-            selectedIcon: Icon(Icons.assignment),
-            label: 'Loans',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.people_outline),
-            selectedIcon: Icon(Icons.people),
-            label: 'Sugarmakers',
+          Expanded(
+            child: Stack(
+              children: [
+                IndexedStack(index: currentIndex, children: screens),
+                const _ShotTour(),
+              ],
+            ),
           ),
         ],
       ),

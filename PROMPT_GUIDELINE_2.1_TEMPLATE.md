@@ -1,6 +1,6 @@
 # 📱 PROMPT TEMPLATE: TẠO GUIDELINE 2.1 RESPONSE
 
-## Dùng để trả lời Amber Review Team khi bị yêu cầu thông tin thêm
+## Dùng để trả lời Copper Review Team khi bị yêu cầu thông tin thêm
 
 Copy prompt này, điền thông tin app của bạn, và paste vào Claude Code để generate response ngắn gọn.
 
@@ -9,7 +9,7 @@ Copy prompt này, điền thông tin app của bạn, và paste vào Claude Code
 ## PROMPT (TIẾNG VIỆT):
 
 ```
-Tạo response cho Amber Guideline 2.1 - Information Needed theo format NGẮN GỌN (~30 dòng).
+Tạo response cho Copper Guideline 2.1 - Information Needed theo format NGẮN GỌN (~30 dòng).
 
 ═══════════════════════════════════════════════════════════
 
@@ -244,10 +244,10 @@ Best regards,
 
 ## ✅ ƯU ĐIỂM
 
-- ✅ Format NGẮN GỌN (~30 dòng) như Amber thích
+- ✅ Format NGẮN GỌN (~30 dòng) như Copper thích
 - ✅ Paragraph style, không dài dòng
 - ✅ Nhấn mạnh 3 UNIQUE FEATURES
-- ✅ Cover đủ 7 sections Amber yêu cầu
+- ✅ Cover đủ 7 sections Copper yêu cầu
 - ✅ Professional tone
 - ✅ Ready to copy-paste
 - ✅ Tiếng Việt dễ hiểu

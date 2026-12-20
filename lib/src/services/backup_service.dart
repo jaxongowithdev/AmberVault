@@ -1,4 +1,4 @@
-// MapleCask - Backup & Restore Rest
+// CopperStill - Backup & Restore Rest
 import 'dart:convert';
 import 'dart:io';
 import 'package:path_provider/path_provider.dart';
@@ -74,13 +74,13 @@ class BackupService {
 
     final directory = await getApplicationDocumentsDirectory();
     final timestamp = DateTime.now().toIso8601String().replaceAll(':', '-').split('.')[0];
-    final filePath = '${directory.path}/maplecask_backup_$timestamp.json';
+    final filePath = '${directory.path}/copperstill_backup_$timestamp.json';
 
     final file = File(filePath);
     await file.writeAsString(jsonString);
 
     // Share the file
-    await Share.shareXFiles([XFile(filePath)], text: 'MapleCask Backup');
+    await Share.shareXFiles([XFile(filePath)], text: 'CopperStill Backup');
   }
 
   /// Restore data from backup

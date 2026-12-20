@@ -12,10 +12,10 @@
     "iap_reachable_by_reviewer": "n/a"
   },
   "notes": {
-    "demo_account": "No sign-in. First launch loads sample barrels, sugarmakers, and loans. Review notes in com.maplecask.barrels.json say so.",
+    "demo_account": "No sign-in. First launch loads sample stills, distillers, and batches. Review notes in com.copperstill.stills.json say so.",
     "live_backend": "No backend. Records stay in on-device SQLite.",
-    "review_notes": "Review notes name the Sugarhouse, Barrels, Loans, and Sugarmakers labels and Settings.",
-    "screenshots_match_build": "srcs/MapleCask-sugarhouse.png, MapleCask-barrels.png, MapleCask-loans.png, MapleCask-sugarmakers.png, and MapleCask-sugarhouse.mov were captured from this build on an iPhone simulator with sample barrels, loans, and sugarmakers on screen.",
+    "review_notes": "Review notes name the Stillhouse, Stills, Batches, and Distillers labels and Settings.",
+    "screenshots_match_build": "srcs/CopperStill-stillhouse.png, CopperStill-stills.png, CopperStill-batches.png, CopperStill-distillers.png, and CopperStill-stillhouse.mov were captured from this build on an iPhone simulator with sample stills, batches, and distillers on screen.",
     "account_deletion_device_test": "The app does not create a sign-in. Settings includes Clear All Data for records stored on the device.",
     "privacy_labels_match_runtime": "No sign-in, no analytics, no ads, and no network calls. The app uses a system font. The photo library purpose string is absent because the app does not read photos. App privacy nutrition labels must say data is not collected.",
     "iap_reachable_by_reviewer": "The app has no in-app purchases and no subscriptions."

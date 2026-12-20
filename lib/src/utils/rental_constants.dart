@@ -1,4 +1,4 @@
-// MapleCask - Rental Constants
+// CopperStill - Rental Constants
 class RentalConstants {
   static const String statusDraft = 'draft';
   static const String statusConfirmed = 'confirmed';
@@ -35,14 +35,14 @@ class RentalConstants {
   static const String paymentOther = 'other';
 
   static const List<String> defaultCategories = [
-    'Amber',
-    'Golden',
-    'Dark',
-    'Organic',
-    'Cream',
-    'Birch',
-    'Walnut',
-    'Other Barrels',
+    'Copper',
+    'Brass',
+    'Pewter',
+    'Oak',
+    'Tin',
+    'Zinc',
+    'Iron',
+    'Other Stills',
   ];
 
   static const String dateFormat = 'yyyy-MM-dd';
