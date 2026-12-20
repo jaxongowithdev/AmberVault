@@ -1,4 +1,4 @@
-// BrassBay - Ticket Details Screen
+// InkHarbor - Job Details Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:drift/drift.dart' as drift;
@@ -52,7 +52,7 @@ class RentalDetailsScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Ticket Details'),
+        title: const Text('Job Details'),
         actions: [
           PopupMenuButton<String>(
             onSelected: (value) {
@@ -78,7 +78,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                   children: [
                     Icon(Icons.check_circle),
                     SizedBox(width: 8),
-                    Text('Confirm Ticket'),
+                    Text('Confirm Job'),
                   ],
                 ),
               ),
@@ -98,7 +98,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                   children: [
                     Icon(Icons.assignment_return),
                     SizedBox(width: 8),
-                    Text('Check In Horn'),
+                    Text('File Plate'),
                   ],
                 ),
               ),
@@ -109,7 +109,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                   children: [
                     Icon(Icons.cancel, color: Colors.red),
                     SizedBox(width: 8),
-                    Text('Cancel Ticket', style: TextStyle(color: Colors.red)),
+                    Text('Cancel Job', style: TextStyle(color: Colors.red)),
                   ],
                 ),
               ),
@@ -125,7 +125,7 @@ class RentalDetailsScreen extends ConsumerWidget {
           }
 
           if (!snapshot.hasData || snapshot.data == null) {
-            return const Center(child: Text('Ticket not found'));
+            return const Center(child: Text('Job not found'));
           }
 
           final rental = snapshot.data!;
@@ -177,7 +177,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Player',
+                        'Client',
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                       const SizedBox(height: 8),
@@ -197,7 +197,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                           );
                         },
                         loading: () => const LinearProgressIndicator(),
-                        error: (_, __) => const Text('Error loading player'),
+                        error: (_, __) => const Text('Error loading client'),
                       ),
                     ],
                   ),
@@ -212,7 +212,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Ticket Period',
+                        'Job Period',
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                       const SizedBox(height: 8),
@@ -224,7 +224,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                       const SizedBox(height: 8),
                       _InfoRow(
                         icon: Icons.event,
-                        label: 'Ticket End',
+                        label: 'Job End',
                         value: DateFormat('MMM dd, yyyy').format(rental.expectedReturnDate),
                       ),
                     ],
@@ -240,7 +240,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Horns',
+                        'Plates',
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                       const SizedBox(height: 8),
@@ -300,7 +300,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                       ),
                       const SizedBox(height: 16),
                       _SummaryRow(
-                        label: 'Ticket Fee',
+                        label: 'Job Fee',
                         value: '\$${rental.estimatedRentalCharge.toStringAsFixed(2)}',
                       ),
                       if (rental.discount > 0) ...[
@@ -312,7 +312,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                       ],
                       const SizedBox(height: 8),
                       _SummaryRow(
-                        label: 'Valve',
+                        label: 'Ink Charge',
                         value: '\$${rental.totalDeposit.toStringAsFixed(2)}',
                         isBold: true,
                       ),
@@ -358,7 +358,7 @@ class RentalDetailsScreen extends ConsumerWidget {
     );
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Ticket confirmed')),
+        const SnackBar(content: Text('Job confirmed')),
       );
     }
   }
@@ -367,8 +367,8 @@ class RentalDetailsScreen extends ConsumerWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Cancel Ticket'),
-        content: const Text('Are you sure you want to cancel this ticket?'),
+        title: const Text('Cancel Job'),
+        content: const Text('Are you sure you want to cancel this job?'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
@@ -388,7 +388,7 @@ class RentalDetailsScreen extends ConsumerWidget {
               if (context.mounted) {
                 Navigator.pop(context); // Store dialog
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Ticket cancelled')),
+                  const SnackBar(content: Text('Job cancelled')),
                 );
               }
             },
@@ -414,7 +414,7 @@ class RentalDetailsScreen extends ConsumerWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Horn condition at check-in:'),
+                const Text('Plate condition at file:'),
                 const SizedBox(height: 8),
                 DropdownButtonFormField<String>(
                   value: selectedCondition,
@@ -444,7 +444,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                   controller: notesController,
                   decoration: const InputDecoration(
                     labelText: 'Notes (Optional)',
-                    hintText: 'Check-in notes',
+                    hintText: 'File notes',
                   ),
                   maxLines: 3,
                 ),
@@ -467,7 +467,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                     Navigator.pop(dialogContext);
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(
-                        content: Text('Check-in already recorded for this ticket'),
+                        content: Text('File already recorded for this job'),
                         backgroundColor: Colors.orange,
                       ),
                     );
@@ -502,7 +502,7 @@ class RentalDetailsScreen extends ConsumerWidget {
                 if (dialogContext.mounted) {
                   Navigator.pop(dialogContext);
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Check-in recorded')),
+                    const SnackBar(content: Text('File recorded')),
                   );
                 }
               },

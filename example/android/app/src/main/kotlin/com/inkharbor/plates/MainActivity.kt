@@ -1,4 +1,4 @@
-package com.brassbay.horns
+package com.inkharbor.plates
 
 import io.flutter.embedding.android.FlutterActivity
 

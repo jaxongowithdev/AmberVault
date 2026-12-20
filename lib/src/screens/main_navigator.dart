@@ -1,4 +1,4 @@
-// BrassBay - Bench rail
+// InkHarbor - Floor tabs
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -13,7 +13,6 @@ class MainNavigator extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final currentIndex = ref.watch(navigationIndexProvider);
-
     final screens = [
       const BusinessDashboard(),
       const EquipmentCatalog(),
@@ -22,19 +21,47 @@ class MainNavigator extends ConsumerWidget {
     ];
 
     return Scaffold(
-      body: Column(
+      body: Stack(
         children: [
-          const _BenchRail(),
-          Expanded(
-            child: Stack(
-              children: [
-                IndexedStack(
-                  index: currentIndex,
-                  children: screens,
-                ),
-                const _ShotTour(),
-              ],
-            ),
+          IndexedStack(index: currentIndex, children: screens),
+          const _ShotTour(),
+        ],
+      ),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: currentIndex,
+        backgroundColor: const Color(0xFF1A1A1A),
+        indicatorColor: const Color(0xFFC23B22),
+        labelTextStyle: WidgetStateProperty.resolveWith((states) {
+          final selected = states.contains(WidgetState.selected);
+          return TextStyle(
+            fontFamily: 'American Typewriter',
+            fontSize: 12,
+            color: selected ? Colors.white : const Color(0xFFD8CBB4),
+          );
+        }),
+        onDestinationSelected: (index) {
+          ref.read(navigationIndexProvider.notifier).state = index;
+        },
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.print_outlined, color: Color(0xFFD8CBB4)),
+            selectedIcon: Icon(Icons.print, color: Colors.white),
+            label: 'Floor',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.grid_on_outlined, color: Color(0xFFD8CBB4)),
+            selectedIcon: Icon(Icons.grid_on, color: Colors.white),
+            label: 'Plates',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.article_outlined, color: Color(0xFFD8CBB4)),
+            selectedIcon: Icon(Icons.article, color: Colors.white),
+            label: 'Jobs',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.people_outline, color: Color(0xFFD8CBB4)),
+            selectedIcon: Icon(Icons.people, color: Colors.white),
+            label: 'Clients',
           ),
         ],
       ),
@@ -68,81 +95,4 @@ class _ShotTourState extends ConsumerState<_ShotTour> {
 
   @override
   Widget build(BuildContext context) => const SizedBox.shrink();
-}
-
-class _BenchRail extends ConsumerWidget {
-  const _BenchRail();
-
-  static const _items = <(IconData, String)>[
-    (Icons.handyman_outlined, 'Bench'),
-    (Icons.music_note_outlined, 'Horns'),
-    (Icons.confirmation_number_outlined, 'Tickets'),
-    (Icons.groups_outlined, 'Players'),
-  ];
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final currentIndex = ref.watch(navigationIndexProvider);
-    return Material(
-      color: const Color(0xFF0B1F3A),
-      child: SafeArea(
-        bottom: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
-          child: Row(
-            children: [
-              for (var i = 0; i < _items.length; i++)
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 3),
-                    child: InkWell(
-                      onTap: () {
-                        ref.read(navigationIndexProvider.notifier).state = i;
-                      },
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(vertical: 8),
-                        decoration: BoxDecoration(
-                          color: i == currentIndex
-                              ? const Color(0xFFC9A227)
-                              : const Color(0xFF12243C),
-                          border: Border.all(
-                            color: i == currentIndex
-                                ? const Color(0xFFC9A227)
-                                : const Color(0xFF2A4060),
-                          ),
-                        ),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              _items[i].$1,
-                              size: 16,
-                              color: i == currentIndex
-                                  ? const Color(0xFF0B1F3A)
-                                  : const Color(0xFFF7F1E3),
-                            ),
-                            const SizedBox(height: 2),
-                            Text(
-                              _items[i].$2,
-                              style: TextStyle(
-                                fontSize: 11,
-                                fontFamily: 'Georgia',
-                                fontWeight: FontWeight.w700,
-                                color: i == currentIndex
-                                    ? const Color(0xFF0B1F3A)
-                                    : const Color(0xFFF7F1E3),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
 }

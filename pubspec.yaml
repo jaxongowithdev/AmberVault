@@ -1,5 +1,5 @@
 name: user_screen
-description: "BrassBay - Offline brass bench book. Track horns, players, tickets, valves, and check-ins on device. No sign-in and no network."
+description: "InkHarbor - Offline letterpress floor book. Track plates, clients, jobs, ink, and filed dates on device. No sign-in and no network."
 version: 1.0.0+1
 
 environment:
