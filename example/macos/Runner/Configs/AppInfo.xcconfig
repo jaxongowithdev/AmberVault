@@ -5,10 +5,10 @@
 // 'flutter create' template.
 
 // The application's name. By default this is also the title of the Flutter window.
-PRODUCT_NAME = WoolBin
+PRODUCT_NAME = SeedVault
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.woolbin.fleeces
+PRODUCT_BUNDLE_IDENTIFIER = com.seedvault.packets
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2026 WoolBin Shed. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2026 SeedVault Library. All rights reserved.

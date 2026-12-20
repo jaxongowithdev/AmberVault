@@ -1,4 +1,4 @@
-// WoolBin - Backup & Restore Rest
+// SeedVault - Backup & Restore Rest
 import 'dart:convert';
 import 'dart:io';
 import 'package:path_provider/path_provider.dart';
@@ -74,13 +74,13 @@ class BackupService {
 
     final directory = await getApplicationDocumentsDirectory();
     final timestamp = DateTime.now().toIso8601String().replaceAll(':', '-').split('.')[0];
-    final filePath = '${directory.path}/woolbin_backup_$timestamp.json';
+    final filePath = '${directory.path}/seedvault_backup_$timestamp.json';
 
     final file = File(filePath);
     await file.writeAsString(jsonString);
 
     // Share the file
-    await Share.shareXFiles([XFile(filePath)], text: 'WoolBin Backup');
+    await Share.shareXFiles([XFile(filePath)], text: 'SeedVault Backup');
   }
 
   /// Restore data from backup

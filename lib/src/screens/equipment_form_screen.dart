@@ -1,4 +1,4 @@
-// WoolBin - Equipment Order (Add/Edit)
+// SeedVault - Equipment Order (Add/Edit)
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -152,8 +152,8 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(widget.equipmentId != null
-                ? 'Fleece updated'
-                : 'Fleece added'),
+                ? 'Packet updated'
+                : 'Packet added'),
           ),
         );
         Navigator.pop(context);
@@ -177,7 +177,7 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.equipmentId != null ? 'Edit Fleece' : 'Add Fleece'),
+        title: Text(widget.equipmentId != null ? 'Edit Packet' : 'Add Packet'),
         actions: [
           if (_isLoading)
             const Center(
@@ -215,12 +215,12 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                     key: const ValueKey('equipment_name_field'),
                     controller: _nameController,
                     decoration: const InputDecoration(
-                      labelText: 'Fleece Name *',
-                      hintText: 'e.g., Oak Merino Fleece',
+                      labelText: 'Packet Name *',
+                      hintText: 'e.g., Oak Tomato Packet',
                     ),
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
-                        return 'Please enter a fleece name';
+                        return 'Please enter a packet name';
                       }
                       return null;
                     },
@@ -231,7 +231,7 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                     controller: _assetCodeController,
                     decoration: const InputDecoration(
                       labelText: 'Asset Code *',
-                      hintText: 'e.g., WLB-BEA-12',
+                      hintText: 'e.g., SDV-BEA-12',
                     ),
                     textCapitalization: TextCapitalization.characters,
                     validator: (value) {
@@ -305,7 +305,7 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                     controller: _descriptionController,
                     decoration: const InputDecoration(
                       labelText: 'Description (Optional)',
-                      hintText: 'What this fleece is for',
+                      hintText: 'What this packet is for',
                     ),
                     maxLines: 3,
                   ),
@@ -346,7 +346,7 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                           key: const ValueKey('rental_price_field'),
                           controller: _rentalPriceController,
                           decoration: const InputDecoration(
-                            labelText: 'Loan Rate *',
+                            labelText: 'Hold Rate *',
                             hintText: '0.00',
                             prefixText: '\$ ',
                           ),
@@ -392,18 +392,18 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                     key: const ValueKey('deposit_field'),
                     controller: _depositController,
                     decoration: const InputDecoration(
-                      labelText: 'Clip *',
+                      labelText: 'Packet fee *',
                       hintText: '0.00',
                       prefixText: '\$ ',
                     ),
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Please enter a clip charge amount';
+                        return 'Please enter a packet fee amount';
                       }
                       final deposit = double.tryParse(value);
                       if (deposit == null || deposit < 0) {
-                        return 'Clip must be 0 or greater';
+                        return 'Packet fee must be 0 or greater';
                       }
                       return null;
                     },
@@ -439,8 +439,8 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                   TextFormField(
                     controller: _locationController,
                     decoration: const InputDecoration(
-                      labelText: 'Shed Location (Optional)',
-                      hintText: 'e.g., Shed B, bin 2',
+                      labelText: 'Vault Location (Optional)',
+                      hintText: 'e.g., Vault B, bin 2',
                     ),
                   ),
                   const SizedBox(height: 16),
@@ -496,7 +496,7 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                     child: Padding(
                       padding: const EdgeInsets.all(16),
                       child: Text(
-                        widget.equipmentId != null ? 'Update Fleece' : 'Add Fleece',
+                        widget.equipmentId != null ? 'Update Packet' : 'Add Packet',
                         style: const TextStyle(fontSize: 16),
                       ),
                     ),

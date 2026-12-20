@@ -1,4 +1,4 @@
-// WoolBin - Shed tabs
+// SeedVault - Vault tabs
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -19,41 +19,71 @@ class MainNavigator extends ConsumerWidget {
       const RentalListView(),
       const CustomerDirectory(),
     ];
+    const labels = ['Vault', 'Packets', 'Holds', 'Sowers'];
 
     return Scaffold(
-      body: Stack(
+      body: Column(
         children: [
-          IndexedStack(index: currentIndex, children: screens),
-          const _ShotTour(),
-        ],
-      ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: currentIndex,
-        backgroundColor: const Color(0xFFF6F0E4),
-        indicatorColor: const Color(0xFFB85C38),
-        onDestinationSelected: (index) {
-          ref.read(navigationIndexProvider.notifier).state = index;
-        },
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.warehouse_outlined),
-            selectedIcon: Icon(Icons.warehouse, color: Colors.white),
-            label: 'Shed',
+          Material(
+            color: const Color(0xFFFBF6EA),
+            child: SafeArea(
+              bottom: false,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
+                child: Row(
+                  children: [
+                    for (var i = 0; i < labels.length; i++)
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 4),
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(20),
+                            onTap: () {
+                              ref.read(navigationIndexProvider.notifier).state =
+                                  i;
+                            },
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 180),
+                              padding: const EdgeInsets.symmetric(vertical: 10),
+                              decoration: BoxDecoration(
+                                color: currentIndex == i
+                                    ? const Color(0xFF1F3D2B)
+                                    : const Color(0xFFF4EBD8),
+                                borderRadius: BorderRadius.circular(20),
+                                border: Border.all(
+                                  color: currentIndex == i
+                                      ? const Color(0xFFC9A227)
+                                      : const Color(0xFFD8C9A4),
+                                ),
+                              ),
+                              child: Text(
+                                labels[i],
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontFamily: 'Optima',
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 13,
+                                  color: currentIndex == i
+                                      ? const Color(0xFFFBF6EA)
+                                      : const Color(0xFF1F3D2B),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
           ),
-          NavigationDestination(
-            icon: Icon(Icons.inventory_2_outlined),
-            selectedIcon: Icon(Icons.inventory_2, color: Colors.white),
-            label: 'Fleeces',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.assignment_outlined),
-            selectedIcon: Icon(Icons.assignment, color: Colors.white),
-            label: 'Loans',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.groups_outlined),
-            selectedIcon: Icon(Icons.groups, color: Colors.white),
-            label: 'Spinners',
+          Expanded(
+            child: Stack(
+              children: [
+                IndexedStack(index: currentIndex, children: screens),
+                const _ShotTour(),
+              ],
+            ),
           ),
         ],
       ),

@@ -1,4 +1,4 @@
-// WoolBin - Dashboard Screen
+// SeedVault - Dashboard Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -22,8 +22,8 @@ class BusinessDashboard extends ConsumerWidget {
       appBar: AppBar(
         title: settingsAsync.when(
           data: (settings) => Text(settings.businessName),
-          loading: () => const Text('WoolBin'),
-          error: (_, __) => const Text('WoolBin'),
+          loading: () => const Text('SeedVault'),
+          error: (_, __) => const Text('SeedVault'),
         ),
         actions: [
           IconButton(
@@ -42,35 +42,47 @@ class BusinessDashboard extends ConsumerWidget {
           ref.invalidate(rentalOrdersProvider);
         },
         child: ListView(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
           children: [
-            const Text(
-              'WOOL BIN SHED',
-              style: TextStyle(
-                fontFamily: 'Baskerville',
-                letterSpacing: 1.8,
-                fontSize: 12,
-                color: Color(0xFFB85C38),
+            Container(
+              padding: const EdgeInsets.all(18),
+              decoration: BoxDecoration(
+                color: const Color(0xFF1F3D2B),
+                borderRadius: BorderRadius.circular(22),
               ),
-            ),
-            const SizedBox(height: 6),
-            const Text(
-              'Fleeces in the shed',
-              style: TextStyle(
-                fontFamily: 'Baskerville',
-                fontSize: 30,
-                fontWeight: FontWeight.w700,
-                color: Color(0xFF2F4A3A),
-                height: 1.05,
-              ),
-            ),
-            const SizedBox(height: 6),
-            const Text(
-              'Fleeces, spinners, and returns stay on this device.',
-              style: TextStyle(
-                fontFamily: 'Baskerville',
-                fontSize: 15,
-                color: Color(0xFF5A4636),
+              child: const Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'SEED VAULT',
+                    style: TextStyle(
+                      fontFamily: 'Optima',
+                      letterSpacing: 2.2,
+                      fontSize: 12,
+                      color: Color(0xFFC9A227),
+                    ),
+                  ),
+                  SizedBox(height: 8),
+                  Text(
+                    'Packets on the shelf',
+                    style: TextStyle(
+                      fontFamily: 'Optima',
+                      fontSize: 28,
+                      fontWeight: FontWeight.w700,
+                      color: Color(0xFFFBF6EA),
+                      height: 1.05,
+                    ),
+                  ),
+                  SizedBox(height: 6),
+                  Text(
+                    'Packets, sowers, and returns stay on this device.',
+                    style: TextStyle(
+                      fontFamily: 'Optima',
+                      fontSize: 15,
+                      color: Color(0xFFF4EBD8),
+                    ),
+                  ),
+                ],
               ),
             ),
             const SizedBox(height: 16),
@@ -88,18 +100,25 @@ class BusinessDashboard extends ConsumerWidget {
                     .where(
                         (e) => e.status == RentalConstants.equipmentMaintenance)
                     .length;
-                return Column(
+                return GridView.count(
+                  crossAxisCount: 2,
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  mainAxisSpacing: 10,
+                  crossAxisSpacing: 10,
+                  childAspectRatio: 1.55,
                   children: [
-                    _ShedTile(label: 'Fleeces', value: '$total'),
-                    _ShedTile(label: 'Ready', value: '$ready'),
-                    _ShedTile(label: 'On loan', value: '$held'),
-                    _ShedTile(label: 'Resting', value: '$rest'),
+                    _VaultTile(label: 'Packets', value: '$total'),
+                    _VaultTile(label: 'Ready', value: '$ready'),
+                    _VaultTile(label: 'On hold', value: '$held'),
+                    _VaultTile(label: 'Resting', value: '$rest'),
                   ],
                 );
               },
               loading: () => const Center(child: CircularProgressIndicator()),
               error: (error, _) => Center(child: Text('Error: $error')),
             ),
+            const SizedBox(height: 10),
             rentalsAsync.when(
               data: (rentals) {
                 final active = rentals
@@ -109,44 +128,47 @@ class BusinessDashboard extends ConsumerWidget {
                   if (r.status != RentalConstants.statusActive) return false;
                   return r.expectedReturnDate.isBefore(DateTime.now());
                 }).length;
-                return Column(
+                return Row(
                   children: [
-                    _ShedTile(label: 'Open loans', value: '$active'),
-                    _ShedTile(label: 'Overdue', value: '$overdue'),
+                    Expanded(
+                        child: _VaultTile(label: 'Open holds', value: '$active')),
+                    const SizedBox(width: 10),
+                    Expanded(
+                        child: _VaultTile(label: 'Overdue', value: '$overdue')),
                   ],
                 );
               },
               loading: () => const SizedBox.shrink(),
               error: (error, _) => Text('Error: $error'),
             ),
-            const SizedBox(height: 12),
-            _ShedAction(
+            const SizedBox(height: 16),
+            _VaultAction(
               key: const ValueKey('add_equipment_button'),
-              label: 'Add Fleece',
+              label: 'Add Packet',
               onPressed: () => Navigator.push(
                   context,
                   MaterialPageRoute(
                       builder: (_) => const EquipmentFormScreen())),
             ),
-            _ShedAction(
+            _VaultAction(
               key: const ValueKey('create_rental_button'),
-              label: 'Open Loan',
+              label: 'Open Hold',
               onPressed: () => Navigator.push(
                   context,
                   MaterialPageRoute(
                       builder: (_) => const CreateRentalScreen())),
             ),
-            _ShedAction(
+            _VaultAction(
               key: const ValueKey('add_customer_button'),
-              label: 'Add Spinner',
+              label: 'Add Sower',
               onPressed: () => Navigator.push(
                   context,
                   MaterialPageRoute(
                       builder: (_) => const CustomerFormScreen())),
             ),
-            _ShedAction(
+            _VaultAction(
               key: const ValueKey('process_return_button'),
-              label: 'Return Fleece',
+              label: 'Return Packet',
               onPressed: () => Navigator.push(context,
                   MaterialPageRoute(builder: (_) => const RentalListView())),
             ),
@@ -157,35 +179,35 @@ class BusinessDashboard extends ConsumerWidget {
   }
 }
 
-class _ShedTile extends StatelessWidget {
+class _VaultTile extends StatelessWidget {
   final String label;
   final String value;
-  const _ShedTile({required this.label, required this.value});
+  const _VaultTile({required this.label, required this.value});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
-        color: const Color(0xFFF6F0E4),
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: const Color(0xFFD9CBB4)),
+        color: const Color(0xFFF4EBD8),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: const Color(0xFFD8C9A4)),
       ),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Expanded(
-            child: Text(label,
-                style: const TextStyle(
-                    fontFamily: 'Baskerville',
-                    color: Color(0xFF2F4A3A),
-                    fontSize: 16)),
-          ),
+          Text(label,
+              style: const TextStyle(
+                  fontFamily: 'Optima',
+                  color: Color(0xFF5C4632),
+                  fontSize: 14)),
+          const SizedBox(height: 4),
           Text(value,
               style: const TextStyle(
-                  fontFamily: 'Baskerville',
-                  color: Color(0xFFB85C38),
-                  fontSize: 22,
+                  fontFamily: 'Optima',
+                  color: Color(0xFF1F3D2B),
+                  fontSize: 26,
                   fontWeight: FontWeight.w700)),
         ],
       ),
@@ -193,10 +215,10 @@ class _ShedTile extends StatelessWidget {
   }
 }
 
-class _ShedAction extends StatelessWidget {
+class _VaultAction extends StatelessWidget {
   final String label;
   final VoidCallback onPressed;
-  const _ShedAction({super.key, required this.label, required this.onPressed});
+  const _VaultAction({super.key, required this.label, required this.onPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -204,19 +226,20 @@ class _ShedAction extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 8),
       child: SizedBox(
         width: double.infinity,
-        child: OutlinedButton(
+        child: ElevatedButton(
           onPressed: onPressed,
-          style: OutlinedButton.styleFrom(
-            foregroundColor: const Color(0xFF2F4A3A),
-            side: const BorderSide(color: Color(0xFF2F4A3A), width: 1.4),
+          style: ElevatedButton.styleFrom(
+            backgroundColor: const Color(0xFFC9A227),
+            foregroundColor: const Color(0xFF1F3D2B),
+            elevation: 0,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(18),
             ),
             padding: const EdgeInsets.symmetric(vertical: 14),
           ),
           child: Text(label,
               style: const TextStyle(
-                  fontFamily: 'Baskerville', fontWeight: FontWeight.w700)),
+                  fontFamily: 'Optima', fontWeight: FontWeight.w700)),
         ),
       ),
     );

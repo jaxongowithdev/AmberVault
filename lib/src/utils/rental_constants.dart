@@ -1,4 +1,4 @@
-// WoolBin - Rental Constants
+// SeedVault - Rental Constants
 class RentalConstants {
   static const String statusDraft = 'draft';
   static const String statusConfirmed = 'confirmed';
@@ -35,14 +35,14 @@ class RentalConstants {
   static const String paymentOther = 'other';
 
   static const List<String> defaultCategories = [
-    'Merino',
-    'Shetland',
-    'Alpaca',
-    'Roving',
-    'Batts',
-    'Locks',
-    'Clips',
-    'Other Fleeces',
+    'Tomato',
+    'Bean',
+    'Herb',
+    'Flower',
+    'Grains',
+    'Covers',
+    'Heirloom',
+    'Other Seeds',
   ];
 
   static const String dateFormat = 'yyyy-MM-dd';

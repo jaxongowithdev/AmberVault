@@ -1,5 +1,5 @@
 name: user_screen
-description: "WoolBin - Offline wool fleece book. Track fleeces, spinners, loans, clips, and return dates on device. No sign-in and no network."
+description: "SeedVault - Offline seed packet book. Track packets, sowers, holds, packet fees, and return dates on device. No sign-in and no network."
 version: 1.0.0+1
 
 environment:
