@@ -1,5 +1,5 @@
 name: rentkit_example
-description: "OrchardBin - Fruit crate book"
+description: "LinenPress - Linen bolt book"
 publish_to: 'none'
 version: 1.0.0+1
 environment:

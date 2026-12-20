@@ -1,4 +1,4 @@
-// OrchardBin - Dashboard Screen
+// LinenPress - Dashboard Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -22,8 +22,8 @@ class BusinessDashboard extends ConsumerWidget {
       appBar: AppBar(
         title: settingsAsync.when(
           data: (settings) => Text(settings.businessName),
-          loading: () => const Text('OrchardBin'),
-          error: (_, __) => const Text('OrchardBin'),
+          loading: () => const Text('LinenPress'),
+          error: (_, __) => const Text('LinenPress'),
         ),
         actions: [
           IconButton(
@@ -45,31 +45,31 @@ class BusinessDashboard extends ConsumerWidget {
           padding: const EdgeInsets.all(16),
           children: [
             const Text(
-              'ORCHARD GROVE',
+              'LINEN PRESS ROOM',
               style: TextStyle(
-                fontFamily: 'Didot',
-                letterSpacing: 2.2,
+                fontFamily: 'American Typewriter',
+                letterSpacing: 1.4,
                 fontSize: 12,
-                color: Color(0xFFC23B22),
+                color: Color(0xFF1F3A5F),
               ),
             ),
             const SizedBox(height: 6),
             const Text(
-              'Crates in the bin',
+              'Bolts on the press',
               style: TextStyle(
-                fontFamily: 'Didot',
-                fontSize: 30,
+                fontFamily: 'American Typewriter',
+                fontSize: 26,
                 fontWeight: FontWeight.w700,
-                color: Color(0xFF2F5D3A),
-                height: 1.05,
+                color: Color(0xFF2C2C2C),
+                height: 1.1,
               ),
             ),
             const SizedBox(height: 6),
             const Text(
-              'Crates, growers, and returns stay on this device.',
+              'Bolts, tailors, and returns stay on this device.',
               style: TextStyle(
-                fontFamily: 'Didot',
-                fontSize: 15,
+                fontFamily: 'American Typewriter',
+                fontSize: 14,
                 color: Color(0xFF5C5346),
               ),
             ),
@@ -92,10 +92,10 @@ class BusinessDashboard extends ConsumerWidget {
                   spacing: 8,
                   runSpacing: 8,
                   children: [
-                    _GroveChip(label: 'Crates', value: '$total'),
-                    _GroveChip(label: 'Ready', value: '$ready'),
-                    _GroveChip(label: 'On hold', value: '$held'),
-                    _GroveChip(label: 'Resting', value: '$rest'),
+                    _PressChip(label: 'Bolts', value: '$total'),
+                    _PressChip(label: 'Ready', value: '$ready'),
+                    _PressChip(label: 'On loan', value: '$held'),
+                    _PressChip(label: 'Resting', value: '$rest'),
                   ],
                 );
               },
@@ -116,8 +116,8 @@ class BusinessDashboard extends ConsumerWidget {
                   spacing: 8,
                   runSpacing: 8,
                   children: [
-                    _GroveChip(label: 'Open holds', value: '$active'),
-                    _GroveChip(label: 'Overdue', value: '$overdue'),
+                    _PressChip(label: 'Open loans', value: '$active'),
+                    _PressChip(label: 'Overdue', value: '$overdue'),
                   ],
                 );
               },
@@ -125,33 +125,33 @@ class BusinessDashboard extends ConsumerWidget {
               error: (error, _) => Text('Error: $error'),
             ),
             const SizedBox(height: 16),
-            _GroveAction(
+            _PressAction(
               key: const ValueKey('add_equipment_button'),
-              label: 'Add Crate',
+              label: 'Add Bolt',
               onPressed: () => Navigator.push(
                   context,
                   MaterialPageRoute(
                       builder: (_) => const EquipmentFormScreen())),
             ),
-            _GroveAction(
+            _PressAction(
               key: const ValueKey('create_rental_button'),
-              label: 'Open Hold',
+              label: 'Open Loan',
               onPressed: () => Navigator.push(
                   context,
                   MaterialPageRoute(
                       builder: (_) => const CreateRentalScreen())),
             ),
-            _GroveAction(
+            _PressAction(
               key: const ValueKey('add_customer_button'),
-              label: 'Add Grower',
+              label: 'Add Tailor',
               onPressed: () => Navigator.push(
                   context,
                   MaterialPageRoute(
                       builder: (_) => const CustomerFormScreen())),
             ),
-            _GroveAction(
+            _PressAction(
               key: const ValueKey('process_return_button'),
-              label: 'Return Crate',
+              label: 'Return Bolt',
               onPressed: () => Navigator.push(context,
                   MaterialPageRoute(builder: (_) => const RentalListView())),
             ),
@@ -162,35 +162,35 @@ class BusinessDashboard extends ConsumerWidget {
   }
 }
 
-class _GroveChip extends StatelessWidget {
+class _PressChip extends StatelessWidget {
   final String label;
   final String value;
-  const _GroveChip({required this.label, required this.value});
+  const _PressChip({required this.label, required this.value});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 132,
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+      width: 118,
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
       decoration: BoxDecoration(
-        color: const Color(0xFFD7E4C8),
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFC9D4B8)),
+        color: const Color(0xFFEFE6D6),
+        borderRadius: BorderRadius.circular(2),
+        border: Border.all(color: const Color(0xFFD5CBB8)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(label,
               style: const TextStyle(
-                  fontFamily: 'Didot',
+                  fontFamily: 'American Typewriter',
                   color: Color(0xFF5C5346),
-                  fontSize: 13)),
+                  fontSize: 12)),
           const SizedBox(height: 4),
           Text(value,
               style: const TextStyle(
-                  fontFamily: 'Didot',
-                  color: Color(0xFFC23B22),
-                  fontSize: 24,
+                  fontFamily: 'American Typewriter',
+                  color: Color(0xFF1F3A5F),
+                  fontSize: 22,
                   fontWeight: FontWeight.w700)),
         ],
       ),
@@ -198,10 +198,10 @@ class _GroveChip extends StatelessWidget {
   }
 }
 
-class _GroveAction extends StatelessWidget {
+class _PressAction extends StatelessWidget {
   final String label;
   final VoidCallback onPressed;
-  const _GroveAction({super.key, required this.label, required this.onPressed});
+  const _PressAction({super.key, required this.label, required this.onPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -212,17 +212,18 @@ class _GroveAction extends StatelessWidget {
         child: ElevatedButton(
           onPressed: onPressed,
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFF2F5D3A),
-            foregroundColor: const Color(0xFFF6EFE4),
+            backgroundColor: const Color(0xFF1F3A5F),
+            foregroundColor: const Color(0xFFF7F3EA),
             elevation: 0,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(2),
             ),
             padding: const EdgeInsets.symmetric(vertical: 14),
           ),
           child: Text(label,
               style: const TextStyle(
-                  fontFamily: 'Didot', fontWeight: FontWeight.w700)),
+                  fontFamily: 'American Typewriter',
+                  fontWeight: FontWeight.w700)),
         ),
       ),
     );

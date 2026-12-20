@@ -1,79 +1,79 @@
-// OrchardBin - Grove theme
+// LinenPress - Press theme
 import 'package:flutter/material.dart';
 
 class KitTheme {
-  static const Color grove = Color(0xFF2F5D3A);
-  static const Color apple = Color(0xFFC23B22);
-  static const Color leaf = Color(0xFFD7E4C8);
-  static const Color blossom = Color(0xFFF6EFE4);
-  static const Color bark = Color(0xFF5C5346);
-  static const Color line = Color(0xFFC9D4B8);
+  static const Color navy = Color(0xFF1F3A5F);
+  static const Color flax = Color(0xFFC4A574);
+  static const Color linen = Color(0xFFEFE6D6);
+  static const Color paper = Color(0xFFF7F3EA);
+  static const Color ink = Color(0xFF2C2C2C);
+  static const Color line = Color(0xFFD5CBB8);
 
   static ThemeData get lightTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
-      scaffoldBackgroundColor: blossom,
-      fontFamily: 'Didot',
+      scaffoldBackgroundColor: paper,
+      fontFamily: 'American Typewriter',
       colorScheme: const ColorScheme(
         brightness: Brightness.light,
-        primary: grove,
-        onPrimary: blossom,
-        secondary: apple,
-        onSecondary: Colors.white,
+        primary: navy,
+        onPrimary: paper,
+        secondary: flax,
+        onSecondary: navy,
         error: Color(0xFF9B2226),
         onError: Colors.white,
-        surface: leaf,
-        onSurface: grove,
+        surface: linen,
+        onSurface: ink,
       ),
       appBarTheme: const AppBarTheme(
-        centerTitle: true,
+        centerTitle: false,
         elevation: 0,
         scrolledUnderElevation: 0,
-        backgroundColor: blossom,
-        foregroundColor: grove,
+        backgroundColor: navy,
+        foregroundColor: paper,
         surfaceTintColor: Colors.transparent,
         titleTextStyle: TextStyle(
-          fontFamily: 'Didot',
-          fontSize: 24,
+          fontFamily: 'American Typewriter',
+          fontSize: 20,
           fontWeight: FontWeight.w700,
-          color: grove,
+          color: paper,
         ),
-        iconTheme: IconThemeData(color: grove),
+        iconTheme: IconThemeData(color: paper),
       ),
       cardTheme: CardThemeData(
-        color: leaf,
+        color: linen,
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(18)),
+          borderRadius: BorderRadius.all(Radius.circular(2)),
           side: BorderSide(color: line),
         ),
       ),
       dividerTheme: const DividerThemeData(color: line, space: 1),
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
-        backgroundColor: apple,
-        foregroundColor: Colors.white,
+        backgroundColor: navy,
+        foregroundColor: paper,
         elevation: 0,
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: apple,
-          foregroundColor: Colors.white,
+          backgroundColor: navy,
+          foregroundColor: paper,
           elevation: 0,
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(2)),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: leaf,
+        fillColor: linen,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(2),
           borderSide: const BorderSide(color: line),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(2),
           borderSide: const BorderSide(color: line),
         ),
       ),
@@ -81,34 +81,34 @@ class KitTheme {
   }
 
   static ThemeData get darkTheme {
-    const night = Color(0xFF1A2A1E);
-    const card = Color(0xFF2F5D3A);
+    const night = Color(0xFF121A24);
+    const card = Color(0xFF1F3A5F);
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.dark,
       scaffoldBackgroundColor: night,
-      fontFamily: 'Didot',
+      fontFamily: 'American Typewriter',
       colorScheme: const ColorScheme(
         brightness: Brightness.dark,
-        primary: Color(0xFFD7E4C8),
-        onPrimary: Color(0xFF1A2A1E),
-        secondary: Color(0xFFC23B22),
-        onSecondary: Colors.white,
+        primary: Color(0xFFEFE6D6),
+        onPrimary: Color(0xFF121A24),
+        secondary: Color(0xFFC4A574),
+        onSecondary: Color(0xFF121A24),
         error: Color(0xFFFFB4AB),
         onError: Color(0xFF690005),
         surface: card,
-        onSurface: Color(0xFFF6EFE4),
+        onSurface: Color(0xFFF7F3EA),
       ),
       appBarTheme: const AppBarTheme(
-        centerTitle: true,
+        centerTitle: false,
         elevation: 0,
         backgroundColor: night,
-        foregroundColor: Color(0xFFF6EFE4),
+        foregroundColor: Color(0xFFF7F3EA),
         titleTextStyle: TextStyle(
-          fontFamily: 'Didot',
-          fontSize: 24,
+          fontFamily: 'American Typewriter',
+          fontSize: 20,
           fontWeight: FontWeight.w700,
-          color: Color(0xFFF6EFE4),
+          color: Color(0xFFF7F3EA),
         ),
       ),
     );

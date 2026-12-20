@@ -1,5 +1,5 @@
 name: user_screen
-description: "OrchardBin - Offline fruit crate book. Track crates, growers, holds, crate fees, and return dates on device. No sign-in and no network."
+description: "LinenPress - Offline linen bolt book. Track bolts, tailors, loans, bolt fees, and return dates on device. No sign-in and no network."
 version: 1.0.0+1
 
 environment:

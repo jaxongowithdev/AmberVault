@@ -1,4 +1,4 @@
-// OrchardBin - Rental Constants
+// LinenPress - Rental Constants
 class RentalConstants {
   static const String statusDraft = 'draft';
   static const String statusConfirmed = 'confirmed';
@@ -35,14 +35,14 @@ class RentalConstants {
   static const String paymentOther = 'other';
 
   static const List<String> defaultCategories = [
-    'Apple',
-    'Pear',
-    'Citrus',
-    'Peach',
-    'Melon',
-    'Berry',
-    'Nut',
-    'Other Fruit',
+    'Flax',
+    'Cotton',
+    'Hemp',
+    'Silk',
+    'Cambric',
+    'Damask',
+    'Twill',
+    'Other Bolts',
   ];
 
   static const String dateFormat = 'yyyy-MM-dd';

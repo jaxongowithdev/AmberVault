@@ -12,10 +12,10 @@
     "iap_reachable_by_reviewer": "n/a"
   },
   "notes": {
-    "demo_account": "No sign-in. First launch loads sample crates, growers, and holds. Review notes in com.orchardbin.crates.json say so.",
+    "demo_account": "No sign-in. First launch loads sample bolts, tailors, and loans. Review notes in com.linenpress.bolts.json say so.",
     "live_backend": "No backend. Records stay in on-device SQLite.",
-    "review_notes": "Review notes name the Grove, Crates, Holds, and Growers labels and Settings.",
-    "screenshots_match_build": "srcs/OrchardBin-grove.png, OrchardBin-crates.png, OrchardBin-holds.png, OrchardBin-growers.png, and OrchardBin-grove.mov were captured from this build on an iPhone simulator with sample crates, holds, and growers on screen.",
+    "review_notes": "Review notes name the Press, Bolts, Loans, and Tailors labels and Settings.",
+    "screenshots_match_build": "srcs/LinenPress-press.png, LinenPress-bolts.png, LinenPress-loans.png, LinenPress-tailors.png, and LinenPress-press.mov were captured from this build on an iPhone simulator with sample bolts, loans, and tailors on screen.",
     "account_deletion_device_test": "The app does not create a sign-in. Settings includes Clear All Data for records stored on the device.",
     "privacy_labels_match_runtime": "No sign-in, no analytics, no ads, and no network calls. The app uses a system font. The photo library purpose string is absent because the app does not read photos. App privacy nutrition labels must say data is not collected.",
     "iap_reachable_by_reviewer": "The app has no in-app purchases and no subscriptions."
